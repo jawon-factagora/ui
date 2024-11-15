@@ -1,0 +1,5 @@
+헤드라인: AI가 시장을 혼자 움직이면?
+이미지 컨셉: 붉게 폭락하는 주가 차트 위로 AI 회로 패턴이 겹쳐진 드라마틱한 합성 이미지. 중앙에 '플래시 크래시?' 텍스트 강조.
+
+[썸네일 프롬프트]
+Dramatic thumbnail: a collapsing red stock market chart overlaid with glowing blue AI neural circuit patterns, dark cinematic background, bold Korean text '플래시 크래시?' in the center, high contrast, eye-catching, conceptual illustration style.

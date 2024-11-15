@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>factagora.ai 마케팅 보고서 템플릿</title>
+<!--
+  ============================================================
+  factagora 마케팅 보고서 공통 템플릿 — 사용법
+  ============================================================
+  - [ ] 로 표시된 부분을 실제 데이터로 바꿔서 씁니다.
+  - 채널 상세 슬라이드(6,7번)는 채널 수만큼 통째로 복사해서 늘리세요.
+  - 이슈 슬라이드(9번)는 이슈 2개면 .grid2, 3~4개면 .grid2x2 사용.
+  - 색상/레이아웃 클래스는 기존 factagora 리포트(2026-08-12)와 동일한
+    스타일 시스템을 그대로 씁니다 — 새 리포트끼리도 톤이 통일됩니다.
+  - 기술 스펙: 1280x720 고정 캔버스, 단일 HTML, 방향키/클릭 이동,
+    우하단 슬라이드 카운터, 인쇄 시 슬라이드당 1페이지.
+  ============================================================
+-->
+<style>
+  :root{
+    --navy:#111827;
+    --slate:#475569;
+    --mute:#94a3b8;
+    --indigo:#1B66E6;
+    --indigo-l:#eaf2fe;
+    --sky:#cbd5e1;
+    --green:#15803d;
+    --green-l:#f0fdf4;
+    --red:#dc2626;
+    --red-l:#fef2f2;
+    --amber:#e2e8f0;
+    --amber-l:#f8fafc;
+    --bg:#ffffff;
+    --card:#ffffff;
+    --border:#e2e8f0;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#0b0c10;font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+
+  .viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b0c10;overflow:hidden;}
+  .stage{width:1280px;height:720px;position:relative;background:var(--bg);box-shadow:0 20px 60px rgba(0,0,0,.5);flex:none;}
+
+  .slide{position:absolute;inset:0;width:1280px;height:720px;display:none;flex-direction:column;padding:64px 72px;color:var(--navy);overflow:hidden;}
+  .slide.active{display:flex;}
+
+  .eyebrow{font-size:13px;font-weight:700;color:var(--indigo);letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px;}
+  h1.title{font-size:36px;font-weight:900;margin:0 0 6px;color:var(--navy);letter-spacing:-.025em;}
+  .subtitle{font-size:15px;font-weight:400;color:var(--slate);margin:0 0 28px;}
+  .divider{height:1px;background:var(--border);margin:0 0 28px;}
+
+  /* ---------- COVER ---------- */
+  .cover{background:linear-gradient(135deg,#0b1e42 0%,#123e9e 45%,#1b66e6 100%);color:#fff;justify-content:center;align-items:flex-start;padding:96px;}
+  .cover .tag{font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#93c5fd;margin-bottom:22px;}
+  .cover h1{font-size:56px;font-weight:800;margin:0 0 18px;line-height:1.25;letter-spacing:-.02em;}
+  .cover .period{font-size:20px;color:#bfdbfe;margin:0 0 60px;}
+  .cover .foot{font-size:14px;color:#60a5fa;position:absolute;bottom:64px;left:96px;}
+  .cover .brand{position:absolute;top:64px;right:96px;font-size:15px;font-weight:700;color:#dbeafe;letter-spacing:.04em;}
+
+  /* ---------- generic layout helpers ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1;min-height:0;}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:20px 22px;}
+  .card h3{margin:0 0 12px;font-size:16px;font-weight:700;}
+  .card ul{margin:0;padding:0;list-style:none;}
+  .card li{font-size:14.5px;line-height:1.65;color:var(--slate);margin-bottom:8px;padding-left:15px;position:relative;}
+  .card li:last-child{margin-bottom:0;}
+  .card li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:1px;background:var(--indigo);}
+  .card li b{color:var(--navy);}
+
+  .good{border-color:#bbf7d0;background:var(--green-l);}
+  .good h3{color:var(--green);}
+  .bad{border-color:#fecaca;background:var(--red-l);}
+  .bad h3{color:var(--red);}
+  .warn{border-color:var(--border);background:#fff;}
+  .warn h3{color:var(--navy);}
+  .neutral{border-color:#c7d2fe;background:var(--indigo-l);}
+  .neutral h3{color:var(--indigo);}
+
+  .kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:26px;}
+  .kpi-row.n4{grid-template-columns:repeat(4,1fr);}
+  .kpi-row.n3{grid-template-columns:repeat(3,1fr);}
+  .kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;}
+  .kpi .num{font-size:26px;font-weight:800;color:var(--navy);letter-spacing:-.01em;}
+  .kpi .num.red{color:var(--red);}
+  .kpi .num.green{color:var(--green);}
+  .kpi .num.hero{font-size:34px;}
+  .kpi .lbl{font-size:12.5px;color:var(--slate);margin-top:4px;}
+  .kpi .delta{font-size:12px;font-weight:700;margin-top:2px;}
+  .kpi .delta.up{color:var(--green);}
+  .kpi .delta.down{color:var(--red);}
+  .kpi.hero{background:var(--indigo-l);border-color:#c7d2fe;}
+  .kpi.hero .num{color:var(--indigo);}
+
+  table.data{width:100%;border-collapse:collapse;font-size:14px;}
+  table.data th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);border-bottom:2px solid var(--border);padding:8px 10px;font-weight:700;}
+  table.data td{padding:10px 10px;border-bottom:1px solid var(--border);color:var(--navy);}
+  table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums;}
+  table.data tr:last-child td{border-bottom:none;}
+  .pill{display:inline-block;padding:2px 9px;border-radius:100px;font-size:12px;font-weight:700;}
+  .pill.red{background:#fee2e2;color:#b91c1c;}
+  .pill.green{background:#dcfce7;color:#15803d;}
+  .pill.amber{background:#fee2e2;color:#b91c1c;}
+  .updn{font-weight:700;}
+  .updn.up{color:var(--green);}
+  .updn.down{color:var(--red);}
+
+  .footer-note{margin-top:auto;padding-top:16px;font-size:12px;color:var(--mute);}
+
+  /* linear funnel (재사용 가능한 단순 퍼널 — 채널/단계 수 바뀌어도 그대로 사용) */
+  .funnel{display:flex;align-items:stretch;gap:0;margin:18px 0 22px;}
+  .fstep{flex:1;position:relative;padding:18px 20px;background:var(--indigo-l);border:1px solid #c7d2fe;}
+  .fstep:first-child{border-radius:12px 0 0 12px;}
+  .fstep:last-child{border-radius:0 12px 12px 0;}
+  .fstep .fname{font-size:13px;color:var(--indigo);font-weight:700;margin-bottom:6px;}
+  .fstep .fnum{font-size:30px;font-weight:800;color:var(--navy);}
+  .fstep .fpct{font-size:13px;color:var(--slate);margin-top:2px;}
+  .fstep.dead{background:var(--red-l);border-color:#fecaca;}
+  .fstep.dead .fname{color:var(--red);}
+  .fstep.win{background:var(--green-l);border-color:#bbf7d0;}
+  .fstep.win .fname{color:var(--green);}
+  .farrow{display:flex;align-items:center;justify-content:center;width:44px;color:var(--mute);font-size:20px;}
+
+  /* content cards */
+  .content-item{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:var(--card);}
+  .content-item .ci-title{font-size:14.5px;font-weight:600;color:var(--navy);}
+  .content-item .ci-meta{font-size:12.5px;color:var(--mute);margin-top:2px;}
+  .content-item .ci-stats{text-align:right;font-size:13px;color:var(--slate);white-space:nowrap;padding-left:16px;}
+  .content-item .ci-stats b{color:var(--navy);}
+
+  /* issue cards */
+  .issue-card{border:1px solid var(--border);border-radius:14px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:10px;}
+  .issue-card h3{margin:0;font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;}
+  .issue-row{display:flex;gap:10px;font-size:13.5px;line-height:1.6;}
+  .issue-row .k{flex:none;width:64px;font-weight:700;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.03em;padding-top:2px;}
+  .issue-row .v{color:var(--slate);}
+  .issue-row .v b{color:var(--navy);}
+  .status-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:100px;width:fit-content;}
+  .status-chip.progress{background:#f1f5f9;color:#475569;}
+  .status-chip.found{background:#fee2e2;color:#b91c1c;}
+  .status-chip.resolved{background:#dcfce7;color:#15803d;}
+  .status-chip.check{background:#f1f5f9;color:#475569;}
+
+  .issue-card.compact{padding:16px 18px;gap:6px;}
+  .issue-card.compact h3{font-size:14.5px;gap:6px;}
+  .issue-card.compact .issue-row{font-size:12px;line-height:1.5;}
+  .issue-card.compact .issue-row .k{width:52px;font-size:10.5px;}
+  .grid2x2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;flex:1;min-height:0;}
+
+  /* horizontal bar chart */
+  .hbar-wrap{display:flex;flex-direction:column;gap:12px;}
+  .hbar-row{display:grid;grid-template-columns:118px 1fr 56px;align-items:center;gap:12px;}
+  .hbar-row .hb-label{font-size:13.5px;font-weight:700;color:var(--navy);}
+  .hbar-track{background:#eef2f7;border-radius:7px;height:16px;overflow:hidden;}
+  .hbar-fill{height:100%;border-radius:7px;background:var(--indigo);}
+  .hbar-row .hb-value{font-size:13.5px;font-weight:800;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums;}
+  .hbar-row .hb-note{grid-column:1/-1;font-size:12px;color:var(--mute);margin-top:-6px;}
+
+  /* donut chart */
+  .donut-block{display:flex;align-items:center;gap:20px;}
+  .donut{width:104px;height:104px;border-radius:50%;position:relative;flex:none;}
+  .donut-hole{position:absolute;inset:15px;background:var(--card);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+  .donut-hole .dv{font-size:18px;font-weight:800;color:var(--navy);}
+  .donut-hole .dl{font-size:9.5px;color:var(--mute);}
+  .donut-legend{display:flex;flex-direction:column;gap:9px;justify-content:center;}
+  .legend-item{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--slate);}
+  .legend-dot{width:10px;height:10px;border-radius:3px;flex:none;}
+  .legend-item b{color:var(--navy);}
+
+  /* ad / channel metric cards */
+  .adcard{border:1px solid var(--border);border-radius:16px;padding:24px;background:var(--card);display:flex;flex-direction:column;gap:16px;}
+  .adcard .ad-head{display:flex;align-items:center;justify-content:space-between;}
+  .adcard .ad-name{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;}
+  .adcard .ad-metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+  .adcard .ad-metric{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;}
+  .adcard .ad-metric .am-num{font-size:19px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;}
+  .adcard .ad-metric .am-lbl{font-size:11px;color:var(--mute);margin-top:2px;}
+  .adcard .ad-foot{font-size:12.5px;color:var(--slate);line-height:1.6;border-top:1px dashed var(--border);padding-top:12px;}
+  .adcard.c3{padding:14px;gap:9px;}
+  .adcard.c3 .ad-name{font-size:15px;}
+  .adcard.c3 .ad-metrics{grid-template-columns:1fr 1fr;gap:6px;}
+  .adcard.c3 .ad-metric{padding:6px 8px;}
+  .adcard.c3 .ad-metric .am-num{font-size:16px;}
+  .adcard.c3 .ad-metric .am-lbl{font-size:10px;}
+  .adcard.c3 .ad-foot{font-size:11px;padding-top:10px;}
+  .ad-budget{background:#fff;border:1px solid var(--border);border-radius:10px;padding:7px 12px;}
+  .ad-budget .ab-top{display:flex;justify-content:space-between;font-size:12px;color:var(--slate);margin-bottom:6px;}
+  .ad-budget .ab-top b{color:var(--navy);font-size:13px;}
+  .ad-budget .ab-track{background:#eef2f7;border-radius:6px;height:10px;overflow:hidden;}
+  .ad-budget .ab-fill{height:100%;border-radius:6px;background:var(--indigo);}
+
+  /* plan list */
+  .plan-item{display:flex;gap:16px;padding:11px 0;border-bottom:1px solid var(--border);}
+  .plan-item:last-child{border-bottom:none;}
+  .plan-tag{flex:none;width:96px;font-size:12px;font-weight:800;color:#fff;background:var(--indigo);border-radius:8px;height:28px;display:flex;align-items:center;justify-content:center;}
+  .plan-body .pt{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+  .plan-body .pd{font-size:13.5px;color:var(--slate);line-height:1.6;}
+
+  /* section-label — 진행내역/알게된점 구분용 */
+  .sec-label{font-size:12.5px;font-weight:600;color:var(--mute);margin-bottom:10px;}
+
+  /* nav ui (screen only) */
+  .counter{position:fixed;right:22px;bottom:18px;font-size:13px;color:#9ca3af;background:rgba(17,24,39,.55);padding:5px 12px;border-radius:100px;z-index:50;font-variant-numeric:tabular-nums;}
+  .hint{position:fixed;left:22px;bottom:18px;font-size:12px;color:#6b7280;z-index:50;}
+  .clickzone{position:fixed;top:0;bottom:0;width:12%;z-index:40;cursor:pointer;}
+  .clickzone.left{left:0;}
+  .clickzone.right{right:0;}
+
+  @media print{
+    html,body{background:#fff;}
+    .viewport{position:static;display:block;background:#fff;}
+    .stage{transform:none!important;box-shadow:none;width:1280px;margin:0;}
+    .slide{position:static!important;display:flex!important;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .slide:last-child{page-break-after:auto;}
+    .counter,.hint,.clickzone{display:none!important;}
+    @page{size:338.67mm 190.5mm;margin:0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="viewport">
+  <div class="stage" id="stage">
+
+    <!-- 1. 표지 -->
+    <section class="slide cover active">
+      <div class="brand">FACTAGORA</div>
+      <div class="tag">Marketing Report</div>
+      <h1>factagora.ai<br>마케팅 진행 현황</h1>
+      <div class="period">[YYYY.MM.DD] &nbsp;–&nbsp; [YYYY.MM.DD]</div>
+      <div class="foot">작성일 [YYYY.MM.DD] · GA4 / [채널1] / [채널2] Ads 데이터 기준</div>
+    </section>
+
+    <!-- 2. 금주 전체 흐름 (Overview) -->
+    <section class="slide">
+      <div class="eyebrow">Overview</div>
+      <h1 class="title">금주 전체 흐름</h1>
+      <div class="subtitle">GA4 [도메인/전체] 기준 · [기간] (지난주 [기간])</div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="num">[000]</div>
+          <div class="delta up">▲ [00%]</div>
+          <div class="lbl">활성 사용자</div>
+        </div>
+        <div class="kpi">
+          <div class="num">[000]</div>
+          <div class="delta up">▲ [00%]</div>
+          <div class="lbl">신규 사용자</div>
+        </div>
+        <div class="kpi">
+          <div class="num">[00]</div>
+          <div class="delta down">▼ [00%]</div>
+          <div class="lbl">전환(Key Event) 수</div>
+        </div>
+        <div class="kpi hero">
+          <div class="num">[0.0%]</div>
+          <div class="delta up">▲ [0.0%p]</div>
+          <div class="lbl">전환율 (전환수/활성사용자)</div>
+        </div>
+        <div class="kpi">
+          <div class="num">[₩000,000]</div>
+          <div class="delta down">▼ [00%]</div>
+          <div class="lbl">총 지출 (전 채널)</div>
+        </div>
+      </div>
+
+      <table class="data">
+        <tr>
+          <th>채널</th><th class="num">이번주</th><th class="num">지난주</th><th class="num">증감</th><th>비고</th>
+        </tr>
+        <tr>
+          <td><b>[채널명 1]</b></td><td class="num">[00]</td><td class="num">[00]</td><td class="num updn up">[+00%]</td>
+          <td>[신규/변동 사유]</td>
+        </tr>
+        <tr>
+          <td><b>[채널명 2]</b></td><td class="num">[00]</td><td class="num">[00]</td><td class="num updn down">[-00%]</td>
+          <td>[신규/변동 사유]</td>
+        </tr>
+        <tr>
+          <td><b>[채널명 3]</b></td><td class="num">[00]</td><td class="num">[00]</td><td class="num">[집계 대기]</td>
+          <td>[신규/변동 사유]</td>
+        </tr>
+      </table>
+
+      <div class="card neutral" style="margin-top:18px;">
+        <h3>이번주 구조 변화</h3>
+        <ul>
+          <li>[예: 유료 유입의 축이 A채널 → B채널로 이동]</li>
+          <li>[예: OO 도메인 유입 00 → 00으로 N배]</li>
+          <li>[특이사항 없으면 "특이사항 없음"으로 명시]</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. 이번주 알게된 것 (Key Takeaways) -->
+    <section class="slide">
+      <div class="eyebrow">Key Takeaways</div>
+      <h1 class="title">이번주 알게된 것</h1>
+      <div class="subtitle">다음주 실행은 이 세 가지에서 나온다</div>
+      <div class="divider"></div>
+
+      <div class="grid3" style="margin-bottom:0;">
+        <div class="card">
+          <div class="sec-label">[카테고리 1 · 예: 전환]</div>
+          <h3>[핵심 발견 한 줄 헤드라인]</h3>
+          <ul>
+            <li>[근거 수치 1]</li>
+            <li>[근거 수치 2]</li>
+            <li>[근거 수치 3]</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="sec-label">[카테고리 2 · 예: 채널]</div>
+          <h3>[핵심 발견 한 줄 헤드라인]</h3>
+          <ul>
+            <li>[근거 수치 1]</li>
+            <li>[근거 수치 2]</li>
+            <li>[근거 수치 3]</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="sec-label">[카테고리 3 · 예: 수요/유저]</div>
+          <h3>[핵심 발견 한 줄 헤드라인]</h3>
+          <ul>
+            <li>[근거 수치 1]</li>
+            <li>[근거 수치 2]</li>
+            <li>[근거 수치 3]</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-note" style="font-size:14px;color:var(--slate);"><b style="color:var(--navy);">다음주 과제 세 개</b> — [과제 1] · [과제 2] · [과제 3]</div>
+    </section>
+
+    <!-- 4. 채널별 비용 분배 (전 채널) -->
+    <section class="slide">
+      <div class="eyebrow">Budget Allocation</div>
+      <h1 class="title">채널별 비용 분배</h1>
+      <div class="subtitle">전 채널 지출 · [기간] 누적 기준</div>
+
+      <div class="kpi-row n4">
+        <div class="kpi hero"><div class="num">[₩000,000]</div><div class="lbl">총 지출 (전 채널)</div></div>
+        <div class="kpi"><div class="num">[N]개</div><div class="lbl">집행 중 채널 수</div></div>
+        <div class="kpi"><div class="num">[₩0,000]</div><div class="lbl">평균 CPA (전환당 비용)</div></div>
+        <div class="kpi"><div class="num">[00%]</div><div class="lbl">전체 예산 소진율</div></div>
+      </div>
+
+      <div class="hbar-wrap" style="margin-bottom:20px;">
+        <div class="hbar-row">
+          <div class="hb-label">[채널 1]</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:100%;background:var(--indigo);"></div></div>
+          <div class="hb-value">[00%]</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hb-label">[채널 2]</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:00%;background:var(--sky);"></div></div>
+          <div class="hb-value">[00%]</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hb-label">[채널 3]</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:00%;background:var(--amber);"></div></div>
+          <div class="hb-value">[00%]</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hb-label">[채널 4]</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:00%;background:var(--red);"></div></div>
+          <div class="hb-value">[00%]</div>
+        </div>
+        <div class="hb-note">막대 = 총 지출 대비 채널별 비중(%). 통화 단위가 다르면 원화 환산 기준 명시.</div>
+      </div>
+
+      <table class="data">
+        <tr>
+          <th>채널</th><th class="num">지출</th><th class="num">비중</th><th class="num">목표 예산</th><th class="num">집행률</th><th class="num">CPA/CPC</th><th>메모</th>
+        </tr>
+        <tr>
+          <td><b>[채널 1]</b></td><td class="num">[₩0,000]</td><td class="num">[00%]</td><td class="num">[₩0,000]</td><td class="num">[00%]</td><td class="num">[₩000]</td><td>[메모]</td>
+        </tr>
+        <tr>
+          <td><b>[채널 2]</b></td><td class="num">[₩0,000]</td><td class="num">[00%]</td><td class="num">[₩0,000]</td><td class="num">[00%]</td><td class="num">[₩000]</td><td>[메모]</td>
+        </tr>
+        <tr>
+          <td><b>[채널 3]</b></td><td class="num">[₩0,000]</td><td class="num">[00%]</td><td class="num">[₩0,000]</td><td class="num">[00%]</td><td class="num">[₩000]</td><td>[메모]</td>
+        </tr>
+        <tr>
+          <td><b>[채널 4 · 오가닉/기타]</b></td><td class="num">[₩0 / 무료]</td><td class="num">[00%]</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>[메모]</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- 5. 전환 퍼널 & KPI 전환율 -->
+    <section class="slide">
+      <div class="eyebrow">Conversion</div>
+      <h1 class="title">전환 퍼널 &amp; KPI 전환율</h1>
+      <div class="subtitle">[유입] → [랜딩] → [핵심 액션] → [전환/Key Event] · [기간]</div>
+
+      <div class="kpi-row n3">
+        <div class="kpi hero"><div class="num hero">[0.0%]</div><div class="lbl">전체 전환율 (전환수 / 유입수)</div></div>
+        <div class="kpi"><div class="num">[00]</div><div class="lbl">전환(Key Event) 수</div></div>
+        <div class="kpi"><div class="num">[₩0,000]</div><div class="lbl">전환당 비용 (CPA)</div></div>
+      </div>
+
+      <div class="funnel">
+        <div class="fstep">
+          <div class="fname">[유입]</div>
+          <div class="fnum">[000]</div>
+          <div class="fpct">전체 100%</div>
+        </div>
+        <div class="farrow">→</div>
+        <div class="fstep">
+          <div class="fname">[랜딩 도달]</div>
+          <div class="fnum">[000]</div>
+          <div class="fpct">[00%]</div>
+        </div>
+        <div class="farrow">→</div>
+        <div class="fstep">
+          <div class="fname">[핵심 액션 · 예: Follow Claim]</div>
+          <div class="fnum">[00]</div>
+          <div class="fpct">[00%]</div>
+        </div>
+        <div class="farrow">→</div>
+        <div class="fstep dead">
+          <div class="fname">[전환 · 예: Sign Up]</div>
+          <div class="fnum">[0]</div>
+          <div class="fpct">[00%]</div>
+        </div>
+      </div>
+
+      <div class="card bad">
+        <div style="font-size:13px;color:var(--red);line-height:1.6;"><b>[가장 큰 이탈 구간]</b> [예: 핵심 액션 이후 전환 0건 — 어느 단계에서 왜 끊기는지 설명]</div>
+      </div>
+    </section>
+
+    <!-- 6. [채널 A] 상세 — 이 슬라이드를 채널 수만큼 복사해서 사용 -->
+    <section class="slide">
+      <div class="eyebrow">Channel 01</div>
+      <h1 class="title">[채널 A명] 상세</h1>
+      <div class="subtitle">[기간] · [비고 · 예: 캠페인명]</div>
+
+      <div class="kpi-row n3" style="margin-bottom:20px;">
+        <div class="kpi"><div class="num">[0,000]</div><div class="lbl">노출</div></div>
+        <div class="kpi"><div class="num">[000]</div><div class="lbl">클릭</div></div>
+        <div class="kpi"><div class="num">[0.00%]</div><div class="lbl">CTR</div></div>
+      </div>
+
+      <div style="display:flex;gap:24px;flex:1;min-height:0;">
+        <div style="flex:1.4;">
+          <table class="data">
+            <tr>
+              <th>광고그룹 / 소재</th><th class="num">노출</th><th class="num">클릭</th><th class="num">CTR</th><th class="num">지난주 CTR</th>
+            </tr>
+            <tr><td>[소재명 1]</td><td class="num">[000]</td><td class="num">[00]</td><td class="num">[0.00%]</td><td class="num">[0.00%]</td></tr>
+            <tr><td>[소재명 2]</td><td class="num">[000]</td><td class="num">[00]</td><td class="num">[0.00%]</td><td class="num">[0.00%]</td></tr>
+            <tr><td>[소재명 3]</td><td class="num">[000]</td><td class="num">[00]</td><td class="num">[0.00%]</td><td class="num">—</td></tr>
+          </table>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:14px;">
+          <div class="card">
+            <div class="sec-label">진행 내역</div>
+            <ul>
+              <li>[이번주 실제로 한 것 1]</li>
+              <li>[이번주 실제로 한 것 2]</li>
+            </ul>
+          </div>
+          <div class="card neutral">
+            <div class="sec-label" style="color:var(--indigo);">알게된 점</div>
+            <ul>
+              <li>[데이터에서 새로 알게 된 것 1]</li>
+              <li>[데이터에서 새로 알게 된 것 2]</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. [채널 B] 상세 — 이 슬라이드도 채널 수만큼 복사해서 사용 -->
+    <section class="slide">
+      <div class="eyebrow">Channel 02</div>
+      <h1 class="title">[채널 B명] 상세</h1>
+      <div class="subtitle">[기간] · [비고]</div>
+
+      <div class="kpi-row n3" style="margin-bottom:20px;">
+        <div class="kpi"><div class="num">[00]</div><div class="lbl">[지표 1 · 예: 게시물 수]</div></div>
+        <div class="kpi"><div class="num">[0,000]</div><div class="lbl">[지표 2 · 예: 노출]</div></div>
+        <div class="kpi"><div class="num">[00%]</div><div class="lbl">[지표 3 · 예: 참여율]</div></div>
+      </div>
+
+      <div style="display:flex;gap:24px;flex:1;min-height:0;">
+        <div style="flex:1.4;">
+          <table class="data">
+            <tr>
+              <th>항목</th><th class="num">이번주</th><th class="num">지난주</th><th class="num">증감</th>
+            </tr>
+            <tr><td>[항목 1]</td><td class="num">[000]</td><td class="num">[000]</td><td class="num updn up">[+00%]</td></tr>
+            <tr><td>[항목 2]</td><td class="num">[000]</td><td class="num">[000]</td><td class="num updn down">[-00%]</td></tr>
+            <tr><td>[항목 3]</td><td class="num">[000]</td><td class="num">[000]</td><td class="num">[집계 대기]</td></tr>
+          </table>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:14px;">
+          <div class="card">
+            <div class="sec-label">진행 내역</div>
+            <ul>
+              <li>[이번주 실제로 한 것 1]</li>
+              <li>[이번주 실제로 한 것 2]</li>
+            </ul>
+          </div>
+          <div class="card neutral">
+            <div class="sec-label" style="color:var(--indigo);">알게된 점</div>
+            <ul>
+              <li>[데이터에서 새로 알게 된 것 1]</li>
+              <li>[데이터에서 새로 알게 된 것 2]</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 종합 성과 / 유저 지표 -->
+    <section class="slide">
+      <div class="eyebrow">Performance</div>
+      <h1 class="title">factagora.ai 성과 / 유저 지표</h1>
+      <div class="subtitle">[기간] 종합 지표</div>
+
+      <div class="kpi-row">
+        <div class="kpi"><div class="num">[000]</div><div class="lbl">활성 유저</div></div>
+        <div class="kpi"><div class="num">[00.0%]</div><div class="lbl">참여율</div></div>
+        <div class="kpi"><div class="num">[0분 00초]</div><div class="lbl">평균 참여시간</div></div>
+        <div class="kpi"><div class="num">[0,000]</div><div class="lbl">총 페이지뷰</div></div>
+        <div class="kpi"><div class="num red">[00.0%]</div><div class="lbl">전체 이탈률</div></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>재방문율 <span style="font-size:11px;color:var(--mute);font-weight:400;">(기간 내 세션 2회 이상)</span></h3>
+          <div class="donut-block">
+            <div class="donut" style="background:conic-gradient(var(--red) 0% 00%, var(--indigo) 00% 100%);">
+              <div class="donut-hole"><div class="dv">[00%]</div><div class="dl">재방문</div></div>
+            </div>
+            <div class="donut-legend">
+              <div class="legend-item"><span class="legend-dot" style="background:var(--red);"></span>재방문(2회+) <b>[00명]</b></div>
+              <div class="legend-item"><span class="legend-dot" style="background:var(--indigo);"></span>1회만 방문 <b>[000명]</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>디바이스 분포</h3>
+          <div class="donut-block">
+            <div class="donut" style="background:conic-gradient(var(--indigo) 0% 00%, var(--sky) 00% 00%, var(--amber) 00% 100%);">
+              <div class="donut-hole"><div class="dv">[00%]</div><div class="dl">모바일</div></div>
+            </div>
+            <div class="donut-legend">
+              <div class="legend-item"><span class="legend-dot" style="background:var(--indigo);"></span>모바일 <b>[000명]</b></div>
+              <div class="legend-item"><span class="legend-dot" style="background:var(--sky);"></span>데스크톱 <b>[000명]</b></div>
+              <div class="legend-item"><span class="legend-dot" style="background:var(--amber);"></span>태블릿 <b>[00명]</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. 이슈 발견 및 조치 (이슈 2개면 grid2, 3~4개면 grid2x2) -->
+    <section class="slide">
+      <div class="eyebrow">Issues &amp; Actions</div>
+      <h1 class="title">이슈 발견 및 조치 사항</h1>
+      <div class="subtitle">[기간] 중 발견한 이슈와 대응 현황</div>
+
+      <div class="grid2x2">
+        <div class="issue-card compact">
+          <h3>[아이콘] [채널] — [이슈 제목]</h3>
+          <span class="status-chip found">확인 필요</span>
+          <div class="issue-row"><div class="k">증상</div><div class="v">[무슨 문제가 보였는지]</div></div>
+          <div class="issue-row"><div class="k">원인</div><div class="v">[알아낸/추정 원인]</div></div>
+          <div class="issue-row"><div class="k">조치</div><div class="v">[이번주 또는 다음주 조치]</div></div>
+        </div>
+
+        <div class="issue-card compact">
+          <h3>[아이콘] [채널] — [이슈 제목]</h3>
+          <span class="status-chip progress">조치 진행 중</span>
+          <div class="issue-row"><div class="k">증상</div><div class="v">[무슨 문제가 보였는지]</div></div>
+          <div class="issue-row"><div class="k">원인</div><div class="v">[알아낸/추정 원인]</div></div>
+          <div class="issue-row"><div class="k">조치</div><div class="v">[이번주 또는 다음주 조치]</div></div>
+        </div>
+
+        <div class="issue-card compact">
+          <h3>[아이콘] [채널] — [이슈 제목]</h3>
+          <span class="status-chip resolved">조치 완료</span>
+          <div class="issue-row"><div class="k">증상</div><div class="v">[무슨 문제가 보였는지]</div></div>
+          <div class="issue-row"><div class="k">조치</div><div class="v">[취한 조치와 결과]</div></div>
+        </div>
+
+        <div class="issue-card compact">
+          <h3>[아이콘] [채널] — [이슈 제목]</h3>
+          <span class="status-chip check">확인 필요</span>
+          <div class="issue-row"><div class="k">증상</div><div class="v">[무슨 문제가 보였는지]</div></div>
+          <div class="issue-row"><div class="k">조치</div><div class="v">[다음주 확인 계획]</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. 다음 스텝 (차주 진행 계획) -->
+    <section class="slide">
+      <div class="eyebrow">Next Steps</div>
+      <h1 class="title">다음 스텝</h1>
+      <div class="subtitle">[다음 기간] 우선순위</div>
+
+      <div style="flex:1;">
+        <div class="plan-item">
+          <div class="plan-tag">[채널 1]</div>
+          <div class="plan-body">
+            <div class="pt">[다음주 핵심 액션 한 줄]</div>
+            <div class="pd">[구체적으로 무엇을 어떻게 할지]</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-tag">[채널 2]</div>
+          <div class="plan-body">
+            <div class="pt">[다음주 핵심 액션 한 줄]</div>
+            <div class="pd">[구체적으로 무엇을 어떻게 할지]</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-tag">[채널 3]</div>
+          <div class="plan-body">
+            <div class="pt">[다음주 핵심 액션 한 줄]</div>
+            <div class="pd">[구체적으로 무엇을 어떻게 할지]</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-tag">제품</div>
+          <div class="plan-body">
+            <div class="pt">[전환/온보딩 관련 다음주 액션]</div>
+            <div class="pd">[구체적으로 무엇을 어떻게 할지]</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-tag">리텐션</div>
+          <div class="plan-body">
+            <div class="pt">[재방문 유도 다음주 액션]</div>
+            <div class="pd">[구체적으로 무엇을 어떻게 할지]</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-tag">콘텐츠</div>
+          <div class="plan-body">
+            <div class="pt">[콘텐츠→제품 연결 다음주 액션]</div>
+            <div class="pd">[구체적으로 무엇을 어떻게 할지]</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-note">factagora.ai · Marketing Report · [YYYY.MM.DD–MM.DD]</div>
+    </section>
+
+  </div>
+</div>
+
+<div class="counter" id="counter"></div>
+<div class="hint">← → Space PageUp/Down 이동 · F 전체화면 · Esc 해제 · Home/End 처음·끝</div>
+<div class="clickzone left" id="zoneLeft"></div>
+<div class="clickzone right" id="zoneRight"></div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var idx = 0;
+  var stage = document.getElementById('stage');
+  var counter = document.getElementById('counter');
+
+  function render(){
+    slides.forEach(function(s,i){ s.classList.toggle('active', i===idx); });
+    counter.textContent = (idx+1) + ' / ' + total;
+  }
+  function go(n){
+    idx = Math.max(0, Math.min(total-1, n));
+    render();
+  }
+  function next(){ go(idx+1); }
+  function prev(){ go(idx-1); }
+
+  function fitScale(){
+    var s = Math.min(window.innerWidth/1280, window.innerHeight/720);
+    stage.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fitScale);
+  fitScale();
+
+  document.addEventListener('keydown', function(e){
+    switch(e.key){
+      case 'ArrowRight': case 'ArrowDown': case ' ': case 'PageDown':
+        e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+        e.preventDefault(); prev(); break;
+      case 'Home':
+        e.preventDefault(); go(0); break;
+      case 'End':
+        e.preventDefault(); go(total-1); break;
+      case 'f': case 'F':
+        toggleFullscreen(); break;
+      case 'Escape':
+        if(document.fullscreenElement) document.exitFullscreen();
+        break;
+    }
+  });
+
+  function toggleFullscreen(){
+    if(!document.fullscreenElement){
+      document.documentElement.requestFullscreen().catch(function(){});
+    } else {
+      document.exitFullscreen();
+    }
+  }
+
+  document.getElementById('zoneLeft').addEventListener('click', prev);
+  document.getElementById('zoneRight').addEventListener('click', next);
+
+  render();
+})();
+</script>
+</body>
+</html>

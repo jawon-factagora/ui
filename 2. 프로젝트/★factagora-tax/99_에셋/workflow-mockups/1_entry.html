@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 24px; width: 650px; }
+.q { padding: 14px; font-size: 13px; color: #475569; height: 76px; line-height: 1.45; }
+.input { width: 650px; margin-top: 18px; border: 1.5px solid #93c5fd; border-radius: 10px; padding: 14px 16px; height: 92px; position: relative; }
+.input .ph { color: #94a3b8; }
+.input .bar { position: absolute; bottom: 12px; left: 16px; display: flex; gap: 14px; font-size: 12px; color: #475569; }
+.wf { width: 650px; margin-top: 26px; }
+.wf .label { font-size: 12px; color: #64748b; margin-bottom: 8px; display: flex; justify-content: space-between; }
+.wfrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.wfc { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.wfc b { font-size: 13px; font-weight: 600; }
+.wfc span { font-size: 12px; color: #64748b; }
+.wfc.on { border-color: #93c5fd; background: #f8fbff; }
+.right { width: 280px; margin-left: 60px; padding: 18px; height: 300px; font-size: 13px; }
+</style></head><body>
+<div class="side">
+  <div class="org"><div class="logo"></div>Factagora, Inc.</div>
+  <div class="nav">
+    <div>＋ New chat</div>
+    <div class="hl" style="position:relative">⚡ Workflows <span class="new">NEW</span><div class="note" style="right:-34px;top:6px">1</div></div>
+    <div>▤ Collections</div>
+  </div>
+  <div class="user">Jawon Kim<small>Factagora, Inc.</small></div>
+</div>
+<div class="main">
+  <div class="top" style="justify-content:flex-end">🔔 &nbsp; ?</div>
+  <div class="content" style="display:flex;padding-top:56px">
+    <div>
+      <h1>Ask any 2026 individual tax question.</h1>
+      <div class="sub">Get the answer with the code section,<br>the IRS form instruction, and the tax year it applies to.</div>
+      <div class="grid">
+        <div class="card q">How does the SALT cap phase down in 2026?</div>
+        <div class="card q">Who can deduct tips on Schedule 1-A?</div>
+        <div class="card q">How does the new overtime deduction work?</div>
+      </div>
+      <div class="input"><span class="ph">Ask anything</span>
+        <div class="bar"><span>📅 Tax year 2026 ▾</span><span>📍 Federal ▾</span><span>⟡ Collections ▾</span></div></div>
+      <div class="wf hl" style="position:relative">
+        <div class="note" style="right:-34px;top:-4px">2</div>
+        <div class="label"><span>Or start from a workflow</span><span style="color:#2563eb;font-weight:600">See all workflows →</span></div>
+        <div class="wfrow">
+          <div class="card wfc on"><b>2026 OBBBA impact check</b><span>Client profile → deductions that apply</span><span class="tag blue" style="align-self:flex-start">Start · ~2 min</span></div>
+          <div class="card wfc"><b>Client question → memo</b><span>Research memo with citations</span><span class="tag" style="align-self:flex-start">Coming soon</span></div>
+          <div class="card wfc"><b>2025 vs 2026 comparison</b><span>What changed for this client</span><span class="tag" style="align-self:flex-start">Coming soon</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card right">
+      <div class="muted">Firm knowledge</div>
+      <div style="color:#16a34a;margin-top:4px">+4,699 files this week</div>
+      <div style="height:120px;margin:14px 0;background:repeating-linear-gradient(90deg,#eff6ff 0 16px,#fff 16px 20px)"></div>
+      <div style="display:flex;justify-content:space-between"><span class="muted">Collections</span>4</div>
+    </div>
+  </div>
+</div>
+</body></html>

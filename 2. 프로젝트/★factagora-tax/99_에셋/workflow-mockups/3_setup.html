@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.wrap { display: flex; gap: 28px; margin-top: 22px; }
+.form { width: 470px; padding: 20px; }
+.row { margin-bottom: 16px; }
+.row label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 7px; }
+.row .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.field { border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lanes { flex: 1; padding: 20px; }
+.lanegrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+.lane { border-radius: 10px; background: #f8fafc; padding: 12px; height: 300px; }
+.lane h4 { font-size: 12px; font-weight: 700; color: #1e293b; }
+.lane small { font-size: 11px; color: #64748b; display: block; margin: 3px 0 10px; }
+.ghost { border: 1.5px dashed #cbd5e1; border-radius: 8px; padding: 9px; font-size: 11.5px; color: #94a3b8; margin-bottom: 8px; background: #fff; }
+.ghost.fill { border-style: solid; border-color: #93c5fd; color: #1e40af; }
+.arrow { text-align: center; color: #94a3b8; }
+</style></head><body>
+<div class="side">
+  <div class="org"><div class="logo"></div>Factagora, Inc.</div>
+  <div class="nav"><div>＋ New chat</div><div class="on">⚡ Workflows <span class="new">NEW</span></div><div>▤ Collections</div></div>
+  <div class="user">Jawon Kim<small>Factagora, Inc.</small></div>
+</div>
+<div class="main">
+  <div class="top">Workflows / <b>2026 OBBBA impact check</b></div>
+  <div class="content" style="padding-top:26px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div><h2>2026 OBBBA impact check</h2>
+      <div class="sub">See which new deductions apply to this client for tax year 2026. Every number comes from the source text.</div></div>
+      <div style="display:flex;gap:8px"><span class="tag">Tax year 2026</span><span class="tag">Federal</span><span class="tag green">Collection: US Federal Tax</span></div>
+    </div>
+    <div class="wrap">
+      <div class="card form hl" style="position:relative">
+        <div class="note" style="left:-12px;top:-12px">1</div>
+        <div style="font-weight:600;margin-bottom:14px">Client facts <span class="muted" style="font-weight:400;font-size:12px">· or describe the client in chat</span></div>
+        <div class="row"><label>Filing status</label><div class="chips"><span class="chip">Single</span><span class="chip on">MFJ</span><span class="chip">MFS</span><span class="chip">HoH</span></div></div>
+        <div class="row"><label>Ages (taxpayer / spouse)</label><div class="two"><div class="field">66</div><div class="field">63</div></div></div>
+        <div class="row"><label>Qualified tips (taxpayer / spouse)</label><div class="two"><div class="field">$18,000</div><div class="field">$12,000</div></div></div>
+        <div class="row"><label>Overtime premium paid (FLSA)</label><div class="field">$4,000</div></div>
+        <div class="row"><label>Modified AGI</label><div class="field">$110,000</div></div>
+        <div class="row"><label>State and local taxes paid</label><div class="field">$9,000</div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+          <span class="muted" style="font-size:12px">Missing a field? We'll ask once, then answer by case.</span>
+          <span class="btn primary">Start workflow →</span></div>
+      </div>
+      <div class="card lanes hl" style="position:relative">
+        <div class="note" style="left:-12px;top:-12px">2</div>
+        <div style="font-weight:600">What you'll get</div>
+        <div class="muted" style="font-size:12px;margin-top:3px">4 steps. Each step runs on the selected collection and shows its sources.</div>
+        <div class="lanegrid">
+          <div class="lane"><h4>1 · Client facts</h4><small>Confirm what changes the answer</small><div class="ghost fill">MFJ · 66 / 63</div><div class="ghost fill">MAGI $110,000</div><div class="ghost">Missing facts asked once</div></div>
+          <div class="lane"><h4>2 · Provisions that apply</h4><small>Schedule 1-A, SALT, CTC…</small><div class="ghost">Qualified tips</div><div class="ghost">Overtime</div><div class="ghost">Senior deduction</div><div class="ghost">SALT cap</div></div>
+          <div class="lane"><h4>3 · Amounts</h4><small>Limits and phase-outs from source</small><div class="ghost">Deduction by item</div><div class="ghost">Standard vs itemized</div></div>
+          <div class="lane"><h4>4 · Documents & email</h4><small>What to request, client email draft</small><div class="ghost">Documents to collect</div><div class="ghost">Draft client email</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

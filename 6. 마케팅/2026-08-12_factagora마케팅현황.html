@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>factagora.ai 마케팅 진행 현황</title>
+<style>
+  :root{
+    --navy:#111827;
+    --slate:#475569;
+    --mute:#94a3b8;
+    --indigo:#1B66E6;
+    --indigo-l:#eaf2fe;
+    --sky:#cbd5e1;
+    --green:#15803d;
+    --green-l:#f0fdf4;
+    --red:#dc2626;
+    --red-l:#fef2f2;
+    --amber:#e2e8f0;
+    --amber-l:#f8fafc;
+    --bg:#ffffff;
+    --card:#ffffff;
+    --border:#e2e8f0;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#0b0c10;font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+
+  .viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b0c10;overflow:hidden;}
+  .stage{width:1280px;height:720px;position:relative;background:var(--bg);box-shadow:0 20px 60px rgba(0,0,0,.5);flex:none;}
+
+  .slide{position:absolute;inset:0;width:1280px;height:720px;display:none;flex-direction:column;padding:64px 72px;color:var(--navy);overflow:hidden;}
+  .slide.active{display:flex;}
+
+  .eyebrow{font-size:13px;font-weight:700;color:var(--indigo);letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px;}
+  h1.title{font-size:36px;font-weight:900;margin:0 0 6px;color:var(--navy);letter-spacing:-.025em;}
+  .subtitle{font-size:15px;font-weight:400;color:var(--slate);margin:0 0 28px;}
+  .divider{height:1px;background:var(--border);margin:0 0 28px;}
+
+  /* ---------- COVER ---------- */
+  .cover{background:linear-gradient(135deg,#0b1e42 0%,#123e9e 45%,#1b66e6 100%);color:#fff;justify-content:center;align-items:flex-start;padding:96px;}
+  .cover .tag{font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#93c5fd;margin-bottom:22px;}
+  .cover h1{font-size:56px;font-weight:800;margin:0 0 18px;line-height:1.25;letter-spacing:-.02em;}
+  .cover .period{font-size:20px;color:#bfdbfe;margin:0 0 60px;}
+  .cover .foot{font-size:14px;color:#60a5fa;position:absolute;bottom:64px;left:96px;}
+  .cover .brand{position:absolute;top:64px;right:96px;font-size:15px;font-weight:700;color:#dbeafe;letter-spacing:.04em;}
+
+  /* ---------- generic layout helpers ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1;min-height:0;}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:20px 22px;}
+  .card h3{margin:0 0 12px;font-size:16px;font-weight:700;}
+  .card ul{margin:0;padding:0;list-style:none;}
+  .card li{font-size:14.5px;line-height:1.65;color:var(--slate);margin-bottom:8px;padding-left:15px;position:relative;}
+  .card li:last-child{margin-bottom:0;}
+  .card li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:1px;background:var(--indigo);}
+  .card li b{color:var(--navy);}
+
+  .good{border-color:#bbf7d0;background:var(--green-l);}
+  .good h3{color:var(--green);}
+  .bad{border-color:#fecaca;background:var(--red-l);}
+  .bad h3{color:var(--red);}
+  .warn{border-color:var(--border);background:#fff;}
+  .warn h3{color:var(--navy);}
+  .neutral{border-color:#c7d2fe;background:var(--indigo-l);}
+  .neutral h3{color:var(--indigo);}
+
+  .kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:26px;}
+  .kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;}
+  .kpi .num{font-size:26px;font-weight:800;color:var(--navy);letter-spacing:-.01em;}
+  .kpi .num.red{color:var(--red);}
+  .kpi .num.green{color:var(--green);}
+  .kpi .lbl{font-size:12.5px;color:var(--slate);margin-top:4px;}
+
+  table.data{width:100%;border-collapse:collapse;font-size:14px;}
+  table.data th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);border-bottom:2px solid var(--border);padding:8px 10px;font-weight:700;}
+  table.data td{padding:10px 10px;border-bottom:1px solid var(--border);color:var(--navy);}
+  table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums;}
+  table.data tr:last-child td{border-bottom:none;}
+  .pill{display:inline-block;padding:2px 9px;border-radius:100px;font-size:12px;font-weight:700;}
+  .pill.red{background:#fee2e2;color:#b91c1c;}
+  .pill.green{background:#dcfce7;color:#15803d;}
+  .pill.amber{background:#fee2e2;color:#b91c1c;}
+
+  .footer-note{margin-top:auto;padding-top:16px;font-size:12px;color:var(--mute);}
+
+  /* funnel */
+  .funnel{display:flex;align-items:stretch;gap:0;margin:18px 0 22px;}
+  .fstep{flex:1;position:relative;padding:18px 20px;background:var(--indigo-l);border:1px solid #c7d2fe;}
+  .fstep:first-child{border-radius:12px 0 0 12px;}
+  .fstep:last-child{border-radius:0 12px 12px 0;}
+  .fstep .fname{font-size:13px;color:var(--indigo);font-weight:700;margin-bottom:6px;}
+  .fstep .fnum{font-size:30px;font-weight:800;color:var(--navy);}
+  .fstep .fpct{font-size:13px;color:var(--slate);margin-top:2px;}
+  .fstep.dead{background:var(--red-l);border-color:#fecaca;}
+  .fstep.dead .fname{color:var(--red);}
+  .farrow{display:flex;align-items:center;justify-content:center;width:44px;color:var(--mute);font-size:20px;}
+
+  /* content cards */
+  .content-item{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:var(--card);}
+  .content-item .ci-title{font-size:14.5px;font-weight:600;color:var(--navy);}
+  .content-item .ci-meta{font-size:12.5px;color:var(--mute);margin-top:2px;}
+  .content-item .ci-stats{text-align:right;font-size:13px;color:var(--slate);white-space:nowrap;padding-left:16px;}
+  .content-item .ci-stats b{color:var(--navy);}
+
+  /* issue cards */
+  .issue-card{border:1px solid var(--border);border-radius:14px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:10px;}
+  .issue-card h3{margin:0;font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;}
+  .issue-row{display:flex;gap:10px;font-size:13.5px;line-height:1.6;}
+  .issue-row .k{flex:none;width:64px;font-weight:700;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.03em;padding-top:2px;}
+  .issue-row .v{color:var(--slate);}
+  .issue-row .v b{color:var(--navy);}
+  .status-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:100px;width:fit-content;}
+  .status-chip.progress{background:#f1f5f9;color:#475569;}
+  .status-chip.found{background:#fee2e2;color:#b91c1c;}
+  .status-chip.resolved{background:#dcfce7;color:#15803d;}
+  .status-chip.check{background:#f1f5f9;color:#475569;}
+
+  /* compact issue cards (4-up) */
+  .issue-card.compact{padding:16px 18px;gap:6px;}
+  .issue-card.compact h3{font-size:14.5px;gap:6px;}
+  .issue-card.compact .issue-row{font-size:12px;line-height:1.5;}
+  .issue-card.compact .issue-row .k{width:52px;font-size:10.5px;}
+  .grid2x2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;flex:1;min-height:0;}
+
+  /* horizontal bar chart */
+  .hbar-wrap{display:flex;flex-direction:column;gap:12px;}
+  .hbar-row{display:grid;grid-template-columns:118px 1fr 56px;align-items:center;gap:12px;}
+  .hbar-row .hb-label{font-size:13.5px;font-weight:700;color:var(--navy);}
+  .hbar-track{background:#eef2f7;border-radius:7px;height:16px;overflow:hidden;}
+  .hbar-fill{height:100%;border-radius:7px;background:var(--indigo);}
+  .hbar-row .hb-value{font-size:13.5px;font-weight:800;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums;}
+  .hbar-row .hb-note{grid-column:1/-1;font-size:12px;color:var(--mute);margin-top:-6px;}
+
+  /* donut chart */
+  .donut-block{display:flex;align-items:center;gap:20px;}
+  .donut{width:104px;height:104px;border-radius:50%;position:relative;flex:none;}
+  .donut-hole{position:absolute;inset:15px;background:var(--card);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+  .donut-hole .dv{font-size:18px;font-weight:800;color:var(--navy);}
+  .donut-hole .dl{font-size:9.5px;color:var(--mute);}
+  .donut-legend{display:flex;flex-direction:column;gap:9px;justify-content:center;}
+  .legend-item{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--slate);}
+  .legend-dot{width:10px;height:10px;border-radius:3px;flex:none;}
+  .legend-item b{color:var(--navy);}
+
+  /* ad platform metric cards */
+  .adcard{border:1px solid var(--border);border-radius:16px;padding:24px;background:var(--card);display:flex;flex-direction:column;gap:16px;}
+  .adcard .ad-head{display:flex;align-items:center;justify-content:space-between;}
+  .adcard .ad-name{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;}
+  .adcard .ad-metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+  .adcard .ad-metric{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;}
+  .adcard .ad-metric .am-num{font-size:19px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;}
+  .adcard .ad-metric .am-lbl{font-size:11px;color:var(--mute);margin-top:2px;}
+  .adcard .ad-foot{font-size:12.5px;color:var(--slate);line-height:1.6;border-top:1px dashed var(--border);padding-top:12px;}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+  .adcard.c3{padding:14px;gap:9px;}
+  .adcard.c3 .ad-name{font-size:15px;}
+  .adcard.c3 .ad-metrics{grid-template-columns:1fr 1fr;gap:6px;}
+  .adcard.c3 .ad-metric{padding:6px 8px;}
+  .adcard.c3 .ad-metric .am-num{font-size:16px;}
+  .adcard.c3 .ad-metric .am-lbl{font-size:10px;}
+  .adcard.c3 .ad-foot{font-size:11px;padding-top:10px;}
+  .ad-budget{background:#fff;border:1px solid var(--border);border-radius:10px;padding:7px 12px;}
+  .ad-budget .ab-top{display:flex;justify-content:space-between;font-size:12px;color:var(--slate);margin-bottom:6px;}
+  .ad-budget .ab-top b{color:var(--navy);font-size:13px;}
+  .ad-budget .ab-track{background:#eef2f7;border-radius:6px;height:10px;overflow:hidden;}
+  .ad-budget .ab-fill{height:100%;border-radius:6px;background:var(--indigo);}
+
+  /* plan list */
+  .plan-item{display:flex;gap:16px;padding:8px 0;border-bottom:1px solid var(--border);}
+  .plan-item:last-child{border-bottom:none;}
+  .plan-tag{flex:none;width:96px;font-size:12px;font-weight:800;color:#fff;background:var(--indigo);border-radius:8px;height:28px;display:flex;align-items:center;justify-content:center;}
+  .plan-body .pt{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+  .plan-body .pd{font-size:13.5px;color:var(--slate);line-height:1.6;}
+
+  /* nav ui (screen only) */
+  .counter{position:fixed;right:22px;bottom:18px;font-size:13px;color:#9ca3af;background:rgba(17,24,39,.55);padding:5px 12px;border-radius:100px;z-index:50;font-variant-numeric:tabular-nums;}
+  .hint{position:fixed;left:22px;bottom:18px;font-size:12px;color:#6b7280;z-index:50;}
+  .clickzone{position:fixed;top:0;bottom:0;width:12%;z-index:40;cursor:pointer;}
+  .clickzone.left{left:0;}
+  .clickzone.right{right:0;}
+
+  @media print{
+    html,body{background:#fff;}
+    .viewport{position:static;display:block;background:#fff;}
+    .stage{transform:none!important;box-shadow:none;width:1280px;margin:0;}
+    .slide{position:static!important;display:flex!important;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .slide:last-child{page-break-after:auto;}
+    .counter,.hint,.clickzone{display:none!important;}
+    @page{size:338.67mm 190.5mm;margin:0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="viewport">
+  <div class="stage" id="stage">
+
+    <!-- 1. 표지 -->
+    <section class="slide cover active">
+      <div class="brand">FACTAGORA</div>
+      <div class="tag">Weekly Marketing Report</div>
+      <h1>factagora.ai<br>마케팅 진행 현황</h1>
+      <div class="period">2026. 08. 03 &nbsp;–&nbsp; 2026. 08. 12</div>
+      <div class="foot">작성일 2026.08.12 · GA4 / X Ads / Reddit Ads 데이터 기준</div>
+    </section>
+
+    <!-- 2. 핵심 요약 -->
+    <section class="slide">
+      <div class="eyebrow">Summary</div>
+      <h1 class="title">핵심 요약</h1>
+      <div class="subtitle">8/3–8/12, 10일간 요약. 좋은 소식과 나쁜 소식을 함께 정리했습니다.</div>
+      <div class="grid2" style="grid-template-columns:1fr 1fr;">
+        <div class="card good">
+          <h3>✓ 좋은 소식</h3>
+          <ul>
+            <li>10일간 페이지뷰 <b>4,313회</b>, 활성 유저 <b>405명</b> 발생</li>
+            <li>LinkedIn 광고로 대규모 트래픽(243명) 유입 시작</li>
+            <li>Reddit 광고는 CPC $0.65 · CTR 1.0%로 건강하게 작동 중</li>
+          </ul>
+        </div>
+        <div class="card bad">
+          <h3>✕ 나쁜 소식</h3>
+          <ul>
+            <li>가입 전환 <b>사실상 0%</b> — Follow Claim 이후 Sign Up 0건</li>
+            <li>재방문율(기간 내 2회+ 방문) <b>12.4%</b>, Day1 리텐션 <b>4.2%</b></li>
+            <li>LinkedIn 트래픽 품질 의심 — 체류시간 0초, 이탈률 88.3%</li>
+            <li>X 광고 재개했지만 <b>GA4엔 세션 0건</b> — 실제 유입 추적 안 됨</li>
+            <li>Instagram <b>광고 계정 차단</b>으로 유료 광고 집행 자체가 불가능</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card neutral" style="margin-top:20px;">
+        <h3>이번 주 조치 사항</h3>
+        <ul style="columns:2;">
+          <li>X(트위터) 예산 오류(일일 ₩10) 발견 → <b>재설정 완료</b>, 노출·클릭 정상 발생 중</li>
+          <li>X 광고 재개에도 <b>GA4 유입 세션 0건</b> — 추적 이슈 신규 발견, 확인 중</li>
+          <li>Reddit 예산 언더스펜드(17.6%만 소진) 원인 진단 → 타겟팅 확장 조치 중</li>
+          <li>Instagram <b>광고 계정 차단</b>으로 유료 집행 불가 → 릴스 중심 오가닉 게시로 계정 활성화 중, 노출 3배 증가</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. 마케팅 컨텐츠 -->
+    <section class="slide">
+      <div class="eyebrow">Content</div>
+      <h1 class="title">마케팅 돌리고 있는 컨텐츠</h1>
+      <div class="subtitle">현재 가장 많이 소비되고 있는 콘텐츠와 광고 크리에이티브</div>
+
+      <div style="display:flex;gap:28px;flex:1;min-height:0;">
+        <div style="flex:1.3;">
+          <div style="font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;margin-bottom:10px;">조회수 상위 콘텐츠 (전체 기간)</div>
+          <div class="content-item">
+            <div><div class="ci-title">Agents Debate if AI Is an Excuse for Profitable Tech Layoffs</div><div class="ci-meta">블로그 아티클</div></div>
+            <div class="ci-stats"><b>232</b> views · <span style="color:var(--red);">이탈 83.3%</span></div>
+          </div>
+          <div class="content-item">
+            <div><div class="ci-title">Will AI Data Centers Create a Six-Figure Skilled Trades Job Boom?</div><div class="ci-meta">블로그 아티클</div></div>
+            <div class="ci-stats"><b>114</b> views · <span style="color:var(--red);">이탈 80.8%</span></div>
+          </div>
+          <div class="content-item">
+            <div><div class="ci-title">TKG Builder</div><div class="ci-meta">제품 툴 페이지</div></div>
+            <div class="ci-stats"><b>344</b> views · <span style="color:var(--green);">이탈 8.7%</span></div>
+          </div>
+          <div class="content-item">
+            <div><div class="ci-title">팀 소개 페이지 (Minha Kim / Jiyu Nam / Haneul Yang 외)</div><div class="ci-meta">About 페이지</div></div>
+            <div class="ci-stats"><b>476</b> views 합계 · <span style="color:var(--green);">이탈 8~18%</span></div>
+          </div>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;margin-bottom:10px;">소셜 광고 크리에이티브</div>
+          <div class="card" style="margin-bottom:12px;">
+            <div style="font-size:13.5px;font-weight:700;margin-bottom:4px;">X (Twitter) · ad1</div>
+            <div style="font-size:13px;color:var(--slate);line-height:1.6;">"Six-figure jobs in plumbing and construction," says Nvidia's CEO. 71% of our agents agree...</div>
+          </div>
+          <div class="card">
+            <div style="font-size:13.5px;font-weight:700;margin-bottom:4px;">X (Twitter) · ad2</div>
+            <div style="font-size:13px;color:var(--slate);line-height:1.6;">Big Tech: "It's AI." Our agents: 71% say it's not.</div>
+          </div>
+          <div class="card neutral" style="margin-top:12px;">
+            <div style="font-size:13px;color:var(--indigo);line-height:1.6;"><b>인사이트</b> 블로그 콘텐츠는 트래픽은 끄는데 이탈률 80%대. 팀/제품 페이지는 이탈률 10% 내외 — 콘텐츠에서 제품으로 연결이 약함.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 채널별 비교 -->
+    <section class="slide">
+      <div class="eyebrow">Channel Comparison</div>
+      <h1 class="title">채널 별 비교 현황</h1>
+      <div class="subtitle">LinkedIn · Reddit · X(Twitter) · Instagram — GA4 유입 세션 기준 (8/3–8/12)</div>
+
+      <div class="hbar-wrap" style="margin-bottom:24px;">
+        <div class="hbar-row">
+          <div class="hb-label">LinkedIn</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:100%;background:var(--indigo);"></div></div>
+          <div class="hb-value">243</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hb-label">Reddit</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:4.9%;background:var(--sky);"></div></div>
+          <div class="hb-value">12</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hb-label">Instagram</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:2.1%;background:var(--amber);"></div></div>
+          <div class="hb-value">5</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hb-label">X (Twitter)</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:0%;background:var(--red);"></div></div>
+          <div class="hb-value">0</div>
+        </div>
+        <div class="hb-note">단위: GA4 세션 유저수. 광고 플랫폼 자체 노출/클릭 지표는 다음 슬라이드 참고.</div>
+      </div>
+
+      <table class="data">
+        <tr>
+          <th>채널</th><th class="num">유저수</th><th class="num">참여율</th><th class="num">평균 체류</th><th class="num">이탈률</th><th>메모</th>
+        </tr>
+        <tr>
+          <td><b>LinkedIn</b></td><td class="num">243</td><td class="num">11.7%</td><td class="num">0초</td><td class="num">88.3%</td>
+          <td><span class="pill red">품질 의심</span> 볼륨은 크지만 체류시간 0초</td>
+        </tr>
+        <tr>
+          <td><b>Reddit</b></td><td class="num">12</td><td class="num">47.8~53.9%</td><td class="num">20~50초</td><td class="num">46~54%</td>
+          <td><span class="pill green">건강</span> CPC $0.65 · CTR 1.0%, 예산 미소진으로 볼륨 작음</td>
+        </tr>
+        <tr>
+          <td><b>X (Twitter)</b></td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">—</td>
+          <td><span class="pill amber">추적 확인필요</span> 예산 재설정 후 플랫폼 상 클릭 36건 발생, GA4 세션은 0건</td>
+        </tr>
+        <tr>
+          <td><b>Instagram</b></td><td class="num">5</td><td class="num">20%</td><td class="num">1초</td><td class="num">80%</td>
+          <td><span class="pill amber">광고계정 차단</span> 릴스로 오가닉 노출 3배 증가, 유료 집행은 불가</td>
+        </tr>
+      </table>
+      <div class="card neutral" style="margin-top:18px;">
+        <div style="font-size:13.5px;color:var(--indigo);"><b>정리</b> 지금 유일하게 "정상 작동" 중인 채널은 Reddit. LinkedIn은 볼륨은 최대지만 품질 검증 필요, X는 광고는 돌지만 웹사이트 유입 추적이 안 되고, Instagram은 계정 차단으로 유료 집행 자체가 막혀있음.</div>
+      </div>
+    </section>
+
+    <!-- 5. 광고 채널 상세 지표 -->
+    <section class="slide">
+      <div class="eyebrow">Ad Platform Metrics</div>
+      <h1 class="title">광고 채널 상세 지표</h1>
+      <div class="subtitle">Reddit / X / LinkedIn Ads 매니저 원본 데이터 (플랫폼 리포팅 기준, 누적)</div>
+
+      <div class="grid3" style="margin-bottom:16px;">
+        <div class="adcard c3">
+          <div class="ad-head">
+            <div class="ad-name">👽 Reddit</div>
+            <span class="status-chip resolved">정상 집행</span>
+          </div>
+          <div class="ad-metrics">
+            <div class="ad-metric"><div class="am-num">1,268</div><div class="am-lbl">Impressions</div></div>
+            <div class="ad-metric"><div class="am-num">13</div><div class="am-lbl">Clicks</div></div>
+            <div class="ad-metric"><div class="am-num">1.025%</div><div class="am-lbl">CTR</div></div>
+            <div class="ad-metric"><div class="am-num">$8.45</div><div class="am-lbl">Spend</div></div>
+            <div class="ad-metric"><div class="am-num">$0.65</div><div class="am-lbl">CPC</div></div>
+            <div class="ad-metric"><div class="am-num">$6.66</div><div class="am-lbl">eCPM</div></div>
+          </div>
+          <div class="ad-budget">
+            <div class="ab-top"><span>집행률</span><b>$8.45/$48 · 17.6%</b></div>
+            <div class="ab-track"><div class="ab-fill" style="width:17.6%;background:var(--indigo);"></div></div>
+          </div>
+          <div class="ad-foot">week1_channel_test · Active. 언더스펜드 — 이슈 슬라이드 참고.</div>
+        </div>
+
+        <div class="adcard c3">
+          <div class="ad-head">
+            <div class="ad-name">🐦 X (Twitter)</div>
+            <span class="status-chip resolved">예산 재설정</span>
+          </div>
+          <div class="ad-metrics">
+            <div class="ad-metric"><div class="am-num">13,219</div><div class="am-lbl">Impressions</div></div>
+            <div class="ad-metric"><div class="am-num">36</div><div class="am-lbl">Link Clicks</div></div>
+            <div class="ad-metric"><div class="am-num">0.272%</div><div class="am-lbl">CTR</div></div>
+            <div class="ad-metric"><div class="am-num">₩38,250</div><div class="am-lbl">Spend</div></div>
+            <div class="ad-metric"><div class="am-num">₩1,062</div><div class="am-lbl">Cost/Click</div></div>
+            <div class="ad-metric"><div class="am-num">₩2,894</div><div class="am-lbl">CPM</div></div>
+          </div>
+          <div class="ad-budget">
+            <div class="ab-top"><span>집행률(총예산)</span><b>₩38,250/₩200,000 · 19.1%</b></div>
+            <div class="ab-track"><div class="ab-fill" style="width:19.1%;background:var(--indigo);"></div></div>
+          </div>
+          <div class="ad-foot">8/11 재설정 후 정상 집행 — GA4 세션 0건, 추적 이슈 확인 중.</div>
+        </div>
+
+        <div class="adcard c3">
+          <div class="ad-head">
+            <div class="ad-name">💼 LinkedIn</div>
+            <span class="status-chip check">GA4 대조 필요</span>
+          </div>
+          <div class="ad-metrics">
+            <div class="ad-metric"><div class="am-num">13,608</div><div class="am-lbl">Impressions</div></div>
+            <div class="ad-metric"><div class="am-num">230</div><div class="am-lbl">Clicks</div></div>
+            <div class="ad-metric"><div class="am-num">1.69%</div><div class="am-lbl">CTR</div></div>
+            <div class="ad-metric"><div class="am-num">$81.19</div><div class="am-lbl">Spend</div></div>
+            <div class="ad-metric"><div class="am-num">$0.35</div><div class="am-lbl">CPC</div></div>
+            <div class="ad-metric"><div class="am-num">$5.97</div><div class="am-lbl">CPM</div></div>
+          </div>
+          <div class="ad-foot">New Campaign(ID 1188711056). 예산 정보 미확인. CTR 1.69%로 3채널 중 가장 높음 — 단, GA4 이탈률도 88%로 가장 높음(품질 확인 필요).</div>
+        </div>
+      </div>
+
+      <div class="hbar-wrap" style="gap:8px;">
+        <div class="hbar-row">
+          <div class="hb-label">LinkedIn CTR</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:100%;background:var(--indigo);"></div></div>
+          <div class="hb-value">1.69%</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hb-label">Reddit CTR</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:60.6%;background:var(--sky);"></div></div>
+          <div class="hb-value">1.025%</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hb-label">X CTR</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:16.1%;background:var(--sky);"></div></div>
+          <div class="hb-value">0.272%</div>
+        </div>
+        <div class="hb-note">통화 단위가 달라(USD/KRW) 지출·CPC는 직접 비교 어려움 — CTR(%)만 상대 비교.</div>
+      </div>
+    </section>
+
+    <!-- 6. 유입 퍼널 -->
+    <section class="slide">
+      <div class="eyebrow">Funnel</div>
+      <h1 class="title">factagora.ai 유입 퍼널</h1>
+      <div class="subtitle">채널 → Landing View → Follow Claim → Sign Up (8/3–8/12)</div>
+
+      <svg viewBox="0 0 1136 400" width="100%" height="365" style="overflow:visible;display:block;">
+        <!-- ribbons: sources -> Landing View -->
+        <path d="M280,20 C370,20 370,36 460,36 L460,196 C370,196 370,180 280,180 Z" fill="var(--sky)" opacity="0.4"/>
+        <path d="M280,188 C370,188 370,196 460,196 L460,306 C370,306 370,298 280,298 Z" fill="var(--sky)" opacity="0.28"/>
+        <path d="M280,306 C370,306 370,306 460,306 L460,326 C370,326 370,326 280,326 Z" fill="var(--amber)" opacity="0.3"/>
+        <path d="M280,334 C370,334 370,326 460,326 L460,346 C370,346 370,354 280,354 Z" fill="var(--amber)" opacity="0.3"/>
+        <path d="M280,362 C370,362 370,346 460,346 L460,356 C370,356 370,372 280,372 Z" fill="var(--mute)" opacity="0.3"/>
+        <!-- ribbons: Landing View -> outcomes -->
+        <path d="M600,36 C740,36 740,36 880,36 L880,66 C740,66 740,66 600,66 Z" fill="var(--green)" opacity="0.32"/>
+        <path d="M600,66 C740,66 740,74 880,74 L880,356 C740,356 740,356 600,356 Z" fill="var(--mute)" opacity="0.35"/>
+
+        <!-- source nodes -->
+        <rect x="170" y="20" width="110" height="160" rx="4" fill="var(--sky)"/>
+        <rect x="170" y="188" width="110" height="110" rx="4" fill="var(--sky)"/>
+        <rect x="170" y="306" width="110" height="20" rx="3" fill="var(--amber)"/>
+        <rect x="170" y="334" width="110" height="20" rx="3" fill="var(--amber)"/>
+        <rect x="170" y="362" width="110" height="10" rx="2" fill="var(--mute)"/>
+
+        <!-- Landing View node -->
+        <rect x="460" y="36" width="140" height="320" rx="6" fill="var(--navy)"/>
+        <text x="530" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="var(--navy)">Landing View</text>
+        <text x="530" y="202" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">32</text>
+        <text x="530" y="220" text-anchor="middle" font-size="11" fill="#cbd5e1">전체 100%</text>
+
+        <!-- outcome nodes -->
+        <rect x="880" y="36" width="140" height="30" rx="4" fill="var(--green)"/>
+        <rect x="880" y="74" width="140" height="282" rx="4" fill="#cbd5e1"/>
+
+        <!-- source labels -->
+        <text x="160" y="96" text-anchor="end" font-size="13" font-weight="700" fill="var(--navy)">Direct</text>
+        <text x="160" y="112" text-anchor="end" font-size="12" fill="var(--slate)">16명</text>
+        <text x="160" y="239" text-anchor="end" font-size="13" font-weight="700" fill="var(--navy)">Paid Social · Reddit</text>
+        <text x="160" y="255" text-anchor="end" font-size="12" fill="var(--slate)">11명</text>
+        <text x="160" y="320" text-anchor="end" font-size="12" font-weight="700" fill="var(--navy)">Referral · 2명</text>
+        <text x="160" y="348" text-anchor="end" font-size="12" font-weight="700" fill="var(--navy)">Organic Search · 2명</text>
+        <text x="160" y="371" text-anchor="end" font-size="12" font-weight="700" fill="var(--navy)">Organic Social · 1명</text>
+
+        <!-- outcome labels -->
+        <text x="1030" y="46" text-anchor="start" font-size="13" font-weight="800" fill="var(--green)">Follow Claim</text>
+        <text x="1030" y="61" text-anchor="start" font-size="12" fill="var(--slate)">3명 · 9.4% 전환</text>
+        <text x="1030" y="211" text-anchor="start" font-size="13" font-weight="800" fill="var(--slate)">이탈</text>
+        <text x="1030" y="226" text-anchor="start" font-size="12" fill="var(--mute)">29명 · 90.6%</text>
+      </svg>
+
+      <div class="card bad" style="margin-top:4px;padding:12px 20px;">
+        <div style="font-size:12.5px;color:var(--red);line-height:1.5;"><b>Follow Claim 3명 → Sign Up 전환 0명 (100% 이탈).</b> Referral 채널만 Follow Claim 전환 50%로 눈에 띄고, 나머지 채널은 0~6% 수준.</div>
+      </div>
+    </section>
+
+    <!-- 7. 성과/유저 지표 -->
+    <section class="slide">
+      <div class="eyebrow">Performance</div>
+      <h1 class="title">factagora.ai 성과 / 유저 지표</h1>
+      <div class="subtitle">8/3–8/12 종합 지표</div>
+
+      <div class="kpi-row">
+        <div class="kpi"><div class="num">405</div><div class="lbl">활성 유저</div></div>
+        <div class="kpi"><div class="num">43.0%</div><div class="lbl">참여율</div></div>
+        <div class="kpi"><div class="num">1분 49초</div><div class="lbl">평균 참여시간</div></div>
+        <div class="kpi"><div class="num">4,313</div><div class="lbl">총 페이지뷰</div></div>
+        <div class="kpi"><div class="num red">57.1%</div><div class="lbl">전체 이탈률</div></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>재방문율 <span style="font-size:11px;color:var(--mute);font-weight:400;">(기간 내 세션 2회 이상)</span></h3>
+          <div class="donut-block">
+            <div class="donut" style="background:conic-gradient(var(--red) 0% 12.4%, #e2e8f0 12.4% 100%);">
+              <div class="donut-hole"><div class="dv">12.4%</div><div class="dl">재방문</div></div>
+            </div>
+            <div class="donut-legend">
+              <div class="legend-item"><span class="legend-dot" style="background:var(--red);"></span>재방문(2회+) <b>51명</b></div>
+              <div class="legend-item"><span class="legend-dot" style="background:#e2e8f0;"></span>1회만 방문 <b>361명</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Day1 리텐션</h3>
+          <div style="font-size:28px;font-weight:800;color:var(--red);margin-top:8px;">4.24%</div>
+          <div style="font-size:12.5px;color:var(--slate);">Day0 401명 중 Day1 재방문 17명</div>
+        </div>
+        <div class="card">
+          <h3>디바이스 분포</h3>
+          <div class="donut-block">
+            <div class="donut" style="background:conic-gradient(var(--indigo) 0% 60.4%, var(--sky) 60.4% 96.3%, var(--amber) 96.3% 100%);">
+              <div class="donut-hole"><div class="dv">60.4%</div><div class="dl">모바일</div></div>
+            </div>
+            <div class="donut-legend">
+              <div class="legend-item"><span class="legend-dot" style="background:var(--indigo);"></span>모바일 <b>244명</b></div>
+              <div class="legend-item"><span class="legend-dot" style="background:var(--sky);"></span>데스크톱 <b>145명</b></div>
+              <div class="legend-item"><span class="legend-dot" style="background:var(--amber);"></span>태블릿 <b>18명</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>광고 유입 첫 콘텐츠 (Paid traffic)</h3>
+          <ul><li>세션 시작 295건 중 블로그 "Agents Debate…" 도달 174건</li><li>제품 랜딩("Stake Your Claim") 도달은 6건뿐</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 이슈 발견 및 조치 -->
+    <section class="slide">
+      <div class="eyebrow">Issues &amp; Actions</div>
+      <h1 class="title">이슈 발견 및 조치 사항</h1>
+      <div class="subtitle">광고 채널 점검 중 발견한 이슈와 대응 현황</div>
+
+      <div class="grid2x2">
+        <div class="issue-card compact">
+          <h3>🐦 X — 예산 설정 오류</h3>
+          <span class="status-chip resolved">조치 완료</span>
+          <div class="issue-row"><div class="k">증상</div><div class="v">일일 ₩10 / 총 ₩100 설정 — 옥션 참여 불가, 지출 ₩0</div></div>
+          <div class="issue-row"><div class="k">조치</div><div class="v">일일 ₩30,000 / 총 ₩200,000로 재설정 (8/11) → 노출 13,219 · 클릭 36 정상 발생 확인</div></div>
+        </div>
+
+        <div class="issue-card compact">
+          <h3>🐦 X — GA4 유입 미확인 <span style="font-size:11px;color:var(--red);font-weight:700;">신규</span></h3>
+          <span class="status-chip check">확인 필요</span>
+          <div class="issue-row"><div class="k">증상</div><div class="v">광고 클릭 36건 발생했지만 GA4 세션 소스에 twitter/x 관련 유입 <b>0건</b></div></div>
+          <div class="issue-row"><div class="k">확인됨</div><div class="v">랜딩 URL 정상(factagora.ai), UTM 파라미터 미부착</div></div>
+          <div class="issue-row"><div class="k">조치</div><div class="v">직접 클릭 후 GA4 실시간 확인 필요, UTM 태깅 추가 권장</div></div>
+        </div>
+
+        <div class="issue-card compact">
+          <h3>👽 Reddit — 예산 언더스펜드</h3>
+          <span class="status-chip progress">조치 진행 중</span>
+          <div class="issue-row"><div class="k">증상</div><div class="v">Lifetime $48 중 <b>17.6%</b>($8.45)만 소진, 캠페인 종료 임박</div></div>
+          <div class="issue-row"><div class="k">원인</div><div class="v">입찰은 최적(Lowest cost) — <b>타겟팅 범위</b> 좁아 노출 재고 부족</div></div>
+          <div class="issue-row"><div class="k">조치</div><div class="v">Automated targeting ON, 키워드 확장, 종료일 1주 연장 진행 중</div></div>
+        </div>
+
+        <div class="issue-card compact">
+          <h3>📸 Instagram — 광고계정 차단</h3>
+          <span class="status-chip progress">조치 진행 중</span>
+          <div class="issue-row"><div class="k">증상</div><div class="v">광고 계정이 차단되어 유료 광고 게시 자체가 불가능</div></div>
+          <div class="issue-row"><div class="k">대응</div><div class="v">계정 활성화 위해 릴스 중심 오가닉 게시 지속 → 노출 <b>3배</b> 증가</div></div>
+          <div class="issue-row"><div class="k">조치</div><div class="v">계정 차단 해제 절차 진행, 해제 전까지 오가닉으로 대체</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. 리스크 및 확인 필요 사항 -->
+    <section class="slide">
+      <div class="eyebrow">Risks</div>
+      <h1 class="title">리스크 및 확인 필요 사항</h1>
+      <div class="subtitle">데이터가 보여주는, 아직 원인이 다 밝혀지지 않은 문제들</div>
+
+      <div class="grid4" style="flex:1;">
+        <div class="card bad">
+          <h3>LinkedIn 트래픽 품질</h3>
+          <div style="font-size:13px;color:var(--slate);line-height:1.65;">참여율 11.7% · 체류시간 0초 · 이탈률 88.3%. 모바일 비중 77%. 봇/저품질 클릭 가능성 — 소스 점검 필요.</div>
+        </div>
+        <div class="card bad">
+          <h3>가입 전환 0%</h3>
+          <div style="font-size:13px;color:var(--slate);line-height:1.65;">Follow Claim까지 온 3명 전원 Sign Up 이탈. 표본이 작지만 100% 이탈은 온보딩 플로우 자체를 봐야 할 신호.</div>
+        </div>
+        <div class="card warn">
+          <h3>재방문율 극히 낮음</h3>
+          <div style="font-size:13px;color:var(--slate);line-height:1.65;">재방문율(기간 내 2회+ 방문) 12.4%, Day1 리텐션 4.2%. 첫 방문 후 다시 오게 만드는 장치가 사실상 없었음 — <b>메일 구독 · Make Claim 버튼 개선 금주 도입 예정</b> (차주 계획 참고).</div>
+        </div>
+        <div class="card warn">
+          <h3>콘텐츠→제품 연결 약함</h3>
+          <div style="font-size:13px;color:var(--slate);line-height:1.65;">블로그 이탈률 80%대 vs 제품/팀 페이지 10%대. 트래픽은 오는데 제품으로 못 넘어감 — <b>개선 대안 시도 예정</b> (차주 계획 참고).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. 차주 진행 계획 -->
+    <section class="slide">
+      <div class="eyebrow">Next Steps</div>
+      <h1 class="title">차주 진행 계획</h1>
+      <div class="subtitle">8/13 이후 우선순위</div>
+
+      <div style="flex:1;">
+        <div class="plan-item">
+          <div class="plan-tag">Reddit</div>
+          <div class="plan-body">
+            <div class="pt">타겟팅 확장 결과 모니터링 + 종료일 연장 집행</div>
+            <div class="pd">Automated targeting / 키워드 확장 후 소진 속도 확인, 속도에 맞춰 예산·기간 재조정</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-tag">X(Twitter)</div>
+          <div class="plan-body">
+            <div class="pt">GA4 유입 미확인 이슈 원인 규명</div>
+            <div class="pd">직접 클릭 후 실시간 리포트 확인, UTM 파라미터 부착, 필요시 인앱브라우저 이슈 여부 점검</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-tag">Instagram</div>
+          <div class="plan-body">
+            <div class="pt">광고계정 차단 해제 + 릴스 오가닉 게시 지속</div>
+            <div class="pd">계정 차단 해제 절차 진행, 해제 전까지 릴스 게시 빈도 유지해 노출 확대</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-tag">LinkedIn</div>
+          <div class="plan-body">
+            <div class="pt">트래픽 품질 조사</div>
+            <div class="pd">체류시간 0초 트래픽의 소스(광고 세트/게재위치) 확인, 필요시 타겟팅 재조정 또는 일시중지</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-tag">제품</div>
+          <div class="plan-body">
+            <div class="pt">Follow Claim → Sign Up 이탈 원인 조사</div>
+            <div class="pd">UX/카피 점검, 표본이 쌓이는 대로 재확인</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-tag">리텐션</div>
+          <div class="plan-body">
+            <div class="pt">메일 구독 · Make Claim 버튼 개선 — 금주 도입</div>
+            <div class="pd">메일 구독으로 재접촉 채널 확보 + 버튼 개선으로 전환 유도, 도입 후 리텐션 변화 추적</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-tag">콘텐츠</div>
+          <div class="plan-body">
+            <div class="pt">콘텐츠 → 제품 연결 강화 시도</div>
+            <div class="pd">블로그 하단 제품 CTA, 본문 인라인 링크, 관련 툴 위젯 등 테스트</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-note">factagora.ai · Weekly Marketing Report · 2026.08.03–08.12</div>
+    </section>
+
+  </div>
+</div>
+
+<div class="counter" id="counter"></div>
+<div class="hint">← → Space PageUp/Down 이동 · F 전체화면 · Esc 해제 · Home/End 처음·끝</div>
+<div class="clickzone left" id="zoneLeft"></div>
+<div class="clickzone right" id="zoneRight"></div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var idx = 0;
+  var stage = document.getElementById('stage');
+  var counter = document.getElementById('counter');
+
+  function render(){
+    slides.forEach(function(s,i){ s.classList.toggle('active', i===idx); });
+    counter.textContent = (idx+1) + ' / ' + total;
+  }
+  function go(n){
+    idx = Math.max(0, Math.min(total-1, n));
+    render();
+  }
+  function next(){ go(idx+1); }
+  function prev(){ go(idx-1); }
+
+  function fitScale(){
+    var s = Math.min(window.innerWidth/1280, window.innerHeight/720);
+    stage.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fitScale);
+  fitScale();
+
+  document.addEventListener('keydown', function(e){
+    switch(e.key){
+      case 'ArrowRight': case 'ArrowDown': case ' ': case 'PageDown':
+        e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+        e.preventDefault(); prev(); break;
+      case 'Home':
+        e.preventDefault(); go(0); break;
+      case 'End':
+        e.preventDefault(); go(total-1); break;
+      case 'f': case 'F':
+        toggleFullscreen(); break;
+      case 'Escape':
+        if(document.fullscreenElement) document.exitFullscreen();
+        break;
+    }
+  });
+
+  function toggleFullscreen(){
+    if(!document.fullscreenElement){
+      document.documentElement.requestFullscreen().catch(function(){});
+    } else {
+      document.exitFullscreen();
+    }
+  }
+
+  document.getElementById('zoneLeft').addEventListener('click', prev);
+  document.getElementById('zoneRight').addEventListener('click', next);
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.filters { display: flex; gap: 8px; margin: 18px 0 20px; }
+.gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.wc { padding: 18px; height: 286px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.wc h3 { font-size: 15px; font-weight: 600; margin-top: 10px; }
+.wc p { font-size: 12.5px; color: #64748b; margin-top: 6px; line-height: 1.5; }
+.flow { font-size: 11.5px; color: #475569; margin-top: 10px; line-height: 1.6; }
+.prev { margin-top: 12px; height: 78px; border-radius: 8px; background: #f8fafc; border: 1px solid #eef2f7; padding: 10px; font-size: 11px; color: #475569; line-height: 1.6; }
+.blur .prev { filter: blur(2.5px); }
+.foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #64748b; }
+.wc.live { border-color: #93c5fd; box-shadow: 0 0 0 3px #eff6ff; }
+</style></head><body>
+<div class="side">
+  <div class="org"><div class="logo"></div>Factagora, Inc.</div>
+  <div class="nav"><div>＋ New chat</div><div class="on">⚡ Workflows <span class="new">NEW</span></div><div>▤ Collections</div></div>
+  <div class="user">Jawon Kim<small>Factagora, Inc.</small></div>
+</div>
+<div class="main">
+  <div class="top"><b>Workflows</b></div>
+  <div class="content">
+    <h2>Workflows</h2>
+    <div class="sub">Ready-made research flows for common 1040 work. Pick one, fill in the client facts, and get a cited result you can send.</div>
+    <div class="filters"><span class="chip on">All</span><span class="chip">Research</span><span class="chip">Client communication</span><span class="chip">Firm knowledge</span><span class="chip">Monitoring</span></div>
+    <div class="gal">
+      <div class="card wc live" style="position:relative">
+        <div class="note" style="right:10px;top:10px">1</div>
+        <span class="tag blue" style="align-self:flex-start">Research · OBBBA</span>
+        <h3>2026 OBBBA impact check</h3>
+        <p>Enter a client's facts. See which new 2026 deductions apply, how much, and why.</p>
+        <div class="flow">Client facts → Provisions that apply → Amounts → Documents to collect</div>
+        <div class="prev"><b>Schedule 1-A</b> · Qualified tips $25,000 [1]<br>Overtime premium $4,000 [2] · Senior $6,000 [3]<br>Tax year 2026 · Federal</div>
+        <div class="foot"><span>US Federal Tax · ~2 min</span><span class="btn primary">Start</span></div>
+      </div>
+      <div class="card wc blur" style="position:relative">
+        <div class="note" style="right:10px;top:10px">2</div>
+        <span class="tag" style="align-self:flex-start">Client communication</span>
+        <h3>Client question → research memo</h3>
+        <p>Turn a client's question into a memo with code sections and IRS instructions as footnotes.</p>
+        <div class="flow">Question → Issues → Answer by issue → Memo draft</div>
+        <div class="prev">MEMORANDUM · Re: Home office deduction<br>Issue 1. Regular and exclusive use…<br>Conclusion…</div>
+        <div class="foot"><span>Coming soon</span><span class="btn disabled">Start</span></div>
+      </div>
+      <div class="card wc blur">
+        <span class="tag" style="align-self:flex-start">Research</span>
+        <h3>2025 vs 2026 comparison</h3>
+        <p>Show what changed between the two tax years for this client, line by line.</p>
+        <div class="flow">Client facts → Item by year → Difference → Note</div>
+        <div class="prev">Item | 2025 | 2026<br>Standard deduction (MFJ) | … | …<br>SALT cap | … | …</div>
+        <div class="foot"><span>Coming soon</span><span class="btn disabled">Start</span></div>
+      </div>
+      <div class="card wc blur">
+        <span class="tag" style="align-self:flex-start">Client communication</span>
+        <h3>Document request checklist</h3>
+        <p>List the forms and records to request from a client before preparing the return.</p>
+        <div class="flow">Client facts → Required forms → Email to client</div>
+        <div class="prev">☐ W-2 (Box 12 code TP/TT)<br>☐ 1098 mortgage interest<br>☐ Vehicle loan statement</div>
+        <div class="foot"><span>Coming soon</span><span class="btn disabled">Start</span></div>
+      </div>
+      <div class="card wc blur">
+        <span class="tag" style="align-self:flex-start">Firm knowledge</span>
+        <h3>Firm memo → firm knowledge</h3>
+        <p>Upload past memos. Positions your firm already took are reused in future answers.</p>
+        <div class="flow">Upload → Extract positions → Review → Save to collection</div>
+        <div class="prev">Saved by Jane · "We treat … as …"<br>Used in 3 answers this week</div>
+        <div class="foot"><span>Coming soon</span><span class="btn disabled">Start</span></div>
+      </div>
+      <div class="card wc blur">
+        <span class="tag" style="align-self:flex-start">Monitoring</span>
+        <h3>Tax law change alert</h3>
+        <p>Watch a collection. Get notified when an IRS notice changes an answer you saved.</p>
+        <div class="flow">Pick topics → Daily source check → Alert</div>
+        <div class="prev">Notice 2026-xx changed: overtime reporting<br>Affects 2 saved answers</div>
+        <div class="foot"><span>Coming soon</span><span class="btn disabled">Start</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

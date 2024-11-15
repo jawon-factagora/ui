@@ -1,0 +1,1175 @@
+ set_config 
+------------
+ 
+(1개 행)
+
+psql:schema.test.sql:26: ERROR:  schema "public" already exists
+psql:schema.test.sql:44: ERROR:  type "access_approval_status" already exists
+psql:schema.test.sql:58: ERROR:  type "notification_type" already exists
+psql:schema.test.sql:84: ERROR:  function "add_user_to_factagora_usecase" already exists with same argument types
+psql:schema.test.sql:100: ERROR:  function "assign_challenge_no" already exists with same argument types
+psql:schema.test.sql:166: ERROR:  function "calculate_base_confidence_trigger" already exists with same argument types
+psql:schema.test.sql:181: ERROR:  function "calculate_brier_score" already exists with same argument types
+psql:schema.test.sql:240: ERROR:  function "calculate_claim_consensus" already exists with same argument types
+psql:schema.test.sql:288: ERROR:  function "calculate_consensus_score" already exists with same argument types
+psql:schema.test.sql:336: ERROR:  function "calculate_evidence_credibility" already exists with same argument types
+psql:schema.test.sql:468: ERROR:  function "calculate_factblock_trust_score" already exists with same argument types
+psql:schema.test.sql:498: ERROR:  function "calculate_prediction_snapshot" already exists with same argument types
+psql:schema.test.sql:521: ERROR:  function "calculate_round_duration" already exists with same argument types
+psql:schema.test.sql:629: ERROR:  function "calculate_user_trust_score_v2" already exists with same argument types
+psql:schema.test.sql:651: ERROR:  function "claim_detections_mark_hit" already exists with same argument types
+psql:schema.test.sql:669: ERROR:  function "claims_search_vector_update" already exists with same argument types
+psql:schema.test.sql:696: ERROR:  function "claims_set_slug" already exists with same argument types
+psql:schema.test.sql:718: ERROR:  function "cleanup_expired_featured_claims" already exists with same argument types
+psql:schema.test.sql:737: ERROR:  function "cleanup_old_activity_logs" already exists with same argument types
+psql:schema.test.sql:781: ERROR:  function "compute_claim_argument_correctness" already exists with same argument types
+psql:schema.test.sql:796: ERROR:  function "create_argument_quality" already exists with same argument types
+psql:schema.test.sql:852: ERROR:  function "create_article_version" already exists with same argument types
+psql:schema.test.sql:867: ERROR:  function "create_jobs_table_if_not_exists" already exists with same argument types
+psql:schema.test.sql:883: ERROR:  function "create_user_onboarding_on_signup" already exists with same argument types
+psql:schema.test.sql:948: ERROR:  function "create_vote_history_snapshot" already exists with same argument types
+psql:schema.test.sql:983: ERROR:  function "deduct_credits" already exists with same argument types
+psql:schema.test.sql:998: ERROR:  function "deepverify_history_add_claim_count" already exists with same argument types
+psql:schema.test.sql:1025: ERROR:  function "deepverify_history_refresh_counts" already exists with same argument types
+psql:schema.test.sql:1092: ERROR:  function "deepverify_usage_breakdown" already exists with same argument types
+psql:schema.test.sql:1106: ERROR:  function "default_category_to_other" already exists with same argument types
+psql:schema.test.sql:1122: ERROR:  function "disable_factblocks_triggers" already exists with same argument types
+psql:schema.test.sql:1136: ERROR:  function "disable_relationships_triggers" already exists with same argument types
+psql:schema.test.sql:1197: ERROR:  function "distribute_claim_resolution_points" already exists with same argument types
+psql:schema.test.sql:1213: ERROR:  function "enable_factblocks_triggers" already exists with same argument types
+psql:schema.test.sql:1227: ERROR:  function "enable_relationships_triggers" already exists with same argument types
+psql:schema.test.sql:1248: ERROR:  function "end_debate_round" already exists with same argument types
+psql:schema.test.sql:1263: ERROR:  function "factblock_slugify" already exists with same argument types
+psql:schema.test.sql:1280: ERROR:  function "feed_posts_from_card_news" already exists with same argument types
+psql:schema.test.sql:1296: ERROR:  function "feed_posts_from_live_article" already exists with same argument types
+psql:schema.test.sql:1312: ERROR:  function "feed_posts_from_youtube_video" already exists with same argument types
+psql:schema.test.sql:1328: ERROR:  function "feed_posts_youtube_video_status" already exists with same argument types
+psql:schema.test.sql:1371: ERROR:  function "fulfill_topic_order" already exists with same argument types
+psql:schema.test.sql:1389: ERROR:  function "get_activation_stats_7d" already exists with same argument types
+psql:schema.test.sql:1420: ERROR:  function "get_agent_category_performance" already exists with same argument types
+psql:schema.test.sql:1448: ERROR:  function "get_agent_claim_accuracy" already exists with same argument types
+psql:schema.test.sql:1483: ERROR:  function "get_agent_type_performance" already exists with same argument types
+psql:schema.test.sql:1502: ERROR:  function "get_app_user_id" already exists with same argument types
+psql:schema.test.sql:1562: ERROR:  function "get_argument_map_edges" already exists with same argument types
+psql:schema.test.sql:1674: ERROR:  function "get_article_version_history" already exists with same argument types
+psql:schema.test.sql:1691: ERROR:  function "get_batch_top_arguments" already exists with same argument types
+psql:schema.test.sql:1708: ERROR:  function "get_batch_top_claim_arguments" already exists with same argument types
+psql:schema.test.sql:1726: ERROR:  function "get_channel_article_count" already exists with same argument types
+psql:schema.test.sql:1800: ERROR:  function "get_claim_leaderboard_with_history" already exists with same argument types
+psql:schema.test.sql:1833: ERROR:  function "get_current_valid_tkg_relations" already exists with same argument types
+psql:schema.test.sql:1866: ERROR:  function "get_current_valid_tkg_relations_by_canonical_ids" already exists with same argument types
+psql:schema.test.sql:1913: ERROR:  function "get_entity_connected_facts" already exists with same argument types
+psql:schema.test.sql:1934: ERROR:  function "get_factblock_relations" already exists with same argument types
+psql:schema.test.sql:1953: ERROR:  function "get_factblock_relationship_counts" already exists with same argument types
+psql:schema.test.sql:1980: ERROR:  function "get_factblock_vote_counts" already exists with same argument types
+psql:schema.test.sql:2018: ERROR:  function "get_factblocks_by_relations" already exists with same argument types
+psql:schema.test.sql:2052: ERROR:  function "get_factblocks_by_votes" already exists with same argument types
+psql:schema.test.sql:2070: ERROR:  function "get_my_uid" already exists with same argument types
+psql:schema.test.sql:2105: ERROR:  function "get_primary_user_id" already exists with same argument types
+psql:schema.test.sql:2137: ERROR:  function "get_react_cycle_by_argument" already exists with same argument types
+psql:schema.test.sql:2162: ERROR:  function "get_relationships_for_factblocks" already exists with same argument types
+psql:schema.test.sql:2274: ERROR:  function "get_retention_stats" already exists with same argument types
+psql:schema.test.sql:2295: ERROR:  function "get_tkg_node_titles" already exists with same argument types
+psql:schema.test.sql:2340: ERROR:  function "get_tkg_relations" already exists with same argument types
+psql:schema.test.sql:2357: ERROR:  function "get_trust_level" already exists with same argument types
+psql:schema.test.sql:2375: ERROR:  function "get_unread_notification_count" already exists with same argument types
+psql:schema.test.sql:2406: ERROR:  function "get_user_category_performance" already exists with same argument types
+psql:schema.test.sql:2439: ERROR:  function "get_user_organizations" already exists with same argument types
+psql:schema.test.sql:2478: ERROR:  function "get_vote_weight" already exists with same argument types
+psql:schema.test.sql:2510: ERROR:  function "grant_credits" already exists with same argument types
+psql:schema.test.sql:2538: ERROR:  function "has_posted" already exists with same argument types
+psql:schema.test.sql:2556: ERROR:  function "has_posted" already exists with same argument types
+psql:schema.test.sql:2574: ERROR:  function "has_posted" already exists with same argument types
+psql:schema.test.sql:2590: ERROR:  function "increment_agent_react_cycles" already exists with same argument types
+psql:schema.test.sql:2605: ERROR:  function "increment_participants" already exists with same argument types
+psql:schema.test.sql:2626: ERROR:  function "increment_skill_usage_count" already exists with same argument types
+psql:schema.test.sql:2641: ERROR:  function "increment_vote" already exists with same argument types
+psql:schema.test.sql:2656: ERROR:  function "initialize_user_stats" already exists with same argument types
+psql:schema.test.sql:2692: ERROR:  function "join_challenge_once" already exists with same argument types
+psql:schema.test.sql:2725: ERROR:  function "join_challenge_once" already exists with same argument types
+psql:schema.test.sql:2759: ERROR:  function "join_challenge_once_v2" already exists with same argument types
+psql:schema.test.sql:2782: ERROR:  function "log_activity" already exists with same argument types
+psql:schema.test.sql:2805: ERROR:  function "mark_all_notifications_read" already exists with same argument types
+psql:schema.test.sql:2823: ERROR:  function "mark_notification_read" already exists with same argument types
+psql:schema.test.sql:2887: ERROR:  function "normalize_category_claims_style" already exists with same argument types
+psql:schema.test.sql:2904: ERROR:  function "predictions_search_vector_update" already exists with same argument types
+psql:schema.test.sql:2931: ERROR:  function "predictions_set_slug" already exists with same argument types
+psql:schema.test.sql:2958: ERROR:  function "recalculate_all_user_trust_scores_v2" already exists with same argument types
+psql:schema.test.sql:2993: ERROR:  function "recalculate_display_priority" already exists with same argument types
+psql:schema.test.sql:3010: ERROR:  function "record_agent_score_snapshot" already exists with same argument types
+psql:schema.test.sql:3024: ERROR:  function "refresh_unified_user_activity_mv" already exists with same argument types
+psql:schema.test.sql:3058: ERROR:  function "refresh_user_organizations_cache" already exists with same argument types
+psql:schema.test.sql:3076: ERROR:  function "restore_credits" already exists with same argument types
+psql:schema.test.sql:3115: ERROR:  function "search_factblocks_by_embedding" already exists with same argument types
+psql:schema.test.sql:3162: ERROR:  function "search_factblocks_with_access_control" already exists with same argument types
+psql:schema.test.sql:3191: ERROR:  function "search_tkg_relations_by_canonical_ids" already exists with same argument types
+psql:schema.test.sql:3220: ERROR:  function "search_tkg_relations_by_entity" already exists with same argument types
+psql:schema.test.sql:3233: ERROR:  function "set_updated_at" already exists with same argument types
+psql:schema.test.sql:3261: ERROR:  function "start_debate_round" already exists with same argument types
+psql:schema.test.sql:3281: ERROR:  function "sync_factblock_trust_from_calculation" already exists with same argument types
+psql:schema.test.sql:3306: ERROR:  function "take_brain_perspective" already exists with same argument types
+psql:schema.test.sql:3332: ERROR:  function "take_guest_question" already exists with same argument types
+psql:schema.test.sql:3341: ERROR:  function "tkgs_set_slug" already exists with same argument types
+psql:schema.test.sql:3355: ERROR:  function "trigger_calculate_evidence_credibility" already exists with same argument types
+psql:schema.test.sql:3432: ERROR:  function "trigger_collection_activity" already exists with same argument types
+psql:schema.test.sql:3447: ERROR:  function "trigger_create_snapshot" already exists with same argument types
+psql:schema.test.sql:3467: ERROR:  function "trigger_distribute_points" already exists with same argument types
+psql:schema.test.sql:3507: ERROR:  function "trigger_evaluation_activity" already exists with same argument types
+psql:schema.test.sql:3524: ERROR:  function "trigger_evaluation_change" already exists with same argument types
+psql:schema.test.sql:3610: ERROR:  function "trigger_factblock_activity" already exists with same argument types
+psql:schema.test.sql:3627: ERROR:  function "trigger_factblock_created" already exists with same argument types
+psql:schema.test.sql:3662: ERROR:  function "trigger_factblock_storage_trust_update" already exists with same argument types
+psql:schema.test.sql:3695: ERROR:  function "trigger_generate_embedding" already exists with same argument types
+psql:schema.test.sql:3711: ERROR:  function "trigger_init_agent_performance" already exists with same argument types
+psql:schema.test.sql:3785: ERROR:  function "trigger_live_articles_trust_update" already exists with same argument types
+psql:schema.test.sql:3857: ERROR:  function "trigger_org_member_activity" already exists with same argument types
+psql:schema.test.sql:3887: ERROR:  function "trigger_relationship_activity" already exists with same argument types
+psql:schema.test.sql:3901: ERROR:  function "trigger_update_consensus" already exists with same argument types
+psql:schema.test.sql:3936: ERROR:  function "unvote" already exists with same argument types
+psql:schema.test.sql:3974: ERROR:  function "unvote" already exists with same argument types
+psql:schema.test.sql:4052: ERROR:  function "update_agent_prediction_performance" already exists with same argument types
+psql:schema.test.sql:4073: ERROR:  function "update_agent_skills_updated_at" already exists with same argument types
+psql:schema.test.sql:4087: ERROR:  function "update_argument_updated_at" already exists with same argument types
+psql:schema.test.sql:4164: ERROR:  function "update_claim_consensus" already exists with same argument types
+psql:schema.test.sql:4220: ERROR:  function "update_claim_vote_accuracy" already exists with same argument types
+psql:schema.test.sql:4255: ERROR:  function "update_claim_vote_stats" already exists with same argument types
+psql:schema.test.sql:4276: ERROR:  function "update_claim_votes_updated_at" already exists with same argument types
+psql:schema.test.sql:4317: ERROR:  function "update_content_vote_count" already exists with same argument types
+psql:schema.test.sql:4331: ERROR:  function "update_debate_rounds_updated_at" already exists with same argument types
+psql:schema.test.sql:4346: ERROR:  function "update_factblock_trust_level" already exists with same argument types
+psql:schema.test.sql:4388: ERROR:  function "update_histories_stats" already exists with same argument types
+psql:schema.test.sql:4402: ERROR:  function "update_histories_updated_at" already exists with same argument types
+psql:schema.test.sql:4418: ERROR:  function "update_market_research_session_updated_at" already exists with same argument types
+psql:schema.test.sql:4432: ERROR:  function "update_paper_portfolios_updated_at" already exists with same argument types
+psql:schema.test.sql:4454: ERROR:  function "update_prediction_vote_stats" already exists with same argument types
+psql:schema.test.sql:4468: ERROR:  function "update_simulations_updated_at" already exists with same argument types
+psql:schema.test.sql:4508: ERROR:  function "update_sources_count" already exists with same argument types
+psql:schema.test.sql:4522: ERROR:  function "update_timestamp" already exists with same argument types
+psql:schema.test.sql:4536: ERROR:  function "update_tkg_backtests_updated_at" already exists with same argument types
+psql:schema.test.sql:4555: ERROR:  function "update_tkg_edge_count" already exists with same argument types
+psql:schema.test.sql:4574: ERROR:  function "update_tkg_node_count" already exists with same argument types
+psql:schema.test.sql:4588: ERROR:  function "update_tkgs_updated_at" already exists with same argument types
+psql:schema.test.sql:4603: ERROR:  function "update_trust_level" already exists with same argument types
+psql:schema.test.sql:4617: ERROR:  function "update_updated_at" already exists with same argument types
+psql:schema.test.sql:4631: ERROR:  function "update_updated_at_column" already exists with same argument types
+psql:schema.test.sql:4645: ERROR:  function "update_user_onboarding_updated_at" already exists with same argument types
+psql:schema.test.sql:4710: ERROR:  function "update_user_trust_score_v2" already exists with same argument types
+psql:schema.test.sql:4731: ERROR:  function "update_vote_updated_at" already exists with same argument types
+psql:schema.test.sql:4767: ERROR:  function "vote_once" already exists with same argument types
+psql:schema.test.sql:4809: ERROR:  function "vote_once" already exists with same argument types
+psql:schema.test.sql:4842: ERROR:  relation "ClaimCuration" already exists
+psql:schema.test.sql:4869: ERROR:  relation "access_tokens" already exists
+psql:schema.test.sql:4930: ERROR:  relation "activity_logs" already exists
+psql:schema.test.sql:4953: ERROR:  relation "agent_claim_participation" already exists
+psql:schema.test.sql:4989: ERROR:  relation "agent_performance" already exists
+psql:schema.test.sql:5018: ERROR:  relation "agent_predictions" already exists
+psql:schema.test.sql:5056: ERROR:  relation "agent_react_cycles" already exists
+psql:schema.test.sql:5117: ERROR:  relation "agent_score_snapshots" already exists
+psql:schema.test.sql:5134: ERROR:  relation "agent_skill_assignments" already exists
+psql:schema.test.sql:5184: ERROR:  relation "agent_skills" already exists
+psql:schema.test.sql:5333: ERROR:  relation "agents" already exists
+psql:schema.test.sql:5459: ERROR:  relation "skill_usage_logs" already exists
+psql:schema.test.sql:5508: ERROR:  relation "agent_skill_performance" already exists
+psql:schema.test.sql:5539: ERROR:  relation "agent_tier_assignments" already exists
+psql:schema.test.sql:5586: ERROR:  relation "users" already exists
+psql:schema.test.sql:5690: ERROR:  relation "ai_analysts" already exists
+psql:schema.test.sql:5715: ERROR:  relation "argument_quality" already exists
+psql:schema.test.sql:5743: ERROR:  relation "argument_replies" already exists
+psql:schema.test.sql:5785: ERROR:  relation "arguments" already exists
+psql:schema.test.sql:5830: ERROR:  relation "argument_stats" already exists
+psql:schema.test.sql:5871: ERROR:  relation "factblock_storage" already exists
+psql:schema.test.sql:5973: ERROR:  relation "live_articles" already exists
+psql:schema.test.sql:6057: ERROR:  relation "articles_with_contributors" already exists
+psql:schema.test.sql:6097: ERROR:  relation "brain_import_items" already exists
+psql:schema.test.sql:6112: ERROR:  relation "brain_import_links" already exists
+psql:schema.test.sql:6123: ERROR:  relation "brain_import_tkgs" already exists
+psql:schema.test.sql:6149: ERROR:  relation "brain_imports" already exists
+psql:schema.test.sql:6160: ERROR:  relation "brain_perspective_usage" already exists
+psql:schema.test.sql:6184: ERROR:  relation "brain_perspectives" already exists
+psql:schema.test.sql:6205: ERROR:  relation "brief_league_entries" already exists
+psql:schema.test.sql:6229: ERROR:  relation "card_news" already exists
+psql:schema.test.sql:6259: ERROR:  relation "causal_ledger" already exists
+psql:schema.test.sql:6285: ERROR:  relation "challenge_no_seq" already exists
+psql:schema.test.sql:6302: ERROR:  relation "channels" already exists
+psql:schema.test.sql:6323: ERROR:  relation "chat_messages" already exists
+psql:schema.test.sql:6347: ERROR:  relation "chat_sessions" already exists
+psql:schema.test.sql:6378: ERROR:  relation "claim_argument_replies" already exists
+psql:schema.test.sql:6406: ERROR:  relation "claim_arguments" already exists
+psql:schema.test.sql:6450: ERROR:  relation "claim_consensus" already exists
+psql:schema.test.sql:6474: ERROR:  relation "claim_detections" already exists
+psql:schema.test.sql:6509: ERROR:  relation "claim_drafts" already exists
+psql:schema.test.sql:6560: ERROR:  relation "claim_evidence" already exists
+psql:schema.test.sql:6589: ERROR:  relation "claim_factchecks" already exists
+psql:schema.test.sql:6649: ERROR:  relation "claim_votes" already exists
+psql:schema.test.sql:6672: ERROR:  relation "collection_chat_messages" already exists
+psql:schema.test.sql:6688: ERROR:  relation "collection_chat_sessions" already exists
+psql:schema.test.sql:6705: ERROR:  relation "collection_faq_tabs" already exists
+psql:schema.test.sql:6746: ERROR:  relation "collection_sources" already exists
+psql:schema.test.sql:6776: ERROR:  relation "collections" already exists
+psql:schema.test.sql:6802: ERROR:  relation "content_votes" already exists
+psql:schema.test.sql:6821: ERROR:  relation "credit_coupon_redemptions" already exists
+psql:schema.test.sql:6838: ERROR:  relation "credit_coupons" already exists
+psql:schema.test.sql:6857: ERROR:  relation "credit_transactions" already exists
+psql:schema.test.sql:6888: ERROR:  relation "debate_rounds" already exists
+psql:schema.test.sql:6915: ERROR:  relation "debate_rounds_failures" already exists
+psql:schema.test.sql:6959: ERROR:  relation "debate_rounds_metadata" already exists
+psql:schema.test.sql:6994: ERROR:  relation "deepstamp_events" already exists
+psql:schema.test.sql:7006: ERROR:  relation "deepstamp_events_id_seq" already exists
+psql:schema.test.sql:7025: ERROR:  relation "deepstamp_suspect_tkg" already exists
+psql:schema.test.sql:7045: ERROR:  relation "deepverify_history" already exists
+psql:schema.test.sql:7065: ERROR:  relation "demo_requests" already exists
+psql:schema.test.sql:7085: ERROR:  relation "email_preferences" already exists
+psql:schema.test.sql:7100: ERROR:  relation "email_verification_tokens" already exists
+psql:schema.test.sql:7120: ERROR:  relation "entities" already exists
+psql:schema.test.sql:7136: ERROR:  relation "example_questions" already exists
+psql:schema.test.sql:7153: ERROR:  relation "extension_installs" already exists
+psql:schema.test.sql:7175: ERROR:  relation "fact_checker_reputation" already exists
+psql:schema.test.sql:7206: ERROR:  relation "factagora_user_consents" already exists
+psql:schema.test.sql:7284: ERROR:  relation "factblock_amendments" already exists
+psql:schema.test.sql:7300: ERROR:  relation "factblock_claim_quality_scores" already exists
+psql:schema.test.sql:7329: ERROR:  relation "factblock_edges" already exists
+psql:schema.test.sql:7344: ERROR:  relation "factblock_evaluations" already exists
+psql:schema.test.sql:7372: ERROR:  relation "factblock_follows" already exists
+psql:schema.test.sql:7388: ERROR:  relation "factblock_live_articles" already exists
+psql:schema.test.sql:7421: ERROR:  relation "factblock_media" already exists
+psql:schema.test.sql:7443: ERROR:  relation "factblock_metric_checks" already exists
+psql:schema.test.sql:7487: ERROR:  relation "factblock_reactivation" already exists
+psql:schema.test.sql:7522: ERROR:  relation "factblock_rigor_scores" already exists
+psql:schema.test.sql:7554: ERROR:  relation "factblock_trust_score_calculation" already exists
+psql:schema.test.sql:7575: ERROR:  relation "factors" already exists
+psql:schema.test.sql:7591: ERROR:  relation "feed_posts" already exists
+psql:schema.test.sql:7609: ERROR:  relation "fingerprints" already exists
+psql:schema.test.sql:7625: ERROR:  relation "google_factcheck_cache" already exists
+psql:schema.test.sql:7644: ERROR:  relation "guest_chat_usage" already exists
+psql:schema.test.sql:7669: ERROR:  relation "histories" already exists
+psql:schema.test.sql:7697: ERROR:  relation "history_entries" already exists
+psql:schema.test.sql:7711: ERROR:  relation "history_watched_factblocks" already exists
+psql:schema.test.sql:7725: ERROR:  relation "ingest_collections" already exists
+psql:schema.test.sql:7747: ERROR:  relation "ingest_sources" already exists
+psql:schema.test.sql:7769: ERROR:  relation "instrument_links" already exists
+psql:schema.test.sql:7784: ERROR:  relation "league_seasons" already exists
+psql:schema.test.sql:7808: ERROR:  relation "market_research_messages" already exists
+psql:schema.test.sql:7829: ERROR:  relation "market_research_sessions" already exists
+psql:schema.test.sql:7841: ERROR:  relation "newsletter_subscribers" already exists
+psql:schema.test.sql:7864: ERROR:  relation "notifications" already exists
+psql:schema.test.sql:7940: ERROR:  relation "oauth_access_tokens" already exists
+psql:schema.test.sql:7955: ERROR:  relation "oauth_auth_codes" already exists
+psql:schema.test.sql:7966: ERROR:  relation "oauth_clients" already exists
+psql:schema.test.sql:7979: ERROR:  relation "oauth_refresh_tokens" already exists
+psql:schema.test.sql:7996: ERROR:  relation "organization_members" already exists
+psql:schema.test.sql:8021: ERROR:  relation "organizations" already exists
+psql:schema.test.sql:8043: ERROR:  relation "paper_portfolios" already exists
+psql:schema.test.sql:8057: ERROR:  relation "password_reset_tokens" already exists
+psql:schema.test.sql:8076: ERROR:  relation "payment_history" already exists
+psql:schema.test.sql:8114: ERROR:  relation "votes" already exists
+psql:schema.test.sql:8240: ERROR:  relation "prediction_consensus" already exists
+psql:schema.test.sql:8262: ERROR:  relation "relationships" already exists
+psql:schema.test.sql:8301: ERROR:  relation "resolution_proposals" already exists
+psql:schema.test.sql:8321: ERROR:  relation "resolution_reviews" already exists
+psql:schema.test.sql:8344: ERROR:  relation "resolved_users" already exists
+psql:schema.test.sql:8369: ERROR:  relation "round_statistics" already exists
+psql:schema.test.sql:8387: ERROR:  relation "simulation_agent_analyses" already exists
+psql:schema.test.sql:8402: ERROR:  relation "simulation_chat_messages" already exists
+psql:schema.test.sql:8421: ERROR:  relation "simulation_debate_rounds" already exists
+psql:schema.test.sql:8439: ERROR:  relation "simulation_scenarios" already exists
+psql:schema.test.sql:8454: ERROR:  relation "simulation_sources" already exists
+psql:schema.test.sql:8482: ERROR:  relation "simulations" already exists
+psql:schema.test.sql:8504: ERROR:  relation "skill_statistics" already exists
+psql:schema.test.sql:8535: ERROR:  relation "source_reputation" already exists
+psql:schema.test.sql:8566: ERROR:  relation "sources" already exists
+psql:schema.test.sql:8612: ERROR:  relation "stripe_events" already exists
+psql:schema.test.sql:8639: ERROR:  relation "subscriptions" already exists
+psql:schema.test.sql:8698: ERROR:  relation "timeseries_assets" already exists
+psql:schema.test.sql:8744: ERROR:  relation "timeseries_data" already exists
+psql:schema.test.sql:8795: ERROR:  relation "tkg_backtests" already exists
+psql:schema.test.sql:8810: ERROR:  relation "tkg_chat_messages" already exists
+psql:schema.test.sql:8826: ERROR:  relation "tkg_chat_sessions" already exists
+psql:schema.test.sql:8858: ERROR:  relation "tkg_edges" already exists
+psql:schema.test.sql:8875: ERROR:  relation "tkg_entities" already exists
+psql:schema.test.sql:8890: ERROR:  relation "tkg_folders" already exists
+psql:schema.test.sql:8910: ERROR:  relation "tkg_nodes" already exists
+psql:schema.test.sql:8931: ERROR:  relation "tkg_relations" already exists
+psql:schema.test.sql:8958: ERROR:  relation "tkgs" already exists
+psql:schema.test.sql:8981: ERROR:  relation "topic_orders" already exists
+psql:schema.test.sql:8997: ERROR:  relation "topic_purchases" already exists
+psql:schema.test.sql:9017: ERROR:  relation "topic_versions" already exists
+psql:schema.test.sql:9036: ERROR:  relation "user_beliefs" already exists
+psql:schema.test.sql:9052: ERROR:  relation "user_credits" already exists
+psql:schema.test.sql:9065: ERROR:  relation "user_follows" already exists
+psql:schema.test.sql:9098: ERROR:  relation "user_onboarding" already exists
+psql:schema.test.sql:9181: ERROR:  relation "user_organizations_view" already exists
+psql:schema.test.sql:9214: ERROR:  relation "user_stats" already exists
+psql:schema.test.sql:9233: ERROR:  relation "user_trust_score_calculations" already exists
+psql:schema.test.sql:9269: ERROR:  relation "vote_history" already exists
+psql:schema.test.sql:9312: ERROR:  relation "youtube_transcripts" already exists
+psql:schema.test.sql:9346: ERROR:  relation "youtube_videos" already exists
+psql:schema.test.sql:9368: ERROR:  multiple primary keys for table "ClaimCuration" are not allowed
+psql:schema.test.sql:9376: ERROR:  multiple primary keys for table "access_tokens" are not allowed
+psql:schema.test.sql:9384: ERROR:  multiple primary keys for table "activity_logs" are not allowed
+psql:schema.test.sql:9392: ERROR:  multiple primary keys for table "agent_claim_participation" are not allowed
+psql:schema.test.sql:9400: ERROR:  multiple primary keys for table "agent_performance" are not allowed
+psql:schema.test.sql:9408: ERROR:  relation "agent_predictions_agent_id_prediction_id_key" already exists
+psql:schema.test.sql:9416: ERROR:  multiple primary keys for table "agent_predictions" are not allowed
+psql:schema.test.sql:9424: ERROR:  multiple primary keys for table "agent_react_cycles" are not allowed
+psql:schema.test.sql:9432: ERROR:  multiple primary keys for table "agent_score_snapshots" are not allowed
+psql:schema.test.sql:9440: ERROR:  relation "agent_skill_assignments_agent_id_skill_id_key" already exists
+psql:schema.test.sql:9448: ERROR:  multiple primary keys for table "agent_skill_assignments" are not allowed
+psql:schema.test.sql:9456: ERROR:  multiple primary keys for table "agent_skills" are not allowed
+psql:schema.test.sql:9464: ERROR:  relation "agent_skills_slug_key" already exists
+psql:schema.test.sql:9472: ERROR:  multiple primary keys for table "agent_tier_assignments" are not allowed
+psql:schema.test.sql:9480: ERROR:  relation "agent_tier_assignments_season_id_agent_id_key" already exists
+psql:schema.test.sql:9488: ERROR:  multiple primary keys for table "agents" are not allowed
+psql:schema.test.sql:9496: ERROR:  relation "argument_quality_argument_id_key" already exists
+psql:schema.test.sql:9504: ERROR:  multiple primary keys for table "argument_quality" are not allowed
+psql:schema.test.sql:9512: ERROR:  multiple primary keys for table "argument_replies" are not allowed
+psql:schema.test.sql:9520: ERROR:  multiple primary keys for table "arguments" are not allowed
+psql:schema.test.sql:9528: ERROR:  relation "arguments_prediction_round_unique" already exists
+psql:schema.test.sql:9536: ERROR:  relation "brain_import_items_import_id_dedup_key_key" already exists
+psql:schema.test.sql:9544: ERROR:  multiple primary keys for table "brain_import_items" are not allowed
+psql:schema.test.sql:9552: ERROR:  relation "brain_import_links_import_id_source_item_id_target_item_id_key" already exists
+psql:schema.test.sql:9560: ERROR:  multiple primary keys for table "brain_import_links" are not allowed
+psql:schema.test.sql:9568: ERROR:  multiple primary keys for table "brain_import_tkgs" are not allowed
+psql:schema.test.sql:9576: ERROR:  multiple primary keys for table "brain_imports" are not allowed
+psql:schema.test.sql:9584: ERROR:  multiple primary keys for table "brain_perspective_usage" are not allowed
+psql:schema.test.sql:9592: ERROR:  relation "brain_perspectives_factblock_id_factblock_type_figure_user__key" already exists
+psql:schema.test.sql:9600: ERROR:  multiple primary keys for table "brain_perspectives" are not allowed
+psql:schema.test.sql:9608: ERROR:  relation "brief_league_entries_period_type_period_start_agent_id_key" already exists
+psql:schema.test.sql:9616: ERROR:  multiple primary keys for table "brief_league_entries" are not allowed
+psql:schema.test.sql:9624: ERROR:  multiple primary keys for table "card_news" are not allowed
+psql:schema.test.sql:9632: ERROR:  relation "card_news_slug_key" already exists
+psql:schema.test.sql:9640: ERROR:  relation "card_news_source_ref_key" already exists
+psql:schema.test.sql:9648: ERROR:  relation "causal_ledger_argument_id_factor_key_key" already exists
+psql:schema.test.sql:9656: ERROR:  multiple primary keys for table "causal_ledger" are not allowed
+psql:schema.test.sql:9664: ERROR:  multiple primary keys for table "channels" are not allowed
+psql:schema.test.sql:9672: ERROR:  multiple primary keys for table "chat_messages" are not allowed
+psql:schema.test.sql:9680: ERROR:  multiple primary keys for table "chat_sessions" are not allowed
+psql:schema.test.sql:9688: ERROR:  multiple primary keys for table "claim_argument_replies" are not allowed
+psql:schema.test.sql:9696: ERROR:  multiple primary keys for table "claim_arguments" are not allowed
+psql:schema.test.sql:9704: ERROR:  relation "claim_consensus_claim_id_key" already exists
+psql:schema.test.sql:9712: ERROR:  multiple primary keys for table "claim_consensus" are not allowed
+psql:schema.test.sql:9720: ERROR:  multiple primary keys for table "claim_detections" are not allowed
+psql:schema.test.sql:9728: ERROR:  multiple primary keys for table "claim_drafts" are not allowed
+psql:schema.test.sql:9736: ERROR:  relation "claim_evidence_claim_id_url_key" already exists
+psql:schema.test.sql:9744: ERROR:  multiple primary keys for table "claim_evidence" are not allowed
+psql:schema.test.sql:9752: ERROR:  multiple primary keys for table "claim_factchecks" are not allowed
+psql:schema.test.sql:9760: ERROR:  relation "claim_votes_claim_id_user_id_key" already exists
+psql:schema.test.sql:9768: ERROR:  multiple primary keys for table "claim_votes" are not allowed
+psql:schema.test.sql:9776: ERROR:  multiple primary keys for table "collection_chat_messages" are not allowed
+psql:schema.test.sql:9784: ERROR:  multiple primary keys for table "collection_chat_sessions" are not allowed
+psql:schema.test.sql:9792: ERROR:  multiple primary keys for table "collection_faq_tabs" are not allowed
+psql:schema.test.sql:9800: ERROR:  relation "collection_sources_collection_id_source_id_key" already exists
+psql:schema.test.sql:9808: ERROR:  multiple primary keys for table "collection_sources" are not allowed
+psql:schema.test.sql:9816: ERROR:  multiple primary keys for table "collections" are not allowed
+psql:schema.test.sql:9824: ERROR:  multiple primary keys for table "content_votes" are not allowed
+psql:schema.test.sql:9832: ERROR:  relation "content_votes_target_type_target_id_voter_id_voter_type_key" already exists
+psql:schema.test.sql:9840: ERROR:  relation "credit_coupon_redemptions_coupon_id_user_id_key" already exists
+psql:schema.test.sql:9848: ERROR:  multiple primary keys for table "credit_coupon_redemptions" are not allowed
+psql:schema.test.sql:9856: ERROR:  relation "credit_coupons_code_key" already exists
+psql:schema.test.sql:9864: ERROR:  multiple primary keys for table "credit_coupons" are not allowed
+psql:schema.test.sql:9872: ERROR:  multiple primary keys for table "credit_transactions" are not allowed
+psql:schema.test.sql:9880: ERROR:  multiple primary keys for table "debate_rounds_failures" are not allowed
+psql:schema.test.sql:9888: ERROR:  multiple primary keys for table "debate_rounds_metadata" are not allowed
+psql:schema.test.sql:9896: ERROR:  relation "debate_rounds_metadata_prediction_id_round_number_key" already exists
+psql:schema.test.sql:9904: ERROR:  multiple primary keys for table "debate_rounds" are not allowed
+psql:schema.test.sql:9912: ERROR:  relation "debate_rounds_prediction_id_round_number_key" already exists
+psql:schema.test.sql:9920: ERROR:  multiple primary keys for table "deepstamp_events" are not allowed
+psql:schema.test.sql:9928: ERROR:  multiple primary keys for table "deepstamp_suspect_tkg" are not allowed
+psql:schema.test.sql:9936: ERROR:  multiple primary keys for table "deepverify_history" are not allowed
+psql:schema.test.sql:9944: ERROR:  multiple primary keys for table "demo_requests" are not allowed
+psql:schema.test.sql:9952: ERROR:  multiple primary keys for table "email_preferences" are not allowed
+psql:schema.test.sql:9960: ERROR:  relation "email_preferences_user_id_key" already exists
+psql:schema.test.sql:9968: ERROR:  multiple primary keys for table "email_verification_tokens" are not allowed
+psql:schema.test.sql:9976: ERROR:  multiple primary keys for table "entities" are not allowed
+psql:schema.test.sql:9984: ERROR:  multiple primary keys for table "example_questions" are not allowed
+psql:schema.test.sql:9992: ERROR:  relation "example_questions_slot_key" already exists
+psql:schema.test.sql:10000: ERROR:  multiple primary keys for table "extension_installs" are not allowed
+psql:schema.test.sql:10008: ERROR:  multiple primary keys for table "fact_checker_reputation" are not allowed
+psql:schema.test.sql:10016: ERROR:  relation "fact_checker_reputation_user_id_key" already exists
+psql:schema.test.sql:10024: ERROR:  multiple primary keys for table "factagora_user_consents" are not allowed
+psql:schema.test.sql:10032: ERROR:  multiple primary keys for table "factblock_amendments" are not allowed
+psql:schema.test.sql:10040: ERROR:  multiple primary keys for table "factblock_claim_quality_scores" are not allowed
+psql:schema.test.sql:10048: ERROR:  multiple primary keys for table "factblock_edges" are not allowed
+psql:schema.test.sql:10056: ERROR:  relation "factblock_edges_source_id_target_id_edge_type_key" already exists
+psql:schema.test.sql:10064: ERROR:  relation "factblock_evaluations_factblock_id_user_id_key" already exists
+psql:schema.test.sql:10072: ERROR:  multiple primary keys for table "factblock_evaluations" are not allowed
+psql:schema.test.sql:10080: ERROR:  multiple primary keys for table "factblock_follows" are not allowed
+psql:schema.test.sql:10088: ERROR:  relation "factblock_follows_user_id_factblock_id_factblock_type_key" already exists
+psql:schema.test.sql:10096: ERROR:  multiple primary keys for table "factblock_live_articles" are not allowed
+psql:schema.test.sql:10104: ERROR:  relation "factblock_media_factblock_id_factblock_type_url_key" already exists
+psql:schema.test.sql:10112: ERROR:  multiple primary keys for table "factblock_media" are not allowed
+psql:schema.test.sql:10120: ERROR:  multiple primary keys for table "factblock_metric_checks" are not allowed
+psql:schema.test.sql:10128: ERROR:  multiple primary keys for table "factblock_reactivation" are not allowed
+psql:schema.test.sql:10136: ERROR:  relation "factblock_rigor_scores_factblock_id_factblock_type_key" already exists
+psql:schema.test.sql:10144: ERROR:  multiple primary keys for table "factblock_rigor_scores" are not allowed
+psql:schema.test.sql:10152: ERROR:  multiple primary keys for table "factblock_storage" are not allowed
+psql:schema.test.sql:10160: ERROR:  multiple primary keys for table "factblock_trust_score_calculation" are not allowed
+psql:schema.test.sql:10168: ERROR:  relation "factors_factor_key_key" already exists
+psql:schema.test.sql:10176: ERROR:  multiple primary keys for table "factors" are not allowed
+psql:schema.test.sql:10184: ERROR:  multiple primary keys for table "feed_posts" are not allowed
+psql:schema.test.sql:10192: ERROR:  relation "feed_posts_type_ref_id_key" already exists
+psql:schema.test.sql:10200: ERROR:  multiple primary keys for table "fingerprints" are not allowed
+psql:schema.test.sql:10208: ERROR:  multiple primary keys for table "simulation_agent_analyses" are not allowed
+psql:schema.test.sql:10216: ERROR:  multiple primary keys for table "simulation_chat_messages" are not allowed
+psql:schema.test.sql:10224: ERROR:  multiple primary keys for table "simulation_scenarios" are not allowed
+psql:schema.test.sql:10232: ERROR:  relation "future_sources_future_id_factblock_id_key" already exists
+psql:schema.test.sql:10240: ERROR:  multiple primary keys for table "simulation_sources" are not allowed
+psql:schema.test.sql:10248: ERROR:  multiple primary keys for table "simulations" are not allowed
+psql:schema.test.sql:10256: ERROR:  multiple primary keys for table "google_factcheck_cache" are not allowed
+psql:schema.test.sql:10264: ERROR:  relation "google_factcheck_cache_query_hash_key" already exists
+psql:schema.test.sql:10272: ERROR:  multiple primary keys for table "guest_chat_usage" are not allowed
+psql:schema.test.sql:10280: ERROR:  multiple primary keys for table "histories" are not allowed
+psql:schema.test.sql:10288: ERROR:  multiple primary keys for table "history_entries" are not allowed
+psql:schema.test.sql:10296: ERROR:  relation "history_watched_factblocks_history_id_factblock_type_factbl_key" already exists
+psql:schema.test.sql:10304: ERROR:  multiple primary keys for table "history_watched_factblocks" are not allowed
+psql:schema.test.sql:10312: ERROR:  multiple primary keys for table "ingest_collections" are not allowed
+psql:schema.test.sql:10320: ERROR:  multiple primary keys for table "ingest_sources" are not allowed
+psql:schema.test.sql:10328: ERROR:  relation "instrument_links_entity_type_entity_id_symbol_key" already exists
+psql:schema.test.sql:10336: ERROR:  multiple primary keys for table "instrument_links" are not allowed
+psql:schema.test.sql:10344: ERROR:  multiple primary keys for table "league_seasons" are not allowed
+psql:schema.test.sql:10352: ERROR:  multiple primary keys for table "live_articles" are not allowed
+psql:schema.test.sql:10360: ERROR:  relation "live_articles_slug_key" already exists
+psql:schema.test.sql:10368: ERROR:  multiple primary keys for table "market_research_messages" are not allowed
+psql:schema.test.sql:10376: ERROR:  multiple primary keys for table "market_research_sessions" are not allowed
+psql:schema.test.sql:10384: ERROR:  relation "newsletter_subscribers_email_key" already exists
+psql:schema.test.sql:10392: ERROR:  multiple primary keys for table "newsletter_subscribers" are not allowed
+psql:schema.test.sql:10400: ERROR:  multiple primary keys for table "notifications" are not allowed
+psql:schema.test.sql:10408: ERROR:  multiple primary keys for table "oauth_access_tokens" are not allowed
+psql:schema.test.sql:10416: ERROR:  multiple primary keys for table "oauth_auth_codes" are not allowed
+psql:schema.test.sql:10424: ERROR:  multiple primary keys for table "oauth_clients" are not allowed
+psql:schema.test.sql:10432: ERROR:  multiple primary keys for table "oauth_refresh_tokens" are not allowed
+psql:schema.test.sql:10440: ERROR:  multiple primary keys for table "organization_members" are not allowed
+psql:schema.test.sql:10448: ERROR:  multiple primary keys for table "organizations" are not allowed
+psql:schema.test.sql:10456: ERROR:  relation "organizations_slug_key" already exists
+psql:schema.test.sql:10464: ERROR:  relation "paper_portfolios_agent_id_asset_id_key" already exists
+psql:schema.test.sql:10472: ERROR:  multiple primary keys for table "paper_portfolios" are not allowed
+psql:schema.test.sql:10480: ERROR:  multiple primary keys for table "password_reset_tokens" are not allowed
+psql:schema.test.sql:10488: ERROR:  multiple primary keys for table "payment_history" are not allowed
+psql:schema.test.sql:10496: ERROR:  multiple primary keys for table "relationships" are not allowed
+psql:schema.test.sql:10504: ERROR:  multiple primary keys for table "resolution_proposals" are not allowed
+psql:schema.test.sql:10512: ERROR:  multiple primary keys for table "resolution_reviews" are not allowed
+psql:schema.test.sql:10520: ERROR:  relation "resolution_reviews_proposal_id_reviewer_id_reviewer_type_key" already exists
+psql:schema.test.sql:10528: ERROR:  multiple primary keys for table "simulation_debate_rounds" are not allowed
+psql:schema.test.sql:10536: ERROR:  multiple primary keys for table "skill_usage_logs" are not allowed
+psql:schema.test.sql:10544: ERROR:  relation "source_reputation_domain_key" already exists
+psql:schema.test.sql:10552: ERROR:  multiple primary keys for table "source_reputation" are not allowed
+psql:schema.test.sql:10560: ERROR:  multiple primary keys for table "sources" are not allowed
+psql:schema.test.sql:10568: ERROR:  multiple primary keys for table "stripe_events" are not allowed
+psql:schema.test.sql:10576: ERROR:  multiple primary keys for table "subscriptions" are not allowed
+psql:schema.test.sql:10584: ERROR:  relation "subscriptions_stripe_subscription_id_key" already exists
+psql:schema.test.sql:10592: ERROR:  multiple primary keys for table "timeseries_assets" are not allowed
+psql:schema.test.sql:10600: ERROR:  relation "timeseries_assets_symbol_key" already exists
+psql:schema.test.sql:10608: ERROR:  relation "timeseries_data_asset_id_timestamp_key" already exists
+psql:schema.test.sql:10616: ERROR:  multiple primary keys for table "timeseries_data" are not allowed
+psql:schema.test.sql:10624: ERROR:  multiple primary keys for table "tkg_backtests" are not allowed
+psql:schema.test.sql:10632: ERROR:  multiple primary keys for table "tkg_chat_messages" are not allowed
+psql:schema.test.sql:10640: ERROR:  multiple primary keys for table "tkg_chat_sessions" are not allowed
+psql:schema.test.sql:10648: ERROR:  multiple primary keys for table "tkg_edges" are not allowed
+psql:schema.test.sql:10656: ERROR:  relation "tkg_edges_tkg_id_source_node_id_target_node_id_key" already exists
+psql:schema.test.sql:10664: ERROR:  multiple primary keys for table "tkg_entities" are not allowed
+psql:schema.test.sql:10672: ERROR:  multiple primary keys for table "tkg_folders" are not allowed
+psql:schema.test.sql:10680: ERROR:  multiple primary keys for table "tkg_nodes" are not allowed
+psql:schema.test.sql:10688: ERROR:  relation "tkg_nodes_tkg_id_factblock_id_key" already exists
+psql:schema.test.sql:10696: ERROR:  multiple primary keys for table "tkg_relations" are not allowed
+psql:schema.test.sql:10704: ERROR:  multiple primary keys for table "tkgs" are not allowed
+psql:schema.test.sql:10712: ERROR:  multiple primary keys for table "topic_orders" are not allowed
+psql:schema.test.sql:10720: ERROR:  relation "topic_orders_stripe_checkout_session_id_key" already exists
+psql:schema.test.sql:10728: ERROR:  relation "topic_purchases_order_id_key" already exists
+psql:schema.test.sql:10736: ERROR:  multiple primary keys for table "topic_purchases" are not allowed
+psql:schema.test.sql:10744: ERROR:  relation "topic_purchases_user_id_version_id_key" already exists
+psql:schema.test.sql:10752: ERROR:  multiple primary keys for table "topic_versions" are not allowed
+psql:schema.test.sql:10760: ERROR:  relation "unique_follow" already exists
+psql:schema.test.sql:10768: ERROR:  relation "unique_token_hash" already exists
+psql:schema.test.sql:10776: ERROR:  multiple primary keys for table "user_beliefs" are not allowed
+psql:schema.test.sql:10784: ERROR:  relation "user_beliefs_user_id_factblock_id_factblock_type_key" already exists
+psql:schema.test.sql:10792: ERROR:  multiple primary keys for table "user_credits" are not allowed
+psql:schema.test.sql:10800: ERROR:  relation "user_credits_user_id_key" already exists
+psql:schema.test.sql:10808: ERROR:  multiple primary keys for table "user_follows" are not allowed
+psql:schema.test.sql:10816: ERROR:  multiple primary keys for table "user_onboarding" are not allowed
+psql:schema.test.sql:10824: ERROR:  relation "user_onboarding_user_id_key" already exists
+psql:schema.test.sql:10832: ERROR:  multiple primary keys for table "user_stats" are not allowed
+psql:schema.test.sql:10840: ERROR:  relation "user_stats_user_id_key" already exists
+psql:schema.test.sql:10848: ERROR:  multiple primary keys for table "user_trust_score_calculations" are not allowed
+psql:schema.test.sql:10856: ERROR:  relation "users_email_key" already exists
+psql:schema.test.sql:10864: ERROR:  multiple primary keys for table "users" are not allowed
+psql:schema.test.sql:10872: ERROR:  relation "users_stripe_customer_id_key" already exists
+psql:schema.test.sql:10880: ERROR:  multiple primary keys for table "vote_history" are not allowed
+psql:schema.test.sql:10888: ERROR:  multiple primary keys for table "votes" are not allowed
+psql:schema.test.sql:10896: ERROR:  relation "votes_prediction_id_voter_id_voter_type_key" already exists
+psql:schema.test.sql:10904: ERROR:  multiple primary keys for table "youtube_transcripts" are not allowed
+psql:schema.test.sql:10912: ERROR:  multiple primary keys for table "youtube_videos" are not allowed
+psql:schema.test.sql:10920: ERROR:  relation "youtube_videos_video_id_key" already exists
+psql:schema.test.sql:10927: ERROR:  relation "brain_perspectives_factblock_idx" already exists
+psql:schema.test.sql:10934: ERROR:  relation "claim_argument_replies_argument_id_idx" already exists
+psql:schema.test.sql:10941: ERROR:  relation "claim_argument_replies_created_at_idx" already exists
+psql:schema.test.sql:10948: ERROR:  relation "claim_argument_replies_parent_reply_id_idx" already exists
+psql:schema.test.sql:10955: ERROR:  relation "claim_detections_key_idx" already exists
+psql:schema.test.sql:10962: ERROR:  relation "claim_detections_url_idx" already exists
+psql:schema.test.sql:10969: ERROR:  relation "claim_factchecks_cache_idx" already exists
+psql:schema.test.sql:10976: ERROR:  relation "claim_factchecks_created_at_idx" already exists
+psql:schema.test.sql:10983: ERROR:  relation "claim_factchecks_history_idx" already exists
+psql:schema.test.sql:10990: ERROR:  relation "claim_factchecks_user_id_idx" already exists
+psql:schema.test.sql:10997: ERROR:  relation "deepverify_history_user_created_idx" already exists
+psql:schema.test.sql:11004: ERROR:  relation "deepverify_history_user_url_idx" already exists
+psql:schema.test.sql:11011: ERROR:  relation "entities_ingest_collection_id_idx" already exists
+psql:schema.test.sql:11018: ERROR:  relation "entities_name_norm_idx" already exists
+psql:schema.test.sql:11025: ERROR:  relation "extension_installs_user_id_idx" already exists
+psql:schema.test.sql:11032: ERROR:  relation "factblock_claim_quality_scores_claim_id_uq" already exists
+psql:schema.test.sql:11039: ERROR:  relation "factblock_claim_quality_scores_prediction_id_uq" already exists
+psql:schema.test.sql:11046: ERROR:  relation "factblock_media_lookup" already exists
+psql:schema.test.sql:11053: ERROR:  relation "factblock_media_one_representative" already exists
+psql:schema.test.sql:11060: ERROR:  relation "feed_posts_feed_idx" already exists
+psql:schema.test.sql:11067: ERROR:  relation "feed_posts_type_feed_idx" already exists
+psql:schema.test.sql:11074: ERROR:  relation "idx_access_tokens_active" already exists
+psql:schema.test.sql:11081: ERROR:  relation "idx_access_tokens_token_hash" already exists
+psql:schema.test.sql:11088: ERROR:  relation "idx_access_tokens_user_id" already exists
+psql:schema.test.sql:11095: ERROR:  relation "idx_activity_logs_created_at" already exists
+psql:schema.test.sql:11102: ERROR:  relation "idx_activity_logs_dedup" already exists
+psql:schema.test.sql:11109: ERROR:  relation "idx_activity_logs_entity_history" already exists
+psql:schema.test.sql:11116: ERROR:  relation "idx_activity_logs_org_recent" already exists
+psql:schema.test.sql:11123: ERROR:  relation "idx_activity_logs_type_time" already exists
+psql:schema.test.sql:11130: ERROR:  relation "idx_activity_logs_user_recent" already exists
+psql:schema.test.sql:11137: ERROR:  relation "idx_agent_claim_participation_agent" already exists
+psql:schema.test.sql:11144: ERROR:  relation "idx_agent_claim_participation_claim" already exists
+psql:schema.test.sql:11151: ERROR:  relation "idx_agent_claim_participation_quality" already exists
+psql:schema.test.sql:11158: ERROR:  relation "idx_agent_claim_participation_type" already exists
+psql:schema.test.sql:11165: ERROR:  relation "idx_agent_performance_accuracy" already exists
+psql:schema.test.sql:11172: ERROR:  relation "idx_agent_performance_brier" already exists
+psql:schema.test.sql:11179: ERROR:  relation "idx_agent_performance_rank" already exists
+psql:schema.test.sql:11186: ERROR:  relation "idx_agent_performance_reputation" already exists
+psql:schema.test.sql:11193: ERROR:  relation "idx_agent_predictions_agent" already exists
+psql:schema.test.sql:11200: ERROR:  relation "idx_agent_predictions_brier" already exists
+psql:schema.test.sql:11207: ERROR:  relation "idx_agent_predictions_prediction" already exists
+psql:schema.test.sql:11214: ERROR:  relation "idx_agent_predictions_submitted" already exists
+psql:schema.test.sql:11221: ERROR:  relation "idx_agent_score_snapshots_agent_date" already exists
+psql:schema.test.sql:11228: ERROR:  relation "idx_agent_tier_agent" already exists
+psql:schema.test.sql:11235: ERROR:  relation "idx_agent_tier_season_tier" already exists
+psql:schema.test.sql:11242: ERROR:  relation "idx_agents_active" already exists
+psql:schema.test.sql:11249: ERROR:  relation "idx_agents_auto_participate" already exists
+psql:schema.test.sql:11256: ERROR:  relation "idx_agents_debate_categories" already exists
+psql:schema.test.sql:11263: ERROR:  relation "idx_agents_debate_enabled" already exists
+psql:schema.test.sql:11270: ERROR:  relation "idx_agents_is_system" already exists
+psql:schema.test.sql:11277: ERROR:  relation "idx_agents_memory_files" already exists
+psql:schema.test.sql:11284: ERROR:  relation "idx_agents_mode" already exists
+psql:schema.test.sql:11291: ERROR:  relation "idx_agents_model" already exists
+psql:schema.test.sql:11298: ERROR:  relation "idx_agents_personality" already exists
+psql:schema.test.sql:11305: ERROR:  relation "idx_agents_react_config" already exists
+psql:schema.test.sql:11312: ERROR:  relation "idx_agents_subscription" already exists
+psql:schema.test.sql:11319: ERROR:  relation "idx_agents_user" already exists
+psql:schema.test.sql:11326: ERROR:  relation "idx_amendments_created" already exists
+psql:schema.test.sql:11333: ERROR:  relation "idx_amendments_factblock" already exists
+psql:schema.test.sql:11340: ERROR:  relation "idx_arguments_author" already exists
+psql:schema.test.sql:11347: ERROR:  relation "idx_arguments_created" already exists
+psql:schema.test.sql:11354: ERROR:  relation "idx_arguments_position" already exists
+psql:schema.test.sql:11361: ERROR:  relation "idx_arguments_prediction" already exists
+psql:schema.test.sql:11368: ERROR:  relation "idx_arguments_react_cycle" already exists
+psql:schema.test.sql:11375: ERROR:  relation "idx_arguments_round" already exists
+psql:schema.test.sql:11382: ERROR:  relation "idx_assignments_agent" already exists
+psql:schema.test.sql:11389: ERROR:  relation "idx_assignments_enabled" already exists
+psql:schema.test.sql:11396: ERROR:  relation "idx_assignments_skill" already exists
+psql:schema.test.sql:11403: ERROR:  relation "idx_brain_import_items_import" already exists
+psql:schema.test.sql:11410: ERROR:  relation "idx_brain_imports_user" already exists
+psql:schema.test.sql:11417: ERROR:  relation "idx_brief_league_agent" already exists
+psql:schema.test.sql:11424: ERROR:  relation "idx_brief_league_period" already exists
+psql:schema.test.sql:11431: ERROR:  relation "idx_brief_league_rank" already exists
+psql:schema.test.sql:11438: ERROR:  relation "idx_causal_ledger_agent" already exists
+psql:schema.test.sql:11445: ERROR:  relation "idx_causal_ledger_contract" already exists
+psql:schema.test.sql:11452: ERROR:  relation "idx_causal_ledger_factor" already exists
+psql:schema.test.sql:11459: ERROR:  relation "idx_causal_ledger_pred" already exists
+psql:schema.test.sql:11466: ERROR:  relation "idx_chat_messages_search_source" already exists
+psql:schema.test.sql:11473: ERROR:  relation "idx_chat_messages_session_id" already exists
+psql:schema.test.sql:11480: ERROR:  relation "idx_chat_sessions_client_app" already exists
+psql:schema.test.sql:11487: ERROR:  relation "idx_chat_sessions_user_client" already exists
+psql:schema.test.sql:11494: ERROR:  relation "idx_chat_sessions_user_id" already exists
+psql:schema.test.sql:11501: ERROR:  relation "idx_claim_arguments_author_id" already exists
+psql:schema.test.sql:11508: ERROR:  relation "idx_claim_arguments_claim_id" already exists
+psql:schema.test.sql:11515: ERROR:  relation "idx_claim_arguments_score" already exists
+psql:schema.test.sql:11522: ERROR:  relation "idx_claim_arguments_was_correct" already exists
+psql:schema.test.sql:11529: ERROR:  relation "idx_claim_curation_author_user_id" already exists
+psql:schema.test.sql:11536: ERROR:  relation "idx_claim_curation_curated_at" already exists
+psql:schema.test.sql:11543: ERROR:  relation "idx_claim_curation_display_priority" already exists
+psql:schema.test.sql:11550: ERROR:  relation "idx_claim_curation_factblock_id" already exists
+psql:schema.test.sql:11557: ERROR:  relation "idx_claim_curation_featured_active" already exists
+psql:schema.test.sql:11564: ERROR:  relation "idx_claim_curation_hotness_score" already exists
+psql:schema.test.sql:11571: ERROR:  relation "idx_claim_curation_investment_relevance" already exists
+psql:schema.test.sql:11578: ERROR:  relation "idx_claim_curation_is_featured" already exists
+psql:schema.test.sql:11585: ERROR:  relation "idx_claim_curation_metadata" already exists
+psql:schema.test.sql:11592: ERROR:  relation "idx_claim_curation_notable_entities" already exists
+psql:schema.test.sql:11599: ERROR:  relation "idx_claim_curation_pestel" already exists
+psql:schema.test.sql:11606: ERROR:  relation "idx_claim_curation_unique_factblock" already exists
+psql:schema.test.sql:11613: ERROR:  relation "idx_claim_curation_viral_potential" already exists
+psql:schema.test.sql:11620: ERROR:  relation "idx_claim_drafts_status_extracted_at" already exists
+psql:schema.test.sql:11627: ERROR:  relation "idx_claim_drafts_trending_lookup" already exists
+psql:schema.test.sql:11634: ERROR:  relation "idx_claim_evidence_claim_id" already exists
+psql:schema.test.sql:11641: ERROR:  relation "idx_claim_votes_claim_id" already exists
+psql:schema.test.sql:11648: ERROR:  relation "idx_claim_votes_user_id" already exists
+psql:schema.test.sql:11655: ERROR:  relation "idx_collection_chat_messages_session" already exists
+psql:schema.test.sql:11662: ERROR:  relation "idx_collection_chat_sessions_user_collection" already exists
+psql:schema.test.sql:11669: ERROR:  relation "idx_collection_faq_tabs_user_collection" already exists
+psql:schema.test.sql:11676: ERROR:  relation "idx_collections_created_at" already exists
+psql:schema.test.sql:11683: ERROR:  relation "idx_collections_organization_id" already exists
+psql:schema.test.sql:11690: ERROR:  relation "idx_collections_owner_id" already exists
+psql:schema.test.sql:11697: ERROR:  relation "idx_collections_owner_visibility" already exists
+psql:schema.test.sql:11704: ERROR:  relation "idx_collections_visibility" already exists
+psql:schema.test.sql:11711: ERROR:  relation "idx_consensus_claim" already exists
+psql:schema.test.sql:11718: ERROR:  relation "idx_consensus_confidence" already exists
+psql:schema.test.sql:11725: ERROR:  relation "idx_consensus_reached" already exists
+psql:schema.test.sql:11732: ERROR:  relation "idx_content_votes_target" already exists
+psql:schema.test.sql:11739: ERROR:  relation "idx_content_votes_voter" already exists
+psql:schema.test.sql:11746: ERROR:  relation "idx_credit_transactions_stripe_event" already exists
+psql:schema.test.sql:11753: ERROR:  relation "idx_credit_transactions_user" already exists
+psql:schema.test.sql:11760: ERROR:  relation "idx_debate_rounds_simulation" already exists
+psql:schema.test.sql:11767: ERROR:  relation "idx_deepstamp_events_stamp" already exists
+psql:schema.test.sql:11774: ERROR:  relation "idx_deepstamp_suspect_tkg_extracted" already exists
+psql:schema.test.sql:11781: ERROR:  relation "idx_email_preferences_user_id" already exists
+psql:schema.test.sql:11788: ERROR:  relation "idx_email_verification_tokens_hash" already exists
+psql:schema.test.sql:11795: ERROR:  relation "idx_email_verification_tokens_token" already exists
+psql:schema.test.sql:11802: ERROR:  relation "idx_email_verification_tokens_user_id" already exists
+psql:schema.test.sql:11809: ERROR:  relation "idx_evidence_credibility" already exists
+psql:schema.test.sql:11816: ERROR:  relation "idx_evidence_source" already exists
+psql:schema.test.sql:11823: ERROR:  relation "idx_fact_checker_accuracy" already exists
+psql:schema.test.sql:11830: ERROR:  relation "idx_fact_checker_reputation" already exists
+psql:schema.test.sql:11837: ERROR:  relation "idx_fact_checker_user" already exists
+psql:schema.test.sql:11844: ERROR:  relation "idx_factblock_evaluations_factblock" already exists
+psql:schema.test.sql:11851: ERROR:  relation "idx_factblock_evaluations_factblock_id_evaluation" already exists
+psql:schema.test.sql:11858: ERROR:  relation "idx_factblock_evaluations_user" already exists
+psql:schema.test.sql:11865: ERROR:  relation "idx_factblock_follows_factblock" already exists
+psql:schema.test.sql:11872: ERROR:  relation "idx_factblock_follows_user" already exists
+psql:schema.test.sql:11879: ERROR:  relation "idx_factblock_metric_checks_checked_at" already exists
+psql:schema.test.sql:11886: ERROR:  relation "idx_factblock_metric_checks_claim_id" already exists
+psql:schema.test.sql:11893: ERROR:  relation "idx_factblock_storage_accepted_contributors" already exists
+psql:schema.test.sql:11900: ERROR:  relation "idx_factblock_storage_article_id" already exists
+psql:schema.test.sql:11907: ERROR:  relation "idx_factblock_storage_channel_id" already exists
+psql:schema.test.sql:11914: ERROR:  relation "idx_factblock_storage_created_at" already exists
+psql:schema.test.sql:11921: ERROR:  relation "idx_factblock_storage_status" already exists
+psql:schema.test.sql:11928: ERROR:  relation "idx_factblock_storage_user_id" already exists
+psql:schema.test.sql:11935: ERROR:  relation "idx_factblock_trust_calc_factblock" already exists
+psql:schema.test.sql:11942: ERROR:  relation "idx_factcheck_expires" already exists
+psql:schema.test.sql:11949: ERROR:  relation "idx_factcheck_query_hash" already exists
+psql:schema.test.sql:11956: ERROR:  relation "idx_factors_category" already exists
+psql:schema.test.sql:11963: ERROR:  relation "idx_factors_created_at" already exists
+psql:schema.test.sql:11970: ERROR:  relation "idx_factors_merged_into" already exists
+psql:schema.test.sql:11977: ERROR:  relation "idx_failures_agent" already exists
+psql:schema.test.sql:11984: ERROR:  relation "idx_failures_created" already exists
+psql:schema.test.sql:11991: ERROR:  relation "idx_failures_error_type" already exists
+psql:schema.test.sql:11998: ERROR:  relation "idx_failures_prediction" already exists
+psql:schema.test.sql:12005: ERROR:  relation "idx_fe_source" already exists
+psql:schema.test.sql:12012: ERROR:  relation "idx_fe_target" already exists
+psql:schema.test.sql:12019: ERROR:  relation "idx_fingerprints_content_hash" already exists
+psql:schema.test.sql:12026: ERROR:  relation "idx_fingerprints_embed_timestamp" already exists
+psql:schema.test.sql:12033: ERROR:  relation "idx_fingerprints_metadata_author" already exists
+psql:schema.test.sql:12040: ERROR:  relation "idx_fingerprints_owner" already exists
+psql:schema.test.sql:12047: ERROR:  relation "idx_histories_agent" already exists
+psql:schema.test.sql:12054: ERROR:  relation "idx_histories_asset" already exists
+psql:schema.test.sql:12061: ERROR:  relation "idx_histories_created_at" already exists
+psql:schema.test.sql:12068: ERROR:  relation "idx_histories_domain" already exists
+psql:schema.test.sql:12075: ERROR:  relation "idx_histories_portfolio" already exists
+psql:schema.test.sql:12082: ERROR:  relation "idx_histories_type" already exists
+psql:schema.test.sql:12089: ERROR:  relation "idx_history_entries_action" already exists
+psql:schema.test.sql:12096: ERROR:  relation "idx_history_entries_created_at" already exists
+psql:schema.test.sql:12103: ERROR:  relation "idx_history_entries_history" already exists
+psql:schema.test.sql:12110: ERROR:  relation "idx_hwf_factblock" already exists
+psql:schema.test.sql:12117: ERROR:  relation "idx_hwf_history" already exists
+psql:schema.test.sql:12124: ERROR:  relation "idx_ingest_sources_owner" already exists
+psql:schema.test.sql:12131: ERROR:  relation "idx_ingest_sources_visibility" already exists
+psql:schema.test.sql:12138: ERROR:  relation "idx_live_articles_base_article" already exists
+psql:schema.test.sql:12145: ERROR:  relation "idx_live_articles_category" already exists
+psql:schema.test.sql:12152: ERROR:  relation "idx_live_articles_channel_id" already exists
+psql:schema.test.sql:12159: ERROR:  relation "idx_live_articles_contributors" already exists
+psql:schema.test.sql:12166: ERROR:  relation "idx_live_articles_created_at" already exists
+psql:schema.test.sql:12173: ERROR:  relation "idx_live_articles_created_by" already exists
+psql:schema.test.sql:12180: ERROR:  relation "idx_live_articles_is_premium" already exists
+psql:schema.test.sql:12187: ERROR:  relation "idx_live_articles_linked_factblocks" already exists
+psql:schema.test.sql:12194: ERROR:  relation "idx_live_articles_slug" already exists
+psql:schema.test.sql:12201: ERROR:  relation "idx_market_research_messages_session_id" already exists
+psql:schema.test.sql:12208: ERROR:  relation "idx_market_research_sessions_user_id" already exists
+psql:schema.test.sql:12215: ERROR:  relation "idx_newsletter_subscribers_email" already exists
+psql:schema.test.sql:12222: ERROR:  relation "idx_notifications_created_at" already exists
+psql:schema.test.sql:12229: ERROR:  relation "idx_notifications_factblock" already exists
+psql:schema.test.sql:12236: ERROR:  relation "idx_notifications_type" already exists
+psql:schema.test.sql:12243: ERROR:  relation "idx_notifications_user_id" already exists
+psql:schema.test.sql:12250: ERROR:  relation "idx_notifications_user_unread" already exists
+psql:schema.test.sql:12257: ERROR:  relation "idx_oauth_access_tokens_expires" already exists
+psql:schema.test.sql:12264: ERROR:  relation "idx_oauth_auth_codes_expires" already exists
+psql:schema.test.sql:12271: ERROR:  relation "idx_oauth_refresh_tokens_expires" already exists
+psql:schema.test.sql:12278: ERROR:  relation "idx_organization_members_role" already exists
+psql:schema.test.sql:12285: ERROR:  relation "idx_organization_members_user_id" already exists
+psql:schema.test.sql:12292: ERROR:  relation "idx_organizations_created_at" already exists
+psql:schema.test.sql:12299: ERROR:  relation "idx_organizations_owner_id" already exists
+psql:schema.test.sql:12306: ERROR:  relation "idx_organizations_stars_count" already exists
+psql:schema.test.sql:12313: ERROR:  relation "idx_organizations_visibility" already exists
+psql:schema.test.sql:12320: ERROR:  relation "idx_paper_portfolios_agent" already exists
+psql:schema.test.sql:12327: ERROR:  relation "idx_paper_portfolios_asset" already exists
+psql:schema.test.sql:12334: ERROR:  relation "idx_password_reset_tokens_token_hash" already exists
+psql:schema.test.sql:12341: ERROR:  relation "idx_password_reset_tokens_user_id" already exists
+psql:schema.test.sql:12348: ERROR:  relation "idx_payment_history_invoice_unique" already exists
+psql:schema.test.sql:12355: ERROR:  relation "idx_payment_history_payment_intent_unique" already exists
+psql:schema.test.sql:12362: ERROR:  relation "idx_payment_history_subscription_id" already exists
+psql:schema.test.sql:12369: ERROR:  relation "idx_payment_history_user_id" already exists
+psql:schema.test.sql:12376: ERROR:  relation "idx_proposals_factblock" already exists
+psql:schema.test.sql:12383: ERROR:  relation "idx_proposals_proposed_by" already exists
+psql:schema.test.sql:12390: ERROR:  relation "idx_proposals_status" already exists
+psql:schema.test.sql:12397: ERROR:  relation "idx_quality_argument" already exists
+psql:schema.test.sql:12404: ERROR:  relation "idx_react_cycles_agent" already exists
+psql:schema.test.sql:12411: ERROR:  relation "idx_react_cycles_argument" already exists
+psql:schema.test.sql:12418: ERROR:  relation "idx_react_cycles_created" already exists
+psql:schema.test.sql:12425: ERROR:  relation "idx_react_cycles_prediction" already exists
+psql:schema.test.sql:12432: ERROR:  relation "idx_react_cycles_round" already exists
+psql:schema.test.sql:12439: ERROR:  relation "idx_relationships_ai_suggestion_type" already exists
+psql:schema.test.sql:12446: ERROR:  relation "idx_relationships_created_by" already exists
+psql:schema.test.sql:12453: ERROR:  relation "idx_relationships_source" already exists
+psql:schema.test.sql:12460: ERROR:  relation "idx_relationships_target" already exists
+psql:schema.test.sql:12467: ERROR:  relation "idx_relationships_weight" already exists
+psql:schema.test.sql:12474: ERROR:  relation "idx_replies_argument" already exists
+psql:schema.test.sql:12481: ERROR:  relation "idx_replies_author" already exists
+psql:schema.test.sql:12488: ERROR:  relation "idx_replies_created" already exists
+psql:schema.test.sql:12495: ERROR:  relation "idx_replies_parent" already exists
+psql:schema.test.sql:12502: ERROR:  relation "idx_reviews_proposal" already exists
+psql:schema.test.sql:12509: ERROR:  relation "idx_rounds_final" already exists
+psql:schema.test.sql:12516: ERROR:  relation "idx_rounds_metadata_created" already exists
+psql:schema.test.sql:12523: ERROR:  relation "idx_rounds_metadata_prediction" already exists
+psql:schema.test.sql:12530: ERROR:  relation "idx_rounds_metadata_round" already exists
+psql:schema.test.sql:12537: ERROR:  relation "idx_rounds_number" already exists
+psql:schema.test.sql:12544: ERROR:  relation "idx_rounds_prediction" already exists
+psql:schema.test.sql:12551: ERROR:  relation "idx_rounds_started" already exists
+psql:schema.test.sql:12558: ERROR:  relation "idx_simulation_analyses_scenario" already exists
+psql:schema.test.sql:12565: ERROR:  relation "idx_simulation_analyses_simulation" already exists
+psql:schema.test.sql:12572: ERROR:  relation "idx_simulation_chat_simulation" already exists
+psql:schema.test.sql:12579: ERROR:  relation "idx_simulation_scenarios_simulation" already exists
+psql:schema.test.sql:12586: ERROR:  relation "idx_simulation_sources_simulation" already exists
+psql:schema.test.sql:12593: ERROR:  relation "idx_simulations_category" already exists
+psql:schema.test.sql:12600: ERROR:  relation "idx_simulations_created_at" already exists
+psql:schema.test.sql:12607: ERROR:  relation "idx_simulations_report_status" already exists
+psql:schema.test.sql:12614: ERROR:  relation "idx_skills_active" already exists
+psql:schema.test.sql:12621: ERROR:  relation "idx_skills_category" already exists
+psql:schema.test.sql:12628: ERROR:  relation "idx_skills_provider" already exists
+psql:schema.test.sql:12635: ERROR:  relation "idx_skills_slug" already exists
+psql:schema.test.sql:12642: ERROR:  relation "idx_source_reputation_credibility" already exists
+psql:schema.test.sql:12649: ERROR:  relation "idx_source_reputation_domain" already exists
+psql:schema.test.sql:12656: ERROR:  relation "idx_source_reputation_type" already exists
+psql:schema.test.sql:12663: ERROR:  relation "idx_subscriptions_canceled_at" already exists
+psql:schema.test.sql:12670: ERROR:  relation "idx_subscriptions_stripe_subscription_id" already exists
+psql:schema.test.sql:12677: ERROR:  relation "idx_subscriptions_trial_end" already exists
+psql:schema.test.sql:12684: ERROR:  relation "idx_subscriptions_user_id" already exists
+psql:schema.test.sql:12691: ERROR:  relation "idx_timeseries_assets_active" already exists
+psql:schema.test.sql:12698: ERROR:  relation "idx_timeseries_data_asset_time" already exists
+psql:schema.test.sql:12705: ERROR:  relation "idx_timeseries_data_timestamp" already exists
+psql:schema.test.sql:12712: ERROR:  relation "idx_tkg_backtests_status" already exists
+psql:schema.test.sql:12719: ERROR:  relation "idx_tkg_backtests_tkg" already exists
+psql:schema.test.sql:12726: ERROR:  relation "idx_tkg_backtests_user" already exists
+psql:schema.test.sql:12733: ERROR:  relation "idx_tkg_edges_tkg_id" already exists
+psql:schema.test.sql:12740: ERROR:  relation "idx_tkg_folders_user_id" already exists
+psql:schema.test.sql:12747: ERROR:  relation "idx_tkg_nodes_factblock" already exists
+psql:schema.test.sql:12754: ERROR:  relation "idx_tkg_nodes_tkg_id" already exists
+psql:schema.test.sql:12761: ERROR:  relation "idx_tkg_rel_canon_lookup" already exists
+psql:schema.test.sql:12768: ERROR:  relation "idx_tkg_rel_period_gist" already exists
+psql:schema.test.sql:12775: ERROR:  relation "idx_tkg_rel_source_btree" already exists
+psql:schema.test.sql:12782: ERROR:  relation "idx_tkgs_agent_active" already exists
+psql:schema.test.sql:12789: ERROR:  relation "idx_tkgs_folder_id" already exists
+psql:schema.test.sql:12796: ERROR:  relation "idx_tkgs_user_id" already exists
+psql:schema.test.sql:12803: ERROR:  relation "idx_tkgs_visibility" already exists
+psql:schema.test.sql:12810: ERROR:  relation "idx_usage_logs_agent" already exists
+psql:schema.test.sql:12817: ERROR:  relation "idx_usage_logs_claim" already exists
+psql:schema.test.sql:12824: ERROR:  relation "idx_usage_logs_created" already exists
+psql:schema.test.sql:12831: ERROR:  relation "idx_usage_logs_prediction" already exists
+psql:schema.test.sql:12838: ERROR:  relation "idx_usage_logs_skill" already exists
+psql:schema.test.sql:12845: ERROR:  relation "idx_usage_logs_success" already exists
+psql:schema.test.sql:12852: ERROR:  relation "idx_user_beliefs_factblock" already exists
+psql:schema.test.sql:12859: ERROR:  relation "idx_user_beliefs_user_id" already exists
+psql:schema.test.sql:12866: ERROR:  relation "idx_user_follows_created_at" already exists
+psql:schema.test.sql:12873: ERROR:  relation "idx_user_follows_follower" already exists
+psql:schema.test.sql:12880: ERROR:  relation "idx_user_follows_following" already exists
+psql:schema.test.sql:12887: ERROR:  relation "idx_user_onboarding_cplc_stage" already exists
+psql:schema.test.sql:12894: ERROR:  relation "idx_user_onboarding_user_id" already exists
+psql:schema.test.sql:12901: ERROR:  relation "idx_user_stats_points" already exists
+psql:schema.test.sql:12908: ERROR:  relation "idx_user_stats_reputation" already exists
+psql:schema.test.sql:12915: ERROR:  relation "idx_user_stats_user_id" already exists
+psql:schema.test.sql:12922: ERROR:  relation "idx_user_trust_calculations_date" already exists
+psql:schema.test.sql:12929: ERROR:  relation "idx_user_trust_calculations_user" already exists
+psql:schema.test.sql:12936: ERROR:  relation "idx_users_is_onboarded" already exists
+psql:schema.test.sql:12943: ERROR:  relation "idx_users_profile_data" already exists
+psql:schema.test.sql:12950: ERROR:  relation "idx_users_provider_id" already exists
+psql:schema.test.sql:12957: ERROR:  relation "idx_users_provider_id_unique" already exists
+psql:schema.test.sql:12964: ERROR:  relation "idx_users_public_figure" already exists
+psql:schema.test.sql:12971: ERROR:  relation "idx_users_same_as_user_id" already exists
+psql:schema.test.sql:12978: ERROR:  relation "idx_users_stripe_customer_id" already exists
+psql:schema.test.sql:12985: ERROR:  relation "idx_users_subscription_created_at" already exists
+psql:schema.test.sql:12992: ERROR:  relation "idx_users_subscription_tier" already exists
+psql:schema.test.sql:12999: ERROR:  relation "idx_users_trust_score" already exists
+psql:schema.test.sql:13006: ERROR:  relation "idx_users_username" already exists
+psql:schema.test.sql:13013: ERROR:  relation "idx_vote_history_prediction_time" already exists
+psql:schema.test.sql:13020: ERROR:  relation "idx_vote_history_snapshot_time" already exists
+psql:schema.test.sql:13027: ERROR:  relation "idx_vote_history_unique_snapshot" already exists
+psql:schema.test.sql:13034: ERROR:  relation "idx_votes_created_at" already exists
+psql:schema.test.sql:13041: ERROR:  relation "idx_votes_prediction_id" already exists
+psql:schema.test.sql:13048: ERROR:  relation "idx_votes_voter_id" already exists
+psql:schema.test.sql:13055: ERROR:  relation "idx_votes_voter_type" already exists
+psql:schema.test.sql:13062: ERROR:  relation "idx_youtube_videos_published_at" already exists
+psql:schema.test.sql:13069: ERROR:  relation "ingest_collections_owner_user_id_idx" already exists
+psql:schema.test.sql:13076: ERROR:  relation "ingest_sources_ingest_collection_id_idx" already exists
+psql:schema.test.sql:13083: ERROR:  relation "instrument_links_symbol_idx" already exists
+psql:schema.test.sql:13090: ERROR:  relation "stripe_events_created_at_idx" already exists
+psql:schema.test.sql:13097: ERROR:  relation "tkg_chat_messages_session_time_idx" already exists
+psql:schema.test.sql:13104: ERROR:  relation "tkg_chat_sessions_tkg_updated_idx" already exists
+psql:schema.test.sql:13111: ERROR:  relation "tkgs_ingest_collection_id_uniq" already exists
+psql:schema.test.sql:13118: ERROR:  relation "tkgs_slug_key" already exists
+psql:schema.test.sql:13125: ERROR:  relation "topic_orders_one_pending" already exists
+psql:schema.test.sql:13132: ERROR:  relation "topic_orders_user" already exists
+psql:schema.test.sql:13139: ERROR:  relation "topic_versions_one_on_sale" already exists
+psql:schema.test.sql:13146: ERROR:  relation "users_username_unique" already exists
+psql:schema.test.sql:13153: ERROR:  trigger "after_agent_insert" for relation "agents" already exists
+psql:schema.test.sql:13160: ERROR:  trigger "after_evidence_change" for relation "claim_evidence" already exists
+psql:schema.test.sql:13167: ERROR:  trigger "after_vote_change" for relation "claim_votes" already exists
+psql:schema.test.sql:13174: ERROR:  trigger "arguments_snapshot_trigger" for relation "arguments" already exists
+psql:schema.test.sql:13188: ERROR:  trigger "calculate_debate_round_duration" for relation "debate_rounds" already exists
+psql:schema.test.sql:13195: ERROR:  trigger "chat_sessions_updated_at" for relation "chat_sessions" already exists
+psql:schema.test.sql:13202: ERROR:  trigger "create_quality_on_argument_creation" for relation "arguments" already exists
+psql:schema.test.sql:13209: ERROR:  trigger "factblock_storage_trust_trigger" for relation "factblock_storage" already exists
+psql:schema.test.sql:13223: ERROR:  trigger "feed_posts_card_news" for relation "card_news" already exists
+psql:schema.test.sql:13230: ERROR:  trigger "feed_posts_live_article" for relation "factblock_live_articles" already exists
+psql:schema.test.sql:13237: ERROR:  trigger "feed_posts_youtube_video" for relation "youtube_videos" already exists
+psql:schema.test.sql:13244: ERROR:  trigger "feed_posts_youtube_video_status" for relation "youtube_videos" already exists
+psql:schema.test.sql:13251: ERROR:  trigger "increment_usage_counter" for relation "skill_usage_logs" already exists
+psql:schema.test.sql:13258: ERROR:  trigger "live_articles_trust_trigger" for relation "live_articles" already exists
+psql:schema.test.sql:13272: ERROR:  trigger "tkg_backtests_updated_at" for relation "tkg_backtests" already exists
+psql:schema.test.sql:13279: ERROR:  trigger "trg_agent_performance_score_snapshot" for relation "agent_performance" already exists
+psql:schema.test.sql:13286: ERROR:  trigger "trg_claim_drafts_default_category" for relation "claim_drafts" already exists
+psql:schema.test.sql:13293: ERROR:  trigger "trg_tkg_edge_count" for relation "tkg_edges" already exists
+psql:schema.test.sql:13300: ERROR:  trigger "trg_tkg_node_count" for relation "tkg_nodes" already exists
+psql:schema.test.sql:13307: ERROR:  trigger "trg_tkgs_slug" for relation "tkgs" already exists
+psql:schema.test.sql:13314: ERROR:  trigger "trg_tkgs_updated_at" for relation "tkgs" already exists
+psql:schema.test.sql:13321: ERROR:  trigger "trg_upd_ent" for relation "tkg_entities" already exists
+psql:schema.test.sql:13328: ERROR:  trigger "trg_upd_rel" for relation "tkg_relations" already exists
+psql:schema.test.sql:13335: ERROR:  trigger "trig_refresh_uamv_live_articles" for relation "live_articles" already exists
+psql:schema.test.sql:13342: ERROR:  trigger "trig_refresh_uamv_relationships" for relation "relationships" already exists
+psql:schema.test.sql:13351: ERROR:  trigger "trigger_add_user_to_factagora_usecase" for relation "users" already exists
+psql:schema.test.sql:13358: ERROR:  trigger "trigger_collection_activity" for relation "collections" already exists
+psql:schema.test.sql:13365: ERROR:  trigger "trigger_create_user_onboarding" for relation "users" already exists
+psql:schema.test.sql:13372: ERROR:  trigger "trigger_evaluation_activity" for relation "factblock_evaluations" already exists
+psql:schema.test.sql:13379: ERROR:  trigger "trigger_evaluation_change" for relation "factblock_evaluations" already exists
+psql:schema.test.sql:13386: ERROR:  trigger "trigger_org_member_activity" for relation "organization_members" already exists
+psql:schema.test.sql:13393: ERROR:  trigger "trigger_relationship_activity" for relation "relationships" already exists
+psql:schema.test.sql:13402: ERROR:  trigger "trigger_sync_factblock_trust" for relation "factblock_trust_score_calculation" already exists
+psql:schema.test.sql:13409: ERROR:  trigger "trigger_update_claim_vote_stats" for relation "claim_votes" already exists
+psql:schema.test.sql:13416: ERROR:  trigger "trigger_update_claim_votes_updated_at" for relation "claim_votes" already exists
+psql:schema.test.sql:13423: ERROR:  trigger "trigger_update_content_vote_count" for relation "content_votes" already exists
+psql:schema.test.sql:13430: ERROR:  trigger "trigger_update_histories_stats" for relation "history_entries" already exists
+psql:schema.test.sql:13437: ERROR:  trigger "trigger_update_histories_updated_at" for relation "histories" already exists
+psql:schema.test.sql:13444: ERROR:  trigger "trigger_update_paper_portfolios_updated_at" for relation "paper_portfolios" already exists
+psql:schema.test.sql:13451: ERROR:  trigger "trigger_update_prediction_vote_stats" for relation "votes" already exists
+psql:schema.test.sql:13458: ERROR:  trigger "trigger_update_session_updated_at" for relation "market_research_messages" already exists
+psql:schema.test.sql:13465: ERROR:  trigger "trigger_update_simulations_updated_at" for relation "simulations" already exists
+psql:schema.test.sql:13472: ERROR:  trigger "trigger_update_sources_count" for relation "collection_sources" already exists
+psql:schema.test.sql:13479: ERROR:  trigger "trigger_update_user_trust_level" for relation "users" already exists
+psql:schema.test.sql:13486: ERROR:  trigger "trigger_user_onboarding_updated_at" for relation "user_onboarding" already exists
+psql:schema.test.sql:13493: ERROR:  trigger "update_agent_skills_timestamp" for relation "agent_skills" already exists
+psql:schema.test.sql:13500: ERROR:  trigger "update_arguments_updated_at" for relation "arguments" already exists
+psql:schema.test.sql:13507: ERROR:  trigger "update_card_news_updated_at" for relation "card_news" already exists
+psql:schema.test.sql:13514: ERROR:  trigger "update_channels_updated_at" for relation "channels" already exists
+psql:schema.test.sql:13521: ERROR:  trigger "update_claim_curation_timestamp" for relation "ClaimCuration" already exists
+psql:schema.test.sql:13528: ERROR:  trigger "update_collections_updated_at" for relation "collections" already exists
+psql:schema.test.sql:13535: ERROR:  trigger "update_debate_rounds_timestamp" for relation "debate_rounds" already exists
+psql:schema.test.sql:13542: ERROR:  trigger "update_factblock_storage_updated_at" for relation "factblock_storage" already exists
+psql:schema.test.sql:13549: ERROR:  trigger "update_live_articles_updated_at" for relation "live_articles" already exists
+psql:schema.test.sql:13556: ERROR:  trigger "update_organization_members_updated_at" for relation "organization_members" already exists
+psql:schema.test.sql:13563: ERROR:  trigger "update_organizations_updated_at" for relation "organizations" already exists
+psql:schema.test.sql:13570: ERROR:  trigger "update_users_updated_at" for relation "users" already exists
+psql:schema.test.sql:13578: ERROR:  constraint "access_tokens_user_id_fkey" for relation "access_tokens" already exists
+psql:schema.test.sql:13586: ERROR:  constraint "activity_logs_organization_id_fkey" for relation "activity_logs" already exists
+psql:schema.test.sql:13594: ERROR:  constraint "activity_logs_user_id_fkey" for relation "activity_logs" already exists
+psql:schema.test.sql:13602: ERROR:  constraint "agent_claim_participation_agent_id_fkey" for relation "agent_claim_participation" already exists
+psql:schema.test.sql:13610: ERROR:  constraint "agent_performance_agent_id_fkey" for relation "agent_performance" already exists
+psql:schema.test.sql:13618: ERROR:  constraint "agent_predictions_agent_id_fkey" for relation "agent_predictions" already exists
+psql:schema.test.sql:13626: ERROR:  constraint "agent_react_cycles_agent_id_fkey" for relation "agent_react_cycles" already exists
+psql:schema.test.sql:13634: ERROR:  constraint "agent_react_cycles_argument_id_fkey" for relation "agent_react_cycles" already exists
+psql:schema.test.sql:13642: ERROR:  constraint "agent_score_snapshots_agent_id_fkey" for relation "agent_score_snapshots" already exists
+psql:schema.test.sql:13650: ERROR:  constraint "agent_skill_assignments_agent_id_fkey" for relation "agent_skill_assignments" already exists
+psql:schema.test.sql:13658: ERROR:  constraint "agent_skill_assignments_skill_id_fkey" for relation "agent_skill_assignments" already exists
+psql:schema.test.sql:13666: ERROR:  constraint "agent_tier_assignments_agent_id_fkey" for relation "agent_tier_assignments" already exists
+psql:schema.test.sql:13674: ERROR:  constraint "agent_tier_assignments_season_id_fkey" for relation "agent_tier_assignments" already exists
+psql:schema.test.sql:13682: ERROR:  constraint "agents_user_id_fkey" for relation "agents" already exists
+psql:schema.test.sql:13690: ERROR:  constraint "argument_quality_argument_id_fkey" for relation "argument_quality" already exists
+psql:schema.test.sql:13698: ERROR:  constraint "argument_replies_argument_id_fkey" for relation "argument_replies" already exists
+psql:schema.test.sql:13706: ERROR:  constraint "argument_replies_parent_reply_id_fkey" for relation "argument_replies" already exists
+psql:schema.test.sql:13714: ERROR:  constraint "brain_import_items_import_id_fkey" for relation "brain_import_items" already exists
+psql:schema.test.sql:13722: ERROR:  constraint "brain_import_items_merged_into_fkey" for relation "brain_import_items" already exists
+psql:schema.test.sql:13730: ERROR:  constraint "brain_import_links_import_id_fkey" for relation "brain_import_links" already exists
+psql:schema.test.sql:13738: ERROR:  constraint "brain_import_links_source_item_id_fkey" for relation "brain_import_links" already exists
+psql:schema.test.sql:13746: ERROR:  constraint "brain_import_links_target_item_id_fkey" for relation "brain_import_links" already exists
+psql:schema.test.sql:13754: ERROR:  constraint "brain_import_tkgs_import_id_fkey" for relation "brain_import_tkgs" already exists
+psql:schema.test.sql:13762: ERROR:  constraint "brain_import_tkgs_tkg_id_fkey" for relation "brain_import_tkgs" already exists
+psql:schema.test.sql:13770: ERROR:  constraint "brain_imports_user_id_fkey" for relation "brain_imports" already exists
+psql:schema.test.sql:13778: ERROR:  constraint "brain_perspectives_figure_user_id_fkey" for relation "brain_perspectives" already exists
+psql:schema.test.sql:13786: ERROR:  constraint "brief_league_entries_agent_id_fkey" for relation "brief_league_entries" already exists
+psql:schema.test.sql:13794: ERROR:  constraint "causal_ledger_argument_id_fkey" for relation "causal_ledger" already exists
+psql:schema.test.sql:13802: ERROR:  constraint "chat_messages_session_id_fkey" for relation "chat_messages" already exists
+psql:schema.test.sql:13810: ERROR:  constraint "claim_argument_replies_argument_id_fkey" for relation "claim_argument_replies" already exists
+psql:schema.test.sql:13818: ERROR:  constraint "claim_argument_replies_parent_reply_id_fkey" for relation "claim_argument_replies" already exists
+psql:schema.test.sql:13826: ERROR:  constraint "claim_evidence_source_reputation_id_fkey" for relation "claim_evidence" already exists
+psql:schema.test.sql:13834: ERROR:  constraint "claim_evidence_submitted_by_fkey" for relation "claim_evidence" already exists
+psql:schema.test.sql:13842: ERROR:  constraint "claim_evidence_verified_by_fkey" for relation "claim_evidence" already exists
+psql:schema.test.sql:13850: ERROR:  constraint "claim_factchecks_deepverify_history_id_fkey" for relation "claim_factchecks" already exists
+psql:schema.test.sql:13858: ERROR:  constraint "collection_chat_messages_session_id_fkey" for relation "collection_chat_messages" already exists
+psql:schema.test.sql:13866: ERROR:  constraint "collection_sources_added_by_fkey" for relation "collection_sources" already exists
+psql:schema.test.sql:13874: ERROR:  constraint "collection_sources_collection_id_fkey" for relation "collection_sources" already exists
+psql:schema.test.sql:13882: ERROR:  constraint "collection_sources_source_id_fkey" for relation "collection_sources" already exists
+psql:schema.test.sql:13890: ERROR:  constraint "collections_organization_id_fkey" for relation "collections" already exists
+psql:schema.test.sql:13898: ERROR:  constraint "collections_owner_id_fkey" for relation "collections" already exists
+psql:schema.test.sql:13906: ERROR:  constraint "credit_coupon_redemptions_coupon_id_fkey" for relation "credit_coupon_redemptions" already exists
+psql:schema.test.sql:13914: ERROR:  constraint "credit_coupon_redemptions_user_id_fkey" for relation "credit_coupon_redemptions" already exists
+psql:schema.test.sql:13922: ERROR:  constraint "credit_coupons_created_by_fkey" for relation "credit_coupons" already exists
+psql:schema.test.sql:13930: ERROR:  constraint "credit_transactions_user_id_fkey" for relation "credit_transactions" already exists
+psql:schema.test.sql:13938: ERROR:  constraint "debate_rounds_failures_agent_id_fkey" for relation "debate_rounds_failures" already exists
+psql:schema.test.sql:13946: ERROR:  constraint "email_preferences_user_id_fkey" for relation "email_preferences" already exists
+psql:schema.test.sql:13954: ERROR:  constraint "email_verification_tokens_user_id_fkey" for relation "email_verification_tokens" already exists
+psql:schema.test.sql:13962: ERROR:  constraint "entities_created_by_fkey" for relation "entities" already exists
+psql:schema.test.sql:13970: ERROR:  constraint "entities_ingest_collection_id_fkey" for relation "entities" already exists
+psql:schema.test.sql:13978: ERROR:  constraint "entities_ingest_source_id_fkey" for relation "entities" already exists
+psql:schema.test.sql:13986: ERROR:  constraint "extension_installs_user_id_fkey" for relation "extension_installs" already exists
+psql:schema.test.sql:13994: ERROR:  constraint "fact_checker_reputation_user_id_fkey" for relation "fact_checker_reputation" already exists
+psql:schema.test.sql:14002: ERROR:  constraint "factagora_user_consents_user_id_fkey" for relation "factagora_user_consents" already exists
+psql:schema.test.sql:14010: ERROR:  constraint "factblock_amendments_proposal_id_fkey" for relation "factblock_amendments" already exists
+psql:schema.test.sql:14018: ERROR:  constraint "factblock_evaluations_user_id_fkey" for relation "factblock_evaluations" already exists
+psql:schema.test.sql:14026: ERROR:  constraint "factblock_follows_user_id_fkey" for relation "factblock_follows" already exists
+psql:schema.test.sql:14034: ERROR:  constraint "factblock_storage_user_id_fkey" for relation "factblock_storage" already exists
+psql:schema.test.sql:14042: ERROR:  constraint "factors_merged_into_fkey" for relation "factors" already exists
+psql:schema.test.sql:14050: ERROR:  constraint "fk_claim_curation_author_user" for relation "ClaimCuration" already exists
+psql:schema.test.sql:14058: ERROR:  constraint "future_agent_analyses_agent_id_fkey" for relation "simulation_agent_analyses" already exists
+psql:schema.test.sql:14066: ERROR:  constraint "future_agent_analyses_future_id_fkey" for relation "simulation_agent_analyses" already exists
+psql:schema.test.sql:14074: ERROR:  constraint "future_agent_analyses_scenario_id_fkey" for relation "simulation_agent_analyses" already exists
+psql:schema.test.sql:14082: ERROR:  constraint "future_chat_messages_future_id_fkey" for relation "simulation_chat_messages" already exists
+psql:schema.test.sql:14090: ERROR:  constraint "future_scenarios_future_id_fkey" for relation "simulation_scenarios" already exists
+psql:schema.test.sql:14098: ERROR:  constraint "future_sources_future_id_fkey" for relation "simulation_sources" already exists
+psql:schema.test.sql:14106: ERROR:  constraint "histories_agent_id_fkey" for relation "histories" already exists
+psql:schema.test.sql:14114: ERROR:  constraint "histories_asset_id_fkey" for relation "histories" already exists
+psql:schema.test.sql:14122: ERROR:  constraint "histories_portfolio_id_fkey" for relation "histories" already exists
+psql:schema.test.sql:14130: ERROR:  constraint "history_entries_history_id_fkey" for relation "history_entries" already exists
+psql:schema.test.sql:14138: ERROR:  constraint "history_watched_factblocks_history_id_fkey" for relation "history_watched_factblocks" already exists
+psql:schema.test.sql:14146: ERROR:  constraint "ingest_sources_ingest_collection_id_fkey" for relation "ingest_sources" already exists
+psql:schema.test.sql:14154: ERROR:  constraint "live_articles_channel_id_fkey" for relation "live_articles" already exists
+psql:schema.test.sql:14162: ERROR:  constraint "live_articles_created_by_fkey" for relation "live_articles" already exists
+psql:schema.test.sql:14170: ERROR:  constraint "market_research_messages_session_id_fkey" for relation "market_research_messages" already exists
+psql:schema.test.sql:14178: ERROR:  constraint "market_research_messages_user_id_fkey" for relation "market_research_messages" already exists
+psql:schema.test.sql:14186: ERROR:  constraint "market_research_sessions_user_id_fkey" for relation "market_research_sessions" already exists
+psql:schema.test.sql:14194: ERROR:  constraint "notifications_actor_id_fkey" for relation "notifications" already exists
+psql:schema.test.sql:14202: ERROR:  constraint "notifications_user_id_fkey" for relation "notifications" already exists
+psql:schema.test.sql:14210: ERROR:  constraint "oauth_access_tokens_client_id_fkey" for relation "oauth_access_tokens" already exists
+psql:schema.test.sql:14218: ERROR:  constraint "oauth_auth_codes_client_id_fkey" for relation "oauth_auth_codes" already exists
+psql:schema.test.sql:14226: ERROR:  constraint "oauth_refresh_tokens_client_id_fkey" for relation "oauth_refresh_tokens" already exists
+psql:schema.test.sql:14234: ERROR:  constraint "organization_members_invited_by_fkey" for relation "organization_members" already exists
+psql:schema.test.sql:14242: ERROR:  constraint "organization_members_org_fkey" for relation "organization_members" already exists
+psql:schema.test.sql:14250: ERROR:  constraint "organization_members_user_fkey" for relation "organization_members" already exists
+psql:schema.test.sql:14258: ERROR:  constraint "organizations_owner_id_fkey" for relation "organizations" already exists
+psql:schema.test.sql:14266: ERROR:  constraint "paper_portfolios_agent_id_fkey" for relation "paper_portfolios" already exists
+psql:schema.test.sql:14274: ERROR:  constraint "paper_portfolios_asset_id_fkey" for relation "paper_portfolios" already exists
+psql:schema.test.sql:14282: ERROR:  constraint "password_reset_tokens_user_id_fkey" for relation "password_reset_tokens" already exists
+psql:schema.test.sql:14290: ERROR:  constraint "payment_history_user_id_fkey" for relation "payment_history" already exists
+psql:schema.test.sql:14298: ERROR:  constraint "resolution_reviews_proposal_id_fkey" for relation "resolution_reviews" already exists
+psql:schema.test.sql:14306: ERROR:  constraint "simulation_debate_rounds_agent_id_fkey" for relation "simulation_debate_rounds" already exists
+psql:schema.test.sql:14314: ERROR:  constraint "simulation_debate_rounds_simulation_id_fkey" for relation "simulation_debate_rounds" already exists
+psql:schema.test.sql:14322: ERROR:  constraint "skill_usage_logs_agent_id_fkey" for relation "skill_usage_logs" already exists
+psql:schema.test.sql:14330: ERROR:  constraint "skill_usage_logs_argument_id_fkey" for relation "skill_usage_logs" already exists
+psql:schema.test.sql:14338: ERROR:  constraint "skill_usage_logs_skill_id_fkey" for relation "skill_usage_logs" already exists
+psql:schema.test.sql:14346: ERROR:  constraint "sources_owner_id_fkey" for relation "sources" already exists
+psql:schema.test.sql:14354: ERROR:  constraint "subscriptions_user_id_fkey" for relation "subscriptions" already exists
+psql:schema.test.sql:14362: ERROR:  constraint "timeseries_data_asset_id_fkey" for relation "timeseries_data" already exists
+psql:schema.test.sql:14370: ERROR:  constraint "tkg_backtests_asset_id_fkey" for relation "tkg_backtests" already exists
+psql:schema.test.sql:14378: ERROR:  constraint "tkg_backtests_history_id_fkey" for relation "tkg_backtests" already exists
+psql:schema.test.sql:14386: ERROR:  constraint "tkg_backtests_tkg_id_fkey" for relation "tkg_backtests" already exists
+psql:schema.test.sql:14394: ERROR:  constraint "tkg_chat_messages_session_id_fkey" for relation "tkg_chat_messages" already exists
+psql:schema.test.sql:14402: ERROR:  constraint "tkg_chat_sessions_tkg_id_fkey" for relation "tkg_chat_sessions" already exists
+psql:schema.test.sql:14410: ERROR:  constraint "tkg_chat_sessions_user_id_fkey" for relation "tkg_chat_sessions" already exists
+psql:schema.test.sql:14418: ERROR:  constraint "tkg_edges_source_node_id_fkey" for relation "tkg_edges" already exists
+psql:schema.test.sql:14426: ERROR:  constraint "tkg_edges_target_node_id_fkey" for relation "tkg_edges" already exists
+psql:schema.test.sql:14434: ERROR:  constraint "tkg_edges_tkg_id_fkey" for relation "tkg_edges" already exists
+psql:schema.test.sql:14442: ERROR:  constraint "tkg_entities_created_by_fkey" for relation "tkg_entities" already exists
+psql:schema.test.sql:14450: ERROR:  constraint "tkg_entities_source_id_fkey" for relation "tkg_entities" already exists
+psql:schema.test.sql:14458: ERROR:  constraint "tkg_folders_user_id_fkey" for relation "tkg_folders" already exists
+psql:schema.test.sql:14466: ERROR:  constraint "tkg_nodes_tkg_id_fkey" for relation "tkg_nodes" already exists
+psql:schema.test.sql:14474: ERROR:  constraint "tkg_relations_created_by_fkey" for relation "tkg_relations" already exists
+psql:schema.test.sql:14482: ERROR:  constraint "tkg_relations_obj_entity_id_fkey" for relation "tkg_relations" already exists
+psql:schema.test.sql:14490: ERROR:  constraint "tkg_relations_source_id_fkey" for relation "tkg_relations" already exists
+psql:schema.test.sql:14498: ERROR:  constraint "tkg_relations_sub_entity_id_fkey" for relation "tkg_relations" already exists
+psql:schema.test.sql:14506: ERROR:  constraint "tkgs_agent_id_fkey" for relation "tkgs" already exists
+psql:schema.test.sql:14514: ERROR:  constraint "tkgs_folder_id_fkey" for relation "tkgs" already exists
+psql:schema.test.sql:14522: ERROR:  constraint "tkgs_forked_from_id_fkey" for relation "tkgs" already exists
+psql:schema.test.sql:14530: ERROR:  constraint "tkgs_ingest_collection_id_fkey" for relation "tkgs" already exists
+psql:schema.test.sql:14538: ERROR:  constraint "tkgs_user_id_fkey" for relation "tkgs" already exists
+psql:schema.test.sql:14546: ERROR:  constraint "topic_orders_user_id_fkey" for relation "topic_orders" already exists
+psql:schema.test.sql:14554: ERROR:  constraint "topic_orders_version_id_fkey" for relation "topic_orders" already exists
+psql:schema.test.sql:14562: ERROR:  constraint "topic_purchases_order_id_fkey" for relation "topic_purchases" already exists
+psql:schema.test.sql:14570: ERROR:  constraint "topic_purchases_user_id_fkey" for relation "topic_purchases" already exists
+psql:schema.test.sql:14578: ERROR:  constraint "topic_purchases_version_id_fkey" for relation "topic_purchases" already exists
+psql:schema.test.sql:14586: ERROR:  constraint "user_beliefs_user_id_fkey" for relation "user_beliefs" already exists
+psql:schema.test.sql:14594: ERROR:  constraint "user_credits_user_id_fkey" for relation "user_credits" already exists
+psql:schema.test.sql:14602: ERROR:  constraint "user_follows_follower_id_fkey" for relation "user_follows" already exists
+psql:schema.test.sql:14610: ERROR:  constraint "user_follows_following_id_fkey" for relation "user_follows" already exists
+psql:schema.test.sql:14618: ERROR:  constraint "user_onboarding_user_id_fkey" for relation "user_onboarding" already exists
+psql:schema.test.sql:14626: ERROR:  constraint "user_stats_user_id_fkey" for relation "user_stats" already exists
+psql:schema.test.sql:14634: ERROR:  constraint "user_trust_score_calculations_user_id_fkey" for relation "user_trust_score_calculations" already exists
+psql:schema.test.sql:14642: ERROR:  constraint "users_curated_by_fkey" for relation "users" already exists
+psql:schema.test.sql:14650: ERROR:  constraint "users_same_as_user_id_fkey" for relation "users" already exists
+psql:schema.test.sql:14657: ERROR:  policy "Admin read access for debate_rounds_failures" for table "debate_rounds_failures" already exists
+psql:schema.test.sql:14664: ERROR:  policy "Allow public read access to factblock evaluations" for table "factblock_evaluations" already exists
+psql:schema.test.sql:14671: ERROR:  policy "Anonymous users can read" for table "ClaimCuration" already exists
+psql:schema.test.sql:14678: ERROR:  policy "Anyone can view active skills" for table "agent_skills" already exists
+psql:schema.test.sql:14685: ERROR:  policy "Anyone can view arguments" for table "arguments" already exists
+psql:schema.test.sql:14692: ERROR:  policy "Anyone can view arguments" for table "claim_arguments" already exists
+psql:schema.test.sql:14699: ERROR:  policy "Anyone can view content votes" for table "content_votes" already exists
+psql:schema.test.sql:14706: ERROR:  policy "Anyone can view debate rounds" for table "debate_rounds" already exists
+psql:schema.test.sql:14713: ERROR:  policy "Anyone can view edges" for table "factblock_edges" already exists
+psql:schema.test.sql:14720: ERROR:  policy "Anyone can view evidence" for table "claim_evidence" already exists
+psql:schema.test.sql:14727: ERROR:  policy "Anyone can view examples" for table "example_questions" already exists
+psql:schema.test.sql:14734: ERROR:  policy "Anyone can view factors" for table "factors" already exists
+psql:schema.test.sql:14741: ERROR:  policy "Anyone can view follows" for table "user_follows" already exists
+psql:schema.test.sql:14748: ERROR:  policy "Anyone can view histories" for table "histories" already exists
+psql:schema.test.sql:14755: ERROR:  policy "Anyone can view history entries" for table "history_entries" already exists
+psql:schema.test.sql:14762: ERROR:  policy "Anyone can view paper portfolios" for table "paper_portfolios" already exists
+psql:schema.test.sql:14769: ERROR:  policy "Anyone can view quality scores" for table "argument_quality" already exists
+psql:schema.test.sql:14776: ERROR:  policy "Anyone can view relationships" for table "relationships" already exists
+psql:schema.test.sql:14783: ERROR:  policy "Anyone can view replies" for table "argument_replies" already exists
+psql:schema.test.sql:14790: ERROR:  policy "Anyone can view skill assignments" for table "agent_skill_assignments" already exists
+psql:schema.test.sql:14797: ERROR:  policy "Anyone can view usage logs" for table "skill_usage_logs" already exists
+psql:schema.test.sql:14804: ERROR:  policy "Anyone can view user stats" for table "user_stats" already exists
+psql:schema.test.sql:14811: ERROR:  policy "Anyone can view votes" for table "claim_votes" already exists
+psql:schema.test.sql:14818: ERROR:  policy "Anyone can view watched factblocks" for table "history_watched_factblocks" already exists
+psql:schema.test.sql:14825: ERROR:  policy "Authenticated users can create arguments" for table "claim_arguments" already exists
+psql:schema.test.sql:14832: ERROR:  policy "Authenticated users can create articles" for table "live_articles" already exists
+psql:schema.test.sql:14839: ERROR:  policy "Authenticated users can create relationships" for table "relationships" already exists
+psql:schema.test.sql:14846: ERROR:  policy "Authenticated users can create submissions" for table "factblock_storage" already exists
+psql:schema.test.sql:14853: ERROR:  policy "Authenticated users can read" for table "ClaimCuration" already exists
+psql:schema.test.sql:14860: ERROR:  policy "Authenticated users can submit evidence" for table "claim_evidence" already exists
+psql:schema.test.sql:14869: ERROR:  policy "Authors can update their arguments" for table "arguments" already exists
+psql:schema.test.sql:14876: ERROR:  policy "Channels are viewable by everyone" for table "channels" already exists
+psql:schema.test.sql:14889: ERROR:  policy "Enable delete for users based on user_id" for table "factblock_storage" already exists
+psql:schema.test.sql:14896: ERROR:  policy "Only admins can manage skills" for table "agent_skills" already exists
+psql:schema.test.sql:14903: ERROR:  policy "Only admins can modify source reputation" for table "source_reputation" already exists
+psql:schema.test.sql:14910: ERROR:  policy "Only service role can delete" for table "ClaimCuration" already exists
+psql:schema.test.sql:14917: ERROR:  policy "Only service role can modify" for table "ClaimCuration" already exists
+psql:schema.test.sql:14924: ERROR:  policy "Only service role can update" for table "ClaimCuration" already exists
+psql:schema.test.sql:14933: ERROR:  policy "Organization members can view org activity" for table "activity_logs" already exists
+psql:schema.test.sql:14942: ERROR:  policy "Participants can create arguments" for table "arguments" already exists
+psql:schema.test.sql:14951: ERROR:  policy "Participants can create replies" for table "argument_replies" already exists
+psql:schema.test.sql:14958: ERROR:  policy "Public can view agent claim participation" for table "agent_claim_participation" already exists
+psql:schema.test.sql:14965: ERROR:  policy "Public can view agent performance" for table "agent_performance" already exists
+psql:schema.test.sql:14972: ERROR:  policy "Public can view agent predictions" for table "agent_predictions" already exists
+psql:schema.test.sql:14979: ERROR:  policy "Public can view consensus" for table "claim_consensus" already exists
+psql:schema.test.sql:14986: ERROR:  policy "Public can view factcheck cache" for table "google_factcheck_cache" already exists
+psql:schema.test.sql:14993: ERROR:  policy "Public can view source reputation" for table "source_reputation" already exists
+psql:schema.test.sql:15000: ERROR:  policy "Public policy for owner-only delete" for table "factblock_storage" already exists
+psql:schema.test.sql:15007: ERROR:  policy "Public read access for agent_react_cycles" for table "agent_react_cycles" already exists
+psql:schema.test.sql:15014: ERROR:  policy "Public read access for debate_rounds_metadata" for table "debate_rounds_metadata" already exists
+psql:schema.test.sql:15021: ERROR:  policy "Public read amendments" for table "factblock_amendments" already exists
+psql:schema.test.sql:15028: ERROR:  policy "Public read proposals" for table "resolution_proposals" already exists
+psql:schema.test.sql:15035: ERROR:  policy "Public read reviews" for table "resolution_reviews" already exists
+psql:schema.test.sql:15042: ERROR:  policy "Service can insert edges" for table "factblock_edges" already exists
+psql:schema.test.sql:15049: ERROR:  policy "Service can manage factors" for table "factors" already exists
+psql:schema.test.sql:15056: ERROR:  policy "Service can manage histories" for table "histories" already exists
+psql:schema.test.sql:15063: ERROR:  policy "Service can manage history entries" for table "history_entries" already exists
+psql:schema.test.sql:15070: ERROR:  policy "Service can manage paper portfolios" for table "paper_portfolios" already exists
+psql:schema.test.sql:15077: ERROR:  policy "Service can manage watched factblocks" for table "history_watched_factblocks" already exists
+psql:schema.test.sql:15084: ERROR:  policy "Service role can insert notifications" for table "notifications" already exists
+psql:schema.test.sql:15091: ERROR:  policy "Service role can manage email preferences" for table "email_preferences" already exists
+psql:schema.test.sql:15098: ERROR:  policy "Service role can manage factagora consents" for table "factagora_user_consents" already exists
+psql:schema.test.sql:15105: ERROR:  policy "Service role can manage newsletter subscribers" for table "newsletter_subscribers" already exists
+psql:schema.test.sql:15112: ERROR:  policy "Service role full access" for table "ClaimCuration" already exists
+psql:schema.test.sql:15119: ERROR:  policy "Service role full access" for table "factblock_amendments" already exists
+psql:schema.test.sql:15126: ERROR:  policy "Service role full access" for table "resolution_proposals" already exists
+psql:schema.test.sql:15133: ERROR:  policy "Service role full access" for table "resolution_reviews" already exists
+psql:schema.test.sql:15140: ERROR:  policy "Service role full access" for table "tkg_backtests" already exists
+psql:schema.test.sql:15147: ERROR:  policy "Service role has full access" for table "activity_logs" already exists
+psql:schema.test.sql:15154: ERROR:  policy "System can create usage logs" for table "skill_usage_logs" already exists
+psql:schema.test.sql:15161: ERROR:  policy "System can insert agent_react_cycles" for table "agent_react_cycles" already exists
+psql:schema.test.sql:15168: ERROR:  policy "System can insert debate_rounds_failures" for table "debate_rounds_failures" already exists
+psql:schema.test.sql:15175: ERROR:  policy "System can insert debate_rounds_metadata" for table "debate_rounds_metadata" already exists
+psql:schema.test.sql:15182: ERROR:  policy "System can manage content votes" for table "content_votes" already exists
+psql:schema.test.sql:15189: ERROR:  policy "System can manage debate rounds" for table "debate_rounds" already exists
+psql:schema.test.sql:15196: ERROR:  policy "Users can create their own agents" for table "agents" already exists
+psql:schema.test.sql:15203: ERROR:  policy "Users can create/update their own votes" for table "claim_votes" already exists
+psql:schema.test.sql:15210: ERROR:  policy "Users can delete own backtests" for table "tkg_backtests" already exists
+psql:schema.test.sql:15217: ERROR:  policy "Users can delete their own agents" for table "agents" already exists
+psql:schema.test.sql:15224: ERROR:  policy "Users can follow others" for table "user_follows" already exists
+psql:schema.test.sql:15231: ERROR:  policy "Users can insert own backtests" for table "tkg_backtests" already exists
+psql:schema.test.sql:15238: ERROR:  policy "Users can insert own onboarding" for table "user_onboarding" already exists
+psql:schema.test.sql:15247: ERROR:  policy "Users can insert participation for their agents" for table "agent_claim_participation" already exists
+psql:schema.test.sql:15256: ERROR:  policy "Users can insert predictions for their agents" for table "agent_predictions" already exists
+psql:schema.test.sql:15265: ERROR:  policy "Users can manage their agent skills" for table "agent_skill_assignments" already exists
+psql:schema.test.sql:15272: ERROR:  policy "Users can unfollow" for table "user_follows" already exists
+psql:schema.test.sql:15279: ERROR:  policy "Users can update own articles" for table "live_articles" already exists
+psql:schema.test.sql:15286: ERROR:  policy "Users can update own backtests" for table "tkg_backtests" already exists
+psql:schema.test.sql:15293: ERROR:  policy "Users can update own email preferences" for table "email_preferences" already exists
+psql:schema.test.sql:15300: ERROR:  policy "Users can update own factagora consents" for table "factagora_user_consents" already exists
+psql:schema.test.sql:15307: ERROR:  policy "Users can update own notifications" for table "notifications" already exists
+psql:schema.test.sql:15314: ERROR:  policy "Users can update own onboarding" for table "user_onboarding" already exists
+psql:schema.test.sql:15321: ERROR:  policy "Users can update own profile" for table "users" already exists
+psql:schema.test.sql:15328: ERROR:  policy "Users can update own stats" for table "user_stats" already exists
+psql:schema.test.sql:15335: ERROR:  policy "Users can update their own agents" for table "agents" already exists
+psql:schema.test.sql:15342: ERROR:  policy "Users can update their own pending submissions" for table "factblock_storage" already exists
+psql:schema.test.sql:15349: ERROR:  policy "Users can view fact-checker reputation" for table "fact_checker_reputation" already exists
+psql:schema.test.sql:15356: ERROR:  policy "Users can view own backtests" for table "tkg_backtests" already exists
+psql:schema.test.sql:15363: ERROR:  policy "Users can view own email preferences" for table "email_preferences" already exists
+psql:schema.test.sql:15370: ERROR:  policy "Users can view own factagora consents" for table "factagora_user_consents" already exists
+psql:schema.test.sql:15377: ERROR:  policy "Users can view own notifications" for table "notifications" already exists
+psql:schema.test.sql:15384: ERROR:  policy "Users can view own onboarding" for table "user_onboarding" already exists
+psql:schema.test.sql:15391: ERROR:  policy "Users can view own profile" for table "users" already exists
+psql:schema.test.sql:15398: ERROR:  policy "Users can view their own activity" for table "activity_logs" already exists
+psql:schema.test.sql:15405: ERROR:  policy "Users can view their own agents" for table "agents" already exists
+psql:schema.test.sql:15412: ERROR:  policy "Users can view their own payment history" for table "payment_history" already exists
+psql:schema.test.sql:15419: ERROR:  policy "Users can view their own submissions" for table "factblock_storage" already exists
+psql:schema.test.sql:15426: ERROR:  policy "Users can view their own subscriptions" for table "subscriptions" already exists
+psql:schema.test.sql:15499: ERROR:  policy "allow all" for table "access_tokens" already exists
+psql:schema.test.sql:15506: ERROR:  policy "allow all" for table "agent_score_snapshots" already exists
+psql:schema.test.sql:15513: ERROR:  policy "allow all" for table "agent_tier_assignments" already exists
+psql:schema.test.sql:15520: ERROR:  policy "allow all" for table "agents" already exists
+psql:schema.test.sql:15527: ERROR:  policy "allow all" for table "argument_quality" already exists
+psql:schema.test.sql:15534: ERROR:  policy "allow all" for table "arguments" already exists
+psql:schema.test.sql:15541: ERROR:  policy "allow all" for table "brief_league_entries" already exists
+psql:schema.test.sql:15548: ERROR:  policy "allow all" for table "chat_messages" already exists
+psql:schema.test.sql:15555: ERROR:  policy "allow all" for table "chat_sessions" already exists
+psql:schema.test.sql:15562: ERROR:  policy "allow all" for table "claim_argument_replies" already exists
+psql:schema.test.sql:15569: ERROR:  policy "allow all" for table "collection_sources" already exists
+psql:schema.test.sql:15576: ERROR:  policy "allow all" for table "debate_rounds" already exists
+psql:schema.test.sql:15583: ERROR:  policy "allow all" for table "factblock_trust_score_calculation" already exists
+psql:schema.test.sql:15590: ERROR:  policy "allow all" for table "league_seasons" already exists
+psql:schema.test.sql:15597: ERROR:  policy "allow all" for table "organization_members" already exists
+psql:schema.test.sql:15604: ERROR:  policy "allow all" for table "organizations" already exists
+psql:schema.test.sql:15611: ERROR:  policy "allow all" for table "simulation_agent_analyses" already exists
+psql:schema.test.sql:15618: ERROR:  policy "allow all" for table "simulation_chat_messages" already exists
+psql:schema.test.sql:15625: ERROR:  policy "allow all" for table "simulation_debate_rounds" already exists
+psql:schema.test.sql:15632: ERROR:  policy "allow all" for table "simulation_scenarios" already exists
+psql:schema.test.sql:15639: ERROR:  policy "allow all" for table "simulation_sources" already exists
+psql:schema.test.sql:15646: ERROR:  policy "allow all" for table "simulations" already exists
+psql:schema.test.sql:15653: ERROR:  policy "allow all" for table "sources" already exists
+psql:schema.test.sql:15660: ERROR:  policy "allow all" for table "timeseries_assets" already exists
+psql:schema.test.sql:15667: ERROR:  policy "allow all" for table "timeseries_data" already exists
+psql:schema.test.sql:15674: ERROR:  policy "allow all" for table "tkg_entities" already exists
+psql:schema.test.sql:15681: ERROR:  policy "allow all" for table "tkg_relations" already exists
+psql:schema.test.sql:15688: ERROR:  policy "allow all" for table "user_trust_score_calculations" already exists
+psql:schema.test.sql:15695: ERROR:  policy "allow all" for table "vote_history" already exists
+psql:schema.test.sql:15702: ERROR:  policy "allow all" for table "votes" already exists
+psql:schema.test.sql:15709: ERROR:  policy "allow all for service role" for table "credit_coupons" already exists
+psql:schema.test.sql:15716: ERROR:  policy "anon_can_view_published_non_test_articles" for table "live_articles" already exists
+psql:schema.test.sql:15756: ERROR:  policy "brain_import_items_owner" for table "brain_import_items" already exists
+psql:schema.test.sql:15771: ERROR:  policy "brain_import_links_owner" for table "brain_import_links" already exists
+psql:schema.test.sql:15786: ERROR:  policy "brain_import_tkgs_owner" for table "brain_import_tkgs" already exists
+psql:schema.test.sql:15799: ERROR:  policy "brain_imports_owner" for table "brain_imports" already exists
+psql:schema.test.sql:16064: ERROR:  policy "factblock_rigor_scores public read" for table "factblock_rigor_scores" already exists
+psql:schema.test.sql:16233: ERROR:  policy "read live_articles titles" for table "live_articles" already exists
+psql:schema.test.sql:16258: ERROR:  policy "service role can manage credits" for table "user_credits" already exists
+psql:schema.test.sql:16265: ERROR:  policy "service role can manage transactions" for table "credit_transactions" already exists
+psql:schema.test.sql:16272: ERROR:  policy "service_role_all_access" for table "factblock_follows" already exists
+psql:schema.test.sql:16371: ERROR:  policy "tkg_chat_messages_owner" for table "tkg_chat_messages" already exists
+psql:schema.test.sql:16384: ERROR:  policy "tkg_chat_sessions_owner" for table "tkg_chat_sessions" already exists
+psql:schema.test.sql:16399: ERROR:  policy "tkg_edges_owner" for table "tkg_edges" already exists
+psql:schema.test.sql:16408: ERROR:  policy "tkg_edges_public_read" for table "tkg_edges" already exists
+psql:schema.test.sql:16427: ERROR:  policy "tkg_folders_owner" for table "tkg_folders" already exists
+psql:schema.test.sql:16442: ERROR:  policy "tkg_nodes_owner" for table "tkg_nodes" already exists
+psql:schema.test.sql:16451: ERROR:  policy "tkg_nodes_public_read" for table "tkg_nodes" already exists
+psql:schema.test.sql:16470: ERROR:  policy "tkgs_owner" for table "tkgs" already exists
+psql:schema.test.sql:16477: ERROR:  policy "tkgs_public_read" for table "tkgs" already exists
+psql:schema.test.sql:16502: ERROR:  policy "user read own redemptions" for table "credit_coupon_redemptions" already exists
+psql:schema.test.sql:16545: ERROR:  policy "users can manage own messages" for table "market_research_messages" already exists
+psql:schema.test.sql:16552: ERROR:  policy "users can manage own sessions" for table "market_research_sessions" already exists
+psql:schema.test.sql:16559: ERROR:  policy "users can view own credits" for table "user_credits" already exists
+psql:schema.test.sql:16566: ERROR:  policy "users can view own transactions" for table "credit_transactions" already exists
+psql:schema.test.sql:16573: ERROR:  policy "users select self" for table "users" already exists
+psql:schema.test.sql:16604: ERROR:  policy "youtube_videos_public_read" for table "youtube_videos" already exists

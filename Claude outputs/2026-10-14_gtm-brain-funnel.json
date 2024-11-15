@@ -1,0 +1,653 @@
+{
+ "exportFormatVersion": 2,
+ "containerVersion": {
+  "accountId": "6369374444",
+  "containerId": "260131413",
+  "tag": [
+   {
+    "accountId": "6369374444",
+    "containerId": "260131413",
+    "tagId": "1801",
+    "name": "GA4 - brain_funnel",
+    "type": "gaawe",
+    "parameter": [
+     {
+      "type": "BOOLEAN",
+      "key": "sendEcommerceData",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "eventName",
+      "value": "{{Event}}"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "measurementIdOverride",
+      "value": "G-XRRP2SDQF9"
+     },
+     {
+      "type": "LIST",
+      "key": "eventSettingsTable",
+      "list": [
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "brain_id"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - brain_id}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "brain_name"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - brain_name}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "brain_type"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - brain_type}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "entry_point"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - entry_point}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "card_position"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - card_position}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "card_section"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - card_section}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "cta_location"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - cta_location}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "message_number"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - message_number}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "question_type"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - question_type}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "suggestion_position"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - suggestion_position}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "source_page"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - source_page}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "source_brain_id"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - source_brain_id}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "source_brain_name"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - source_brain_name}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "logged_in"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - logged_in}}"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "firingTriggerId": [
+     "1901"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "fingerprint": "1791945000000"
+   }
+  ],
+  "trigger": [
+   {
+    "accountId": "6369374444",
+    "containerId": "260131413",
+    "triggerId": "1901",
+    "name": "CE-brain_funnel",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+     {
+      "type": "MATCH_REGEX",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{_event}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "^(explore_view|brain_card_view|brain_card_click|brain_profile_view|brain_talk_click|brain_chat_view|brain_chat_message|suggested_question_click|create_brain_click)$"
+       }
+      ]
+     }
+    ],
+    "fingerprint": "1791945000000"
+   }
+  ],
+  "variable": [
+   {
+    "accountId": "6369374444",
+    "containerId": "260131413",
+    "variableId": "2001",
+    "name": "DLV - brain_id",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "brain_id"
+     }
+    ],
+    "fingerprint": "1791945000000"
+   },
+   {
+    "accountId": "6369374444",
+    "containerId": "260131413",
+    "variableId": "2002",
+    "name": "DLV - brain_name",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "brain_name"
+     }
+    ],
+    "fingerprint": "1791945000000"
+   },
+   {
+    "accountId": "6369374444",
+    "containerId": "260131413",
+    "variableId": "2003",
+    "name": "DLV - brain_type",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "brain_type"
+     }
+    ],
+    "fingerprint": "1791945000000"
+   },
+   {
+    "accountId": "6369374444",
+    "containerId": "260131413",
+    "variableId": "2004",
+    "name": "DLV - entry_point",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "entry_point"
+     }
+    ],
+    "fingerprint": "1791945000000"
+   },
+   {
+    "accountId": "6369374444",
+    "containerId": "260131413",
+    "variableId": "2005",
+    "name": "DLV - card_position",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "card_position"
+     }
+    ],
+    "fingerprint": "1791945000000"
+   },
+   {
+    "accountId": "6369374444",
+    "containerId": "260131413",
+    "variableId": "2006",
+    "name": "DLV - card_section",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "card_section"
+     }
+    ],
+    "fingerprint": "1791945000000"
+   },
+   {
+    "accountId": "6369374444",
+    "containerId": "260131413",
+    "variableId": "2007",
+    "name": "DLV - cta_location",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "cta_location"
+     }
+    ],
+    "fingerprint": "1791945000000"
+   },
+   {
+    "accountId": "6369374444",
+    "containerId": "260131413",
+    "variableId": "2008",
+    "name": "DLV - message_number",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "message_number"
+     }
+    ],
+    "fingerprint": "1791945000000"
+   },
+   {
+    "accountId": "6369374444",
+    "containerId": "260131413",
+    "variableId": "2009",
+    "name": "DLV - question_type",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "question_type"
+     }
+    ],
+    "fingerprint": "1791945000000"
+   },
+   {
+    "accountId": "6369374444",
+    "containerId": "260131413",
+    "variableId": "2010",
+    "name": "DLV - suggestion_position",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "suggestion_position"
+     }
+    ],
+    "fingerprint": "1791945000000"
+   },
+   {
+    "accountId": "6369374444",
+    "containerId": "260131413",
+    "variableId": "2011",
+    "name": "DLV - source_page",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "source_page"
+     }
+    ],
+    "fingerprint": "1791945000000"
+   },
+   {
+    "accountId": "6369374444",
+    "containerId": "260131413",
+    "variableId": "2012",
+    "name": "DLV - source_brain_id",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "source_brain_id"
+     }
+    ],
+    "fingerprint": "1791945000000"
+   },
+   {
+    "accountId": "6369374444",
+    "containerId": "260131413",
+    "variableId": "2013",
+    "name": "DLV - source_brain_name",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "source_brain_name"
+     }
+    ],
+    "fingerprint": "1791945000000"
+   },
+   {
+    "accountId": "6369374444",
+    "containerId": "260131413",
+    "variableId": "2014",
+    "name": "DLV - logged_in",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "logged_in"
+     }
+    ],
+    "fingerprint": "1791945000000"
+   }
+  ],
+  "builtInVariable": [
+   {
+    "accountId": "6369374444",
+    "containerId": "260131413",
+    "type": "EVENT",
+    "name": "Event"
+   }
+  ],
+  "path": "accounts/6369374444/containers/260131413/versions/0",
+  "container": {
+   "path": "accounts/6369374444/containers/260131413",
+   "accountId": "6369374444",
+   "containerId": "260131413",
+   "name": "factagora.ai",
+   "publicId": "GTM-PDZSSW94",
+   "usageContext": [
+    "WEB"
+   ]
+  }
+ },
+ "exportTime": "2026-10-14 11:00:00"
+}

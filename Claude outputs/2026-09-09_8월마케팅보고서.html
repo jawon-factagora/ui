@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>Factagora.ai 8월 마케팅 성과 · 9월 목표·예산안</title>
+<style>
+@font-face { font-family: "Freesentation"; src: local("Freesentation"), local("프리젠테이션"); font-style: normal; font-weight: 100 900; font-display: swap; }
+:root { --w: 1280px; --h: 720px; --ink: #111318; --muted: #8b95a1; --muted2: #b0b8c1; --line: #e5e8eb; --soft: #f7f8fa; --soft2: #f2f4f6; --blue: #3182f6; --blue2: #e8f2ff; --green: #00a878; --red: #f04452; --yellow: #fee500; --panel: #ffffff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; background: #eef1f4; color: var(--ink); font-family: "Freesentation", -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; overflow: hidden; }
+body { display: flex; align-items: center; justify-content: center; }
+#viewport { width: 100vw; height: 100vh; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+#deck { width: var(--w); height: var(--h); transform-origin: center center; position: relative; background: white; box-shadow: 0 20px 70px rgba(0,0,0,.14); }
+.slide { width: var(--w); height: var(--h); padding: 56px 64px; background: #fff; position: absolute; inset: 0; display: none; overflow: hidden; page-break-after: always; }
+.slide.active { display: block; }
+.slide:last-child { page-break-after: auto; }
+.eyebrow { font-size: 13px; line-height: 1; letter-spacing: .22em; text-transform: uppercase; color: var(--muted2); font-weight: 600; margin-bottom: 14px; }
+h1 { margin: 0; font-size: 30px; line-height: 1.08; letter-spacing: -0.01em; font-weight: 600; }
+h2 { margin: 0; font-size: 30px; line-height: 1.12; letter-spacing: -0.01em; font-weight: 600; }
+h3 { margin: 0; font-size: 19px; line-height: 1.35; letter-spacing: -0.01em; font-weight: 600; }
+p { margin: 0; color: #4e5968; font-size: 14px; line-height: 1.55; letter-spacing: -0.01em; }
+.subtitle { margin-top: 14px; color: #6b7684; font-size: 13.5px; line-height: 1.45; letter-spacing: -0.01em; }
+.divider { height: 2px; background: var(--ink); opacity: .72; margin: 32px 0 30px; }
+.footer { position: absolute; left: 64px; right: 64px; bottom: 28px; color: var(--muted2); font-size: 12px; letter-spacing: .13em; display: flex; justify-content: space-between; align-items: center; font-weight: 600; text-transform: uppercase; }
+.grid { display: grid; gap: 24px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.card { border: 1px solid var(--line); border-radius: 22px; background: var(--panel); padding: 22px 24px; }
+.card.soft { background: var(--soft); border-color: transparent; }
+.card.blue { background: var(--blue2); border-color: #cfe3ff; }
+.card.red { background: #fff0f1; border-color: #ffd7da; }
+.label { display: block; font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 12px; }
+.metric { font-size: 36px; line-height: 1; letter-spacing: -0.01em; font-weight: 800; color: var(--ink); }
+.metric small { font-size: 13.5px; color: var(--muted); font-weight: 600; }
+.delta { margin-top: 12px; font-size: 13.5px; color: var(--green); font-weight: 700; }
+.delta.down { color: var(--red); }
+.delta.neutral { color: var(--muted); }
+.note { border-left: 5px solid var(--blue); background: #f5f9ff; padding: 18px 20px; border-radius: 16px; color: #2f3a4a; font-size: 13.5px; line-height: 1.55; font-weight: 600; }
+.note.warn { border-left-color: var(--red); background: #fff5f6; }
+.note.good { border-left-color: var(--green); background: #eefaf5; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13.5px; letter-spacing: -0.01em; }
+th { color: var(--muted); font-weight: 600; text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--line); }
+td { padding: 11px 10px; border-bottom: 1px solid #eef1f3; color: #333d4b; font-weight: 500; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+tr.sub td { color: #6b7684; font-weight: 600; font-size: 12.5px; }
+tr.total td { font-weight: 700; color: var(--ink); border-top: 2px solid var(--ink); border-bottom: 0; }
+.tag { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--soft2); color: #4e5968; font-size: 11.5px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.tag.blue { background: var(--blue2); color: var(--blue); }
+.tag.green { background: #e9f8f3; color: var(--green); }
+.tag.red { background: #fff0f1; color: var(--red); }
+.bar { width: 100%; height: 9px; border-radius: 999px; background: #eef1f3; overflow: hidden; }
+.bar > i { display: block; height: 100%; width: var(--v, 50%); background: var(--blue); border-radius: inherit; }
+.agenda { margin-top: 28px; border-top: 1px solid var(--line); }
+.agenda-row { display: grid; grid-template-columns: 110px 1fr; gap: 44px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.agenda-row .num { color: var(--muted2); font-size: 13.5px; letter-spacing: .08em; font-weight: 700; }
+.agenda-row p { margin-top: 6px; font-size: 13.5px; color: #6b7684; }
+.insights { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 26px; }
+.insight { padding: 20px 22px; background: var(--soft); border-radius: 22px; min-height: 110px; }
+.insight.warn { background: #fff5f6; }
+.insight.good { background: #eefaf5; }
+.insight b { font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; }
+.insight p { margin-top: 9px; font-size: 13.5px; color: #6b7684; }
+.control-ui { position: fixed; z-index: 20; right: 18px; bottom: 18px; display: flex; align-items: center; gap: 12px; color: #4e5968; font-size: 13px; font-weight: 600; user-select: none; }
+#counter { height: 34px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.82); box-shadow: 0 8px 24px rgba(0,0,0,.12); display: flex; align-items: center; }
+.hint { height: 34px; padding: 0 14px; border-radius: 999px; background: rgba(17,19,24,.84); color: white; display: flex; align-items: center; font-weight: 600; }
+.click-zone { position: fixed; top: 0; bottom: 0; width: 14%; z-index: 10; cursor: pointer; }
+.click-zone.left { left: 0; }
+.click-zone.right { right: 0; }
+.blue-text { color: var(--blue); }
+.muted { color: var(--muted); }
+.spacer-8 { height: 8px; }
+.spacer-12 { height: 12px; }
+.spacer-16 { height: 16px; }
+.spacer-24 { height: 24px; }
+.mini-kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 4px; }
+.mini-kpi .k { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--soft); }
+.mini-kpi .k span { display: block; color: var(--muted); font-size: 10.5px; font-weight: 600; margin-bottom: 5px; text-transform: uppercase; letter-spacing: .05em; }
+.mini-kpi .k b { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.mini-kpi .k b.small { font-size: 13px; }
+.decision-list { display: grid; gap: 11px; }
+.decision-item { border-radius: 16px; padding: 13px 15px; background: var(--soft); }
+.decision-item .d-label { font-size: 10.5px; color: var(--muted); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
+.decision-item b { font-size: 13.5px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
+.flow { display: grid; grid-template-columns: 1fr 40px 1fr; gap: 0; align-items: center; margin-top: 22px; }
+.flow-box { border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; background: #fff; }
+.flow-box.stage { background: var(--blue2); border-color: #cfe3ff; }
+.flow-box.go { background: #eefaf5; border-color: #bfe9d8; }
+.flow-box.hold { background: #fff5f6; border-color: #ffd7da; }
+.flow-arrow { text-align: center; font-size: 22px; color: var(--muted2); font-weight: 700; }
+.flow-title { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+.footnote-list { display: grid; gap: 10px; margin-top: 20px; }
+.footnote-list .fn { display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: 12.8px; color: #4e5968; line-height: 1.55; }
+.footnote-list .fn b { color: var(--ink); font-weight: 700; }
+@media print {
+  @page { size: 338.67mm 190.5mm; margin: 0; }
+  html, body { width: 1280px; height: auto; margin: 0; padding: 0; background: #fff; overflow: visible; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #viewport { width: 1280px; height: auto; display: block; overflow: visible; background: #fff; }
+  #deck { width: 1280px; height: auto; transform: none !important; box-shadow: none; position: static; background: #fff; }
+  .slide { display: block !important; position: relative; inset: auto; width: 1280px; height: 720px; overflow: hidden; page-break-after: always; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .control-ui, .click-zone { display: none !important; }
+}
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="deck">
+
+    <!-- 1. COVER -->
+    <div class="slide active" style="padding:0;">
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,#0b1e42 0%,#123e9e 45%,#1b66e6 100%);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:96px;">
+        <div style="font-size:14px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;opacity:.75;margin-bottom:22px;">Factagora.ai · Monthly Report</div>
+        <h1 style="font-size:44px;font-weight:800;color:#fff;letter-spacing:-0.02em;margin-bottom:10px;">8월 마케팅 성과 &amp; 9월 목표·예산안</h1>
+        <div style="font-size:17px;opacity:.85;font-weight:500;">2026.08.01 – 09.05</div>
+        <div style="margin-top:36px;display:flex;gap:10px;flex-wrap:wrap;">
+          <span style="background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;">Reddit · X · LinkedIn 채널별 성과</span>
+          <span style="background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;">9월 목표 KPI · 예산안 포함</span>
+        </div>
+        <div style="position:absolute;left:96px;bottom:64px;font-size:12.5px;opacity:.6;font-weight:600;letter-spacing:.06em;">FACTAGORA.AI MARKETING · 2026-09-09</div>
+      </div>
+    </div>
+
+    <!-- 2. AGENDA -->
+    <div class="slide">
+      <div class="eyebrow">Agenda</div>
+      <h1>오늘 다룰 것</h1>
+      <div class="agenda">
+        <div class="agenda-row"><div class="num">01</div><div><h3>8월 핵심 성과 요약</h3><p>채널별 지출·성과, GA4 전체 성과, 마케팅비용 대비 전환</p></div></div>
+        <div class="agenda-row"><div class="num">02</div><div><h3>9월 목표 KPI</h3><p>콘텐츠 생산 · 사이트 이탈률 개선 · 전환(이벤트별) · 리텐션</p></div></div>
+        <div class="agenda-row"><div class="num">03</div><div><h3>마케팅 재집행 전략</h3><p>채널별 판단 근거 (Reddit 우선 · X 검증 후 확대 · LinkedIn B2B 분리)</p></div></div>
+        <div class="agenda-row"><div class="num">04</div><div><h3>9월 예산안 &amp; 예산 활용 계획</h3><p>검증 예산으로 시작 → 인게이지먼트율 목표 도달 시 확대</p></div></div>
+        <div class="agenda-row"><div class="num">05</div><div><h3>데이터 한계 &amp; Next Steps</h3><p>이번 리포트에서 확정하지 못한 부분과 후속 조치</p></div></div>
+      </div>
+      <div class="footer"><span>FACTAGORA.AI MONTHLY</span><span>2 / 13</span></div>
+    </div>
+
+    <!-- 3. EXECUTIVE SUMMARY -->
+    <div class="slide">
+      <div class="eyebrow">Executive Summary</div>
+      <h1>유입은 확보했다, 다음 과제는 체류·전환</h1>
+      <p class="subtitle">2026.08.01–09.05, 3개 채널(Reddit·X·LinkedIn) 통합 기준.</p>
+      <div class="grid grid-4" style="margin-top:24px;">
+        <div class="card soft"><span class="label">총 광고비</span><div class="metric"><small>₩</small>1.85<small>M</small></div><div class="delta neutral">3채널 합산</div></div>
+        <div class="card soft"><span class="label">GA4 세션</span><div class="metric">4,894</div><div class="delta neutral">Active Users 3,461명</div></div>
+        <div class="card soft"><span class="label">인게이지먼트율</span><div class="metric">26.4<small>%</small></div><div class="delta down">유료채널만 보면 9.65~13.0%</div></div>
+        <div class="card soft"><span class="label">전환(프록시)</span><div class="metric">138<small>건</small></div><div class="delta neutral" style="font-size:10px;line-height:1.35;">가입14·클레임22·팔로우25·뉴스레터43·설치34</div></div>
+      </div>
+      <div class="insights">
+        <div class="insight warn"><b>나쁜 소식 1 — 유료 채널일수록 이탈이 심하다</b><p>Reddit 13.0% · LinkedIn 12.4% · X 9.65% — 유료채널 방문자 87~90%가 바로 이탈. 반면 (direct) 세션은 인게이지먼트율 36.23%. 광고로 데려온 트래픽의 질이 자연 유입보다 뚜렷하게 낮습니다.</p></div>
+        <div class="insight warn"><b>나쁜 소식 2 — 전환 추적이 아예 없다</b><p>GA4에 Key Event(전환)가 설정되어 있지 않아 매출·전환 지표가 전부 $0 / 0건으로 잡힙니다. "전환"은 sign_up 등 5개 프록시 이벤트로 대체 측정했습니다.</p></div>
+      </div>
+      <div class="footer"><span>SUMMARY</span><span>3 / 13</span></div>
+    </div>
+
+    <!-- 4. CHANNEL PERFORMANCE -->
+    <div class="slide">
+      <div class="eyebrow">Channel Performance</div>
+      <h1>채널별 지출·성과</h1>
+      <p class="subtitle">2026.08.01–09.05 · 광고비는 9/1 환율(1USD=₩1,374.77)로 원화 통일 · GA4 세션/인게이지먼트율은 Session source/medium 기준</p>
+      <table style="margin-top:14px;">
+        <tr><th>채널</th><th class="num">지출</th><th class="num">노출</th><th class="num">클릭</th><th class="num">CTR</th><th class="num">CPC</th><th class="num">GA4 세션</th><th class="num">인게이지먼트율</th></tr>
+        <tr><td><b>Reddit</b></td><td class="num">₩775,494</td><td class="num">56,566</td><td class="num">998</td><td class="num">1.764%</td><td class="num">₩784</td><td class="num">577</td><td class="num"><b>13.00%</b></td></tr>
+        <tr><td><b>X</b></td><td class="num">₩745,382</td><td class="num">428,997</td><td class="num">3,270</td><td class="num">0.762%</td><td class="num">₩228</td><td class="num">974</td><td class="num" style="color:var(--red);"><b>9.65%</b></td></tr>
+        <tr><td><b>LinkedIn</b></td><td class="num">₩327,910</td><td class="num">27,703</td><td class="num">782</td><td class="num">2.82%</td><td class="num">₩426</td><td class="num">927</td><td class="num">12.41%</td></tr>
+        <tr class="total"><td>합계</td><td class="num">₩1,848,786</td><td class="num">513,266</td><td class="num">5,050</td><td class="num">0.984%(가중)</td><td class="num">₩366(가중)</td><td class="num">2,478</td><td class="num">-</td></tr>
+      </table>
+      <div class="spacer-16"></div>
+      <div class="grid grid-2">
+        <div class="card soft" style="display:flex;align-items:center;gap:22px;padding:18px 22px;">
+          <div style="width:104px;height:104px;border-radius:50%;flex-shrink:0;background:conic-gradient(var(--blue) 0% 41.9%, #0b1e42 41.9% 82.2%, var(--green) 82.2% 100%);position:relative;">
+            <div style="position:absolute;inset:15px;background:#f7f8fa;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.3;text-align:center;">지출<br>비중</div>
+          </div>
+          <div style="display:grid;gap:9px;">
+            <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;"><span style="width:10px;height:10px;border-radius:3px;background:var(--blue);flex-shrink:0;"></span>Reddit · 41.9%</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;"><span style="width:10px;height:10px;border-radius:3px;background:#0b1e42;flex-shrink:0;"></span>X · 40.3%</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;"><span style="width:10px;height:10px;border-radius:3px;background:var(--green);flex-shrink:0;"></span>LinkedIn · 17.7%</div>
+          </div>
+        </div>
+        <div class="note" style="display:flex;align-items:center;">참고 — (direct) 세션 1,598건, 인게이지먼트율 36.23%, 평균 참여시간 2m23s. 유료 채널 3개를 합친 것보다 트래픽 품질이 뚜렷하게 좋습니다.</div>
+      </div>
+      <div class="footer"><span>CHANNEL PERFORMANCE</span><span>4 / 13</span></div>
+    </div>
+
+    <!-- 5. GA4 OVERALL -->
+    <div class="slide">
+      <div class="eyebrow">GA4 · Overall Performance</div>
+      <h1>8월 전체 성과 (2026.08.01–09.05)</h1>
+      <div class="mini-kpi" style="grid-template-columns:repeat(4,1fr);margin-top:22px;">
+        <div class="k"><span>세션</span><b>4,894</b></div>
+        <div class="k"><span>Active Users</span><b>3,461명</b></div>
+        <div class="k"><span>인게이지드 세션</span><b>1,292건 <small style="font-size:11px;color:var(--muted);">(26.4%)</small></b></div>
+        <div class="k"><span>평균 참여시간</span><b>1m 10s</b></div>
+      </div>
+      <div class="mini-kpi" style="grid-template-columns:repeat(4,1fr);margin-top:12px;">
+        <div class="k"><span>이벤트</span><b>36,764건</b></div>
+        <div class="k"><span>신규 유저</span><b>3,439명 <small style="font-size:11px;color:var(--muted);">(99.36%)</small></b></div>
+        <div class="k"><span>재방문 유저</span><b style="color:var(--red);">22명 <small style="font-size:11px;color:var(--muted);">(0.64%)</small></b></div>
+        <div class="k"><span>Key Event(전환)</span><b style="color:var(--red);">0건 · 미설정</b></div>
+      </div>
+      <div class="spacer-24"></div>
+      <div class="insights">
+        <div class="insight warn"><b>재방문이 거의 없다</b><p>Active Users 3,461명 중 재방문은 22명(0.64%). 한 번 들어오면 대부분 다시 오지 않습니다. DAU/MAU는 7.8%(8월 캘린더 8/1–8/31 기준, 참고용).</p></div>
+        <div class="insight"><b>매출 $0</b><p>이커머스·전환 트래킹 자체가 없어 매출이 전부 $0으로 잡힙니다. Key Event 설정이 9월 액션 아이템 1순위입니다.</p></div>
+      </div>
+      <div class="footer"><span>GA4 PERFORMANCE</span><span>5 / 13</span></div>
+    </div>
+
+    <!-- 6. SPEND VS CONVERSION -->
+    <div class="slide">
+      <div class="eyebrow">Spend vs Conversion</div>
+      <h1>마케팅비용 대비 전환</h1>
+      <p class="subtitle">GA4에 Key Event가 없어 5개 프록시 이벤트 합계로 "전환"을 대체 측정했습니다 (2026.08.01–09.05).</p>
+      <table style="margin-top:14px;">
+        <tr><th style="padding:8px 10px;">프록시 전환 이벤트</th><th class="num" style="padding:8px 10px;">건수</th><th style="padding:8px 10px;">설명</th></tr>
+        <tr><td style="padding:8px 10px;">sign_up</td><td class="num" style="padding:8px 10px;">14</td><td style="padding:8px 10px;">회원가입 완료</td></tr>
+        <tr><td style="padding:8px 10px;">make_claim</td><td class="num" style="padding:8px 10px;">22</td><td style="padding:8px 10px;">클레임 작성 (핵심 제품 사용)</td></tr>
+        <tr><td style="padding:8px 10px;">follow_claim</td><td class="num" style="padding:8px 10px;">25</td><td style="padding:8px 10px;">기존 클레임 팔로우</td></tr>
+        <tr><td style="padding:8px 10px;">newsletter_signup</td><td class="num" style="padding:8px 10px;">43</td><td style="padding:8px 10px;">뉴스레터 구독</td></tr>
+        <tr><td style="padding:8px 10px;">extension_install_click</td><td class="num" style="padding:8px 10px;">34</td><td style="padding:8px 10px;">익스텐션 설치 클릭</td></tr>
+        <tr class="total"><td style="padding:8px 10px;">합계</td><td class="num" style="padding:8px 10px;">138</td><td style="padding:8px 10px;">-</td></tr>
+      </table>
+      <div class="spacer-12"></div>
+      <div class="note" style="padding:14px 18px;">전체 광고비 ₩1,848,786 ÷ 138건 = 건당 <b>₩13,397</b> — 138건 중 어느 채널(유료/direct/오가닉)에서 왔는지는 귀속 분석이 되어있지 않아 참고용 수치입니다.</div>
+      <div class="spacer-8"></div>
+      <div class="grid grid-2">
+        <div class="card soft" style="display:flex;align-items:center;gap:18px;padding:12px 18px;">
+          <div style="width:92px;height:92px;border-radius:50%;flex-shrink:0;background:conic-gradient(#cfe3ff 0% 10.1%, #8fb8f5 10.1% 26.1%, var(--blue) 26.1% 44.2%, #123e9e 44.2% 68.8%, #0b1e42 68.8% 100%);position:relative;">
+            <div style="position:absolute;inset:13px;background:#f7f8fa;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--muted);line-height:1.3;text-align:center;">구성비<br>138건</div>
+          </div>
+          <div style="display:grid;gap:6px;font-size:11.3px;font-weight:600;">
+            <div style="display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:3px;background:#cfe3ff;flex-shrink:0;"></span>sign_up <b>14건</b> · 10.1%</div>
+            <div style="display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:3px;background:#8fb8f5;flex-shrink:0;"></span>make_claim <b>22건</b> · 15.9%</div>
+            <div style="display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:3px;background:var(--blue);flex-shrink:0;"></span>follow_claim <b>25건</b> · 18.1%</div>
+            <div style="display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:3px;background:#123e9e;flex-shrink:0;"></span>extension_install <b>34건</b> · 24.6%</div>
+            <div style="display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:3px;background:#0b1e42;flex-shrink:0;"></span>newsletter_signup <b>43건</b> · 31.2%</div>
+          </div>
+        </div>
+        <div class="insight" style="display:flex;flex-direction:column;justify-content:center;"><b>가장 쉬운 전환에 쏠려있다</b><p>뉴스레터 구독(43건)이 전체의 31%로 가장 크고, 핵심 전환인 sign_up(14건)은 가장 작습니다. 문턱 낮은 관심 신호는 많은데, 실제 제품 사용까지 이어지는 비율은 낮다는 뜻 — 9p 전환 목표를 이벤트별로 나눈 이유입니다.</p></div>
+      </div>
+      <div class="footer"><span>SPEND VS CONVERSION</span><span>6 / 13</span></div>
+    </div>
+
+    <!-- 7. SEPTEMBER KPI - CONTENT -->
+    <div class="slide">
+      <div class="eyebrow">9월 목표 KPI · 01</div>
+      <h1>콘텐츠 생산</h1>
+      <p class="subtitle">현재 마케팅 중단 상태, 9월 3주차(9/21~)부터 재집행 예정. 정비 기간(9/1~9/20) 핵심 지표는 콘텐츠 생산입니다.</p>
+      <table style="margin-top:20px;">
+        <tr><th>항목</th><th>담당</th><th class="num">주간 목표</th><th class="num">9월 누적 목표</th></tr>
+        <tr><td>TKG</td><td>지유</td><td class="num">10개</td><td class="num"><b>40개</b></td></tr>
+        <tr><td>숏폼</td><td>민하</td><td class="num">3개</td><td class="num"><b>12개</b></td></tr>
+        <tr><td>카드뉴스</td><td>민하, 자원</td><td class="num">5개</td><td class="num"><b>20개</b></td></tr>
+      </table>
+      <div class="spacer-24"></div>
+      <div class="note">지유님이 내부 콘텐츠(TKG)를 쌓고, 민하님이 숏폼·카드뉴스로 제작해 외부 채널(SNS)로 배포하는 구조. 이번 주부터 시작이라 실제 진행을 보면서 수량이 조정될 수 있습니다. 스튜디오 개선을 통해 숏폼 제작 시간 단축도 함께 진행합니다.</div>
+      <div class="spacer-24"></div>
+      <div class="grid grid-2">
+        <div class="card soft">
+          <span class="label">운영 리듬</span>
+          <h3 style="font-size:15px;margin-bottom:6px;">매주 월요일 킥오프</h3>
+          <p style="font-size:12.8px;">지난주 업무 공유 · 잘된 소재 방식 공유 · 개선점 정리 보고 — 3가지를 매주 점검합니다.</p>
+        </div>
+        <div class="card soft">
+          <span class="label">담당 구조</span>
+          <h3 style="font-size:15px;margin-bottom:6px;">내부 제작 → 외부 배포</h3>
+          <p style="font-size:12.8px;">지유(TKG, 내부 콘텐츠) → 민하(숏폼·카드뉴스 제작) → SNS 배포. 자원님은 카드뉴스 제작에 합류합니다.</p>
+        </div>
+      </div>
+      <div class="footer"><span>SEPTEMBER KPI</span><span>7 / 13</span></div>
+    </div>
+
+    <!-- 8. SEPTEMBER KPI - SITE QUALITY -->
+    <div class="slide">
+      <div class="eyebrow">9월 목표 KPI · 02</div>
+      <h1>사이트 품질(이탈률) 개선</h1>
+      <p class="subtitle">광고 유입은 되는데 사이트 이탈률이 커서, .ai 사이트에 유의미한 콘텐츠를 쌓고 제품(에이전트·팩트블럭)을 개선한 뒤 마케팅을 재집행하기로 했습니다.</p>
+      <div class="grid grid-4" style="margin-top:24px;">
+        <div class="card soft"><span class="label">Reddit</span><div class="metric" style="font-size:28px;">13.00<small>%</small></div><div class="delta neutral">인게이지먼트율</div></div>
+        <div class="card soft"><span class="label">LinkedIn</span><div class="metric" style="font-size:28px;">12.41<small>%</small></div><div class="delta neutral">인게이지먼트율</div></div>
+        <div class="card red"><span class="label">X</span><div class="metric" style="font-size:28px;color:var(--red);">9.65<small>%</small></div><div class="delta down">3채널 중 최저</div></div>
+        <div class="card blue"><span class="label">(direct) 참고</span><div class="metric" style="font-size:28px;color:var(--blue);">36.23<small>%</small></div><div class="delta neutral">자연 유입 기준선</div></div>
+      </div>
+      <div class="spacer-24"></div>
+      <div class="card soft" style="padding:18px 24px;">
+        <span class="label">인게이지먼트율 비교 (링 기준 40% = 꽉 참) · 9월 목표선 20%</span>
+        <div style="display:flex;justify-content:space-around;margin-top:10px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <div style="width:88px;height:88px;border-radius:50%;background:conic-gradient(var(--blue) 0% 32.5%, #e5e8eb 32.5% 100%);display:flex;align-items:center;justify-content:center;">
+              <div style="width:66px;height:66px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;">13.0%</div>
+            </div>
+            <span style="font-size:12px;font-weight:600;color:#4e5968;">Reddit</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <div style="width:88px;height:88px;border-radius:50%;background:conic-gradient(var(--blue) 0% 31.0%, #e5e8eb 31.0% 100%);display:flex;align-items:center;justify-content:center;">
+              <div style="width:66px;height:66px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;">12.4%</div>
+            </div>
+            <span style="font-size:12px;font-weight:600;color:#4e5968;">LinkedIn</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <div style="width:88px;height:88px;border-radius:50%;background:conic-gradient(var(--red) 0% 24.1%, #e5e8eb 24.1% 100%);display:flex;align-items:center;justify-content:center;">
+              <div style="width:66px;height:66px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--red);">9.65%</div>
+            </div>
+            <span style="font-size:12px;font-weight:600;color:#4e5968;">X</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <div style="width:88px;height:88px;border-radius:50%;background:conic-gradient(var(--green) 0% 90.6%, #e5e8eb 90.6% 100%);display:flex;align-items:center;justify-content:center;">
+              <div style="width:66px;height:66px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--green);">36.2%</div>
+            </div>
+            <span style="font-size:12px;font-weight:600;color:#4e5968;">(direct)</span>
+          </div>
+        </div>
+      </div>
+      <div class="spacer-16"></div>
+      <div class="note good">9월 목표: .ai 에이전트·팩트블럭 개선 + 콘텐츠 축적이 끝난 뒤, 재집행 시점(9/21~) <b>유료채널 평균 인게이지먼트율 20% 이상</b>. (direct 수준 36%를 최종 방향으로 두되, 9월 1차 목표는 20%로 설정 — 8월 대비 약 +60% 상대개선)</div>
+      <div class="footer"><span>SEPTEMBER KPI</span><span>8 / 13</span></div>
+    </div>
+
+    <!-- 9. SEPTEMBER KPI - CONVERSION -->
+    <div class="slide">
+      <div class="eyebrow">9월 목표 KPI · 03</div>
+      <h1>전환 (프록시 이벤트별 목표)</h1>
+      <p class="subtitle">단순 8월 실적 연장이 아니라, 광고 재집행이 9/21~9/30(실질 영업일 6일, 추석 연휴 제외)뿐이라는 제약을 반영해 이벤트별로 다시 잡았습니다.</p>
+      <table style="margin-top:10px;font-size:12.2px;">
+        <tr><th style="padding:6px 10px;">이벤트</th><th class="num" style="padding:6px 10px;">8월 실적</th><th class="num" style="padding:6px 10px;">9월 바닥추정</th><th class="num" style="padding:6px 10px;">9월 목표(안)</th><th style="padding:6px 10px;">근거</th></tr>
+        <tr><td style="padding:6px 10px;">sign_up</td><td class="num" style="padding:6px 10px;">14</td><td class="num" style="padding:6px 10px;">5</td><td class="num" style="padding:6px 10px;"><b>12</b></td><td style="font-size:11.5px;padding:6px 10px;">핵심 전환 — 에이전트/팩트블럭 개선 효과 최우선 반영</td></tr>
+        <tr><td style="padding:6px 10px;">make_claim</td><td class="num" style="padding:6px 10px;">22</td><td class="num" style="padding:6px 10px;">8</td><td class="num" style="padding:6px 10px;"><b>15</b></td><td style="font-size:11.5px;padding:6px 10px;">제품 실사용 — 팩트블럭 개선과 직결</td></tr>
+        <tr><td style="padding:6px 10px;">follow_claim</td><td class="num" style="padding:6px 10px;">25</td><td class="num" style="padding:6px 10px;">9</td><td class="num" style="padding:6px 10px;"><b>15</b></td><td style="font-size:11.5px;padding:6px 10px;">콘텐츠 확산 연동 — 숏폼·카드뉴스 유입 기대</td></tr>
+        <tr><td style="padding:6px 10px;">newsletter_signup</td><td class="num" style="padding:6px 10px;">43</td><td class="num" style="padding:6px 10px;">16</td><td class="num" style="padding:6px 10px;"><b>22</b></td><td style="font-size:11.5px;padding:6px 10px;">콘텐츠팀 채널에서 가장 쉽게 느는 지표, 무리한 스트레치 배제</td></tr>
+        <tr><td style="padding:6px 10px;">extension_install_click</td><td class="num" style="padding:6px 10px;">34</td><td class="num" style="padding:6px 10px;">12</td><td class="num" style="padding:6px 10px;"><b>16</b></td><td style="font-size:11.5px;padding:6px 10px;">사이트 방문 후 설치 의향 — 이탈률 개선 목표와 직결</td></tr>
+        <tr class="total"><td style="padding:6px 10px;">합계</td><td class="num" style="padding:6px 10px;">138</td><td class="num" style="padding:6px 10px;">50</td><td class="num" style="padding:6px 10px;">80</td><td style="padding:6px 10px;">-</td></tr>
+      </table>
+      <div class="spacer-8"></div>
+      <div class="card soft" style="padding:8px 22px 6px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span class="label" style="margin-bottom:0;">9월 바닥추정 vs 목표(안)</span>
+          <div style="display:flex;gap:14px;font-size:11px;font-weight:600;color:var(--muted);">
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--muted2);margin-right:5px;"></span>바닥추정</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--blue);margin-right:5px;"></span>목표(안)</span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-around;align-items:flex-end;height:38px;margin-top:6px;">
+          <div style="display:flex;align-items:flex-end;gap:4px;height:100%;"><div style="width:14px;height:8px;background:var(--muted2);border-radius:3px 3px 0 0;"></div><div style="width:14px;height:18px;background:var(--blue);border-radius:3px 3px 0 0;"></div></div>
+          <div style="display:flex;align-items:flex-end;gap:4px;height:100%;"><div style="width:14px;height:12px;background:var(--muted2);border-radius:3px 3px 0 0;"></div><div style="width:14px;height:22px;background:var(--blue);border-radius:3px 3px 0 0;"></div></div>
+          <div style="display:flex;align-items:flex-end;gap:4px;height:100%;"><div style="width:14px;height:14px;background:var(--muted2);border-radius:3px 3px 0 0;"></div><div style="width:14px;height:22px;background:var(--blue);border-radius:3px 3px 0 0;"></div></div>
+          <div style="display:flex;align-items:flex-end;gap:4px;height:100%;"><div style="width:14px;height:24px;background:var(--muted2);border-radius:3px 3px 0 0;"></div><div style="width:14px;height:33px;background:var(--blue);border-radius:3px 3px 0 0;"></div></div>
+          <div style="display:flex;align-items:flex-end;gap:4px;height:100%;"><div style="width:14px;height:18px;background:var(--muted2);border-radius:3px 3px 0 0;"></div><div style="width:14px;height:24px;background:var(--blue);border-radius:3px 3px 0 0;"></div></div>
+        </div>
+        <div style="display:flex;justify-content:space-around;margin-top:2px;">
+          <span style="font-size:10px;color:var(--muted);font-weight:600;width:60px;text-align:center;">sign_up</span>
+          <span style="font-size:10px;color:var(--muted);font-weight:600;width:60px;text-align:center;">make_claim</span>
+          <span style="font-size:10px;color:var(--muted);font-weight:600;width:60px;text-align:center;">follow_claim</span>
+          <span style="font-size:10px;color:var(--muted);font-weight:600;width:60px;text-align:center;">newsletter</span>
+          <span style="font-size:10px;color:var(--muted);font-weight:600;width:60px;text-align:center;">extension</span>
+        </div>
+      </div>
+      <div class="note" style="margin-top:8px;">+ GA4 Key Event 정식 설정 완료 (9월 내) — 완료되면 10월부턴 실제 전환수로 측정 가능합니다.</div>
+      <div class="footer"><span>SEPTEMBER KPI</span><span>9 / 13</span></div>
+    </div>
+
+    <!-- 10. SEPTEMBER KPI - RETENTION -->
+    <div class="slide">
+      <div class="eyebrow">9월 목표 KPI · 04</div>
+      <h1>리텐션 유저</h1>
+      <p class="subtitle">8월 실적(2026.08.01–09.05) 기준.</p>
+      <div class="grid grid-4" style="margin-top:24px;">
+        <div class="card soft"><span class="label">Active Users</span><div class="metric" style="font-size:28px;">3,461<small>명</small></div></div>
+        <div class="card soft"><span class="label">신규 유저</span><div class="metric" style="font-size:28px;">3,439<small>명</small></div><div class="delta neutral">99.36%</div></div>
+        <div class="card red"><span class="label">재방문 유저</span><div class="metric" style="font-size:28px;color:var(--red);">22<small>명</small></div><div class="delta down">0.64%</div></div>
+        <div class="card soft">
+          <span class="label">재방문 변화(안)</span>
+          <div style="position:relative;width:100%;height:40px;margin-top:10px;">
+            <div style="position:absolute;top:18px;left:6px;right:6px;height:3px;background:var(--line);border-radius:2px;"></div>
+            <div style="position:absolute;top:18px;left:29%;right:12%;height:3px;background:#cfe3ff;border-radius:2px;"></div>
+            <div style="position:absolute;top:12px;left:calc(29% - 7px);width:14px;height:14px;border-radius:50%;background:var(--muted2);border:2px solid var(--soft);"></div>
+            <div style="position:absolute;top:12px;right:calc(12% - 7px);width:14px;height:14px;border-radius:50%;background:var(--blue);border:2px solid var(--soft);"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:2px;font-size:10.5px;font-weight:700;">
+            <span style="color:var(--muted);">22명</span><span style="color:var(--blue);">60명</span>
+          </div>
+        </div>
+      </div>
+      <div class="spacer-24"></div>
+      <table>
+        <tr><th>지표</th><th class="num">8월 실적</th><th class="num">9월 목표(안)</th></tr>
+        <tr><td>재방문 유저 수</td><td class="num">22명</td><td class="num"><b>60명 이상</b> <span class="tag blue">약 2.7배</span></td></tr>
+        <tr><td>신규 방문자 비중</td><td class="num">99.36%</td><td class="num"><b>98% 이하</b></td></tr>
+        <tr><td>DAU / MAU</td><td class="num">7.8%<span style="color:var(--muted);font-weight:400;">(8월 캘린더 기준)</span></td><td class="num"><b>10%+</b></td></tr>
+      </table>
+      <div class="spacer-16"></div>
+      <div class="note">.ai 에이전트·팩트블럭 개선이 "다시 올 이유"를 만드는 작업이라는 전제로 잡은 목표입니다. 뉴스레터 구독(newsletter_signup)도 재방문 유도 채널로 함께 보되, 9p 전환 목표 안에 이미 포함되어 있습니다.</div>
+      <div class="footer"><span>SEPTEMBER KPI</span><span>10 / 13</span></div>
+    </div>
+
+    <!-- 11. RELAUNCH STRATEGY -->
+    <div class="slide">
+      <div class="eyebrow">Relaunch Strategy</div>
+      <h1>마케팅 재집행 채널 전략</h1>
+      <p class="subtitle">9/21~9/30 (실질 영업일 6일 — 9/24~9/26 추석 연휴 제외)</p>
+      <div class="decision-list" style="margin-top:20px;">
+        <div class="decision-item"><div class="d-label">LinkedIn</div><b>.ai 캠페인 제외, B2B 전용 트랙으로만 운영</b></div>
+        <div class="decision-item"><div class="d-label">Reddit</div><b>재집행 시작 시점 우선 유지 — 인게이지먼트율 3채널 중 최고(13.0%)</b></div>
+        <div class="decision-item"><div class="d-label">X</div><b>확대 계획은 유지하되 순서 조정 — 개선된 .ai 랜딩으로 소규모 검증 먼저, 이탈률 개선 확인 후 확대</b></div>
+      </div>
+      <div class="spacer-24"></div>
+      <div class="note warn">X 판단 근거: 세션 974건(3채널 중 최다)이나 인게이지먼트율 9.65%(최저), 평균 참여시간 1초. 기존 주간 리포트에도 "광고 클릭 후 콘텐츠에서 즉시 이탈" 문제가 반복 지적됐습니다. 바이럴(도달)엔 X가 강하지만, 지금 사이트 이탈률 개선이 9월 핵심 과제인 상태에서 X부터 예산을 확대하면 인게이지먼트율 20% 목표를 오히려 깎아먹을 수 있습니다.</div>
+      <div class="footer"><span>RELAUNCH STRATEGY</span><span>11 / 13</span></div>
+    </div>
+
+    <!-- 12. BUDGET PLAN -->
+    <div class="slide">
+      <div class="eyebrow">September Budget</div>
+      <h1>9월 예산안 &amp; 활용 계획</h1>
+      <p class="subtitle">재집행 9/21~9/30 (실질 영업일 6일) · 1차는 검증 예산으로 시작, 인게이지먼트율 목표 도달 시 확대</p>
+      <table style="margin-top:14px;font-size:12.8px;">
+        <tr><th>채널</th><th class="num">예산</th><th>산출 근거</th><th class="num">예상 클릭</th><th class="num">예상 GA4 세션</th></tr>
+        <tr><td>Reddit</td><td class="num">₩170,000</td><td style="font-size:11.8px;">8월 일평균 지출(₩775,494÷30일≈₩25,850)×6일</td><td class="num">약 217</td><td class="num">약 125</td></tr>
+        <tr><td>X</td><td class="num">₩50,000</td><td style="font-size:11.8px;">확장 아닌 검증 목적 — Reddit 예산의 약 30% 수준으로 캡</td><td class="num">약 219</td><td class="num">약 65</td></tr>
+        <tr><td>LinkedIn</td><td class="num">₩0</td><td style="font-size:11.8px;">.ai 캠페인 제외</td><td class="num">-</td><td class="num">-</td></tr>
+        <tr class="total"><td>합계</td><td class="num">₩220,000</td><td>-</td><td class="num">약 436</td><td class="num">약 190</td></tr>
+      </table>
+      <div class="spacer-12"></div>
+      <div class="card soft" style="padding:14px 20px;">
+        <span class="label">예산 배분 · 총 ₩220,000</span>
+        <div style="display:flex;height:30px;border-radius:10px;overflow:hidden;margin-top:6px;">
+          <div style="width:77.3%;background:var(--blue);display:flex;align-items:center;padding-left:14px;color:#fff;font-size:12.5px;font-weight:700;">Reddit · ₩170,000 (77%)</div>
+          <div style="width:22.7%;background:#0b1e42;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11.5px;font-weight:700;">X · ₩50,000 (23%)</div>
+        </div>
+      </div>
+      <div class="spacer-8"></div>
+      <div class="grid grid-2">
+        <div class="card soft" style="padding:12px 18px;">
+          <span class="label">광고 기간 예상 퍼널</span>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:6px;">
+            <div style="width:100%;background:var(--blue);color:#fff;border-radius:8px;padding:7px;text-align:center;font-size:12.5px;font-weight:700;">세션 190건</div>
+            <div style="width:46%;background:#123e9e;color:#fff;border-radius:8px;padding:7px;text-align:center;font-size:11.5px;font-weight:700;">인게이지드 38건</div>
+            <div style="width:17%;background:#0b1e42;color:#fff;border-radius:8px;padding:7px;text-align:center;font-size:10.5px;font-weight:700;white-space:nowrap;">전환 4건</div>
+          </div>
+        </div>
+        <div class="note warn" style="display:flex;align-items:center;">이 예산으론 세션 190건 × 인게이지먼트율 목표 20% → 인게이지드 세션 약 38건 → 8월 전환/인게이지드세션 비율(0.107) 적용 시 광고 기간 전환은 약 4건 수준. 9월 전환 목표 80건 대부분은 광고가 아니라 정비기간(9/1~9/20) 콘텐츠·오가닉이 견인해야 합니다.</div>
+      </div>
+      <div class="footer"><span>SEPTEMBER BUDGET</span><span>12 / 13</span></div>
+    </div>
+
+    <!-- 13. BUDGET FLOW + DATA LIMITS + NEXT STEPS -->
+    <div class="slide">
+      <div class="eyebrow">Budget Flow · Data Limits · Next Steps</div>
+      <h1>예산 활용 계획 &amp; 데이터 한계</h1>
+      <div class="flow">
+        <div class="flow-box stage">
+          <div class="flow-title">Stage 1 · 검증 (9/21~9/30)</div>
+          <b style="font-size:15px;">예산 ₩220,000 (Reddit ₩170,000 + X ₩50,000)</b>
+          <p style="margin-top:8px;">목표: 유료채널 평균 인게이지먼트율 20% 도달 여부 확인</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box go">
+          <div class="flow-title">20% 도달 시</div>
+          <b style="font-size:15px;color:var(--green);">10월부터 예산 확대 (예: 2배 ₩440,000)</b>
+          <p style="margin-top:8px;">클릭·세션도 비례 증가. Reddit 우선 유지, X 비중 단계적 확대</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:4px;color:var(--muted);font-size:12px;font-weight:600;">20% 미달 시 → 예산 유지, 랜딩·콘텐츠 원인 재점검 후 재시도 (확대 보류)</div>
+      <div class="spacer-16"></div>
+      <div class="footnote-list">
+        <div class="fn"><span class="tag">1</span><span>LinkedIn 지출(₩327,910)은 결과당비용×결과수 역산값이며, 원본 날짜 필터가 8/1~9/9라 9/6~9/9 일부 포함 가능성 있음</span></div>
+        <div class="fn"><span class="tag">2</span><span>GA4에 Key Event 미설정 — "전환"은 sign_up/make_claim/follow_claim/newsletter_signup/extension_install_click 5개 프록시 이벤트 기준</span></div>
+        <div class="fn"><span class="tag">3</span><span>환율 $1=₩1,374.77 (2026.9.1 기준, exchange-rates.org·investing.com 소스 간 1,373~1,375 소폭 차이)</span></div>
+        <div class="fn"><span class="tag">4</span><span>138건(8월)·80건(9월 목표) 전환 프록시 이벤트는 채널별 귀속 분석이 되어있지 않음</span></div>
+        <div class="fn"><span class="tag">5</span><span>DAU/MAU 7.8%는 8월 캘린더(8/1~8/31) 기준이며 8/1~9/5로 재산출하지 않음</span></div>
+      </div>
+      <div class="footer"><span>NEXT STEPS</span><span>13 / 13</span></div>
+    </div>
+
+  </div>
+
+  <div class="click-zone left"></div>
+  <div class="click-zone right"></div>
+  <div class="control-ui">
+    <div id="counter">1 / 13</div>
+    <div class="hint">← → Space · F fullscreen · Cmd+P PDF</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const deck = document.getElementById('deck');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const left = document.querySelector('.click-zone.left');
+  const right = document.querySelector('.click-zone.right');
+  let index = 0;
+  function scaleDeck(){
+    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    deck.style.transform = `scale(${scale})`;
+  }
+  function show(i){
+    index = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, n) => s.classList.toggle('active', n === index));
+    counter.textContent = `${index + 1} / ${slides.length}`;
+    document.title = `Factagora.ai Monthly Report (${index + 1}/${slides.length})`;
+  }
+  function next(){ show(index + 1); }
+  function prev(){ show(index - 1); }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0); }
+    else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+    else if (e.key.toLowerCase() === 'f') { e.preventDefault(); if (!document.fullscreenElement) { document.documentElement.requestFullscreen?.(); } else { document.exitFullscreen?.(); } }
+  });
+  left.addEventListener('click', prev);
+  right.addEventListener('click', next);
+  window.addEventListener('resize', scaleDeck);
+  window.addEventListener('orientationchange', scaleDeck);
+  window.addEventListener('beforeprint', () => { deck.style.transform = 'none'; });
+  window.addEventListener('afterprint', scaleDeck);
+  scaleDeck();
+  show(0);
+})();
+</script>
+</body>
+</html>

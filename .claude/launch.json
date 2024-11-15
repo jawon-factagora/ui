@@ -1,0 +1,332 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "fsn-topic-paywall-test",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "/Users/jamac/Desktop/factagora/5. 개발/_test-env/start-dev.mjs"
+      ],
+      "port": 3000,
+      "autoPort": false
+    },
+    {
+      "name": "fsn-topic-paywall-prod-check",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/fsn-topic-paywall",
+        "run",
+        "start",
+        "--",
+        "-p",
+        "3002"
+      ],
+      "port": 3002,
+      "autoPort": false
+    },
+    {
+      "name": "factagora-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/factagora-social-network",
+        "run",
+        "dev"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "fsn-card-news-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/fsn-card-news",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3200"
+      ],
+      "port": 3200
+    },
+    {
+      "name": "fsn-video-admin-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/fsn-video-admin",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3100"
+      ],
+      "port": 3100
+    },
+    {
+      "name": "fsn-video-admin-3000",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/fsn-video-admin",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3000"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "fsn-explore-home-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/fsn-explore-home",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3100"
+      ],
+      "port": 3100
+    },
+    {
+      "name": "fsn-ds-a11y-3000",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/fsn-ds-a11y",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3000"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "factagora-tax-site",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/factagora-website",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3100"
+      ],
+      "port": 3100,
+      "url": "http://tax.localhost:3100",
+      "autoPort": false
+    },
+    {
+      "name": "fsn-graph-view-051",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/factagora-social-network",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3100"
+      ],
+      "port": 3100
+    },
+    {
+      "name": "fsn-pr431",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/fsn-pr431",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3101"
+      ],
+      "port": 3101
+    },
+    {
+      "name": "fsn-private-fb-3000",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/fsn-private-fb",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3000"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "factagora-tax-site-ga",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "NEXT_PUBLIC_GA_ID=G-5LEMYW0CB2",
+        "npm",
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/factagora-website",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3100"
+      ],
+      "port": 3100,
+      "url": "http://tax.localhost:3100",
+      "autoPort": false
+    },
+    {
+      "name": "admin-customers-3000",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/factagora-website-admin-customers",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3000"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "tax-billing-3101",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/website-tax-billing",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3101"
+      ],
+      "port": 3101,
+      "url": "http://app.localhost:3101",
+      "autoPort": false
+    },
+    {
+      "name": "app-ga-events-3000",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "NEXT_PUBLIC_GA_ID=G-TEST000000",
+        "npm",
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/website-app-ga-events",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3000"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "tax-notices-3102",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/website-tax-notices",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3102"
+      ],
+      "port": 3102,
+      "url": "http://tax.localhost:3102"
+    },
+    {
+      "name": "trial-emails-localdb",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "COM_DATABASE_URL=postgresql://enterprise_app:local-only@127.0.0.1:54322/postgres",
+        "GMAIL_USER=",
+        "GMAIL_APP_PASSWORD=",
+        "CRON_SECRET=local-cron",
+        "npm",
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/factagora-website",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3100"
+      ],
+      "port": 3100
+    },
+    {
+      "name": "ui-sandbox",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/factagora-ui-sandbox",
+        "run",
+        "dev"
+      ],
+      "port": 3100
+    },
+    {
+      "name": "ui-sandbox-pr16",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/private/tmp/claude-501/s/738931689198/scratchpad/wt22",
+        "run",
+        "dev"
+      ],
+      "port": 3100
+    },
+    {
+      "name": "example-questions-3000",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/factagora-website",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3000"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "privacy-ga-3103",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/website-privacy-ga",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3103"
+      ],
+      "port": 3103,
+      "url": "http://localhost:3103"
+    },
+    {
+      "name": "website-analytics-tabs",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/jamac/Desktop/factagora/5. 개발/factagora-website-analytics-tabs",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3100"
+      ],
+      "port": 3100,
+      "url": "http://admin.localhost:3100"
+    }
+  ]
+}

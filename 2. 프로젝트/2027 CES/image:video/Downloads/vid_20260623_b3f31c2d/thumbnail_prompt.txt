@@ -1,0 +1,5 @@
+헤드라인: AI 반도체 강세 vs 버블 붕괴
+이미지 컨셉: 화면을 수직으로 가르는 강렬한 분할선. 왼쪽은 초록색 상승 화살표와 GPU 칩 이미지(강세론), 오른쪽은 붉은색 하락 화살표와 깨지는 버블 이미지(약세론). 중앙에 팩타고라 로고와 'DEBATE' 태그. 다크 배경, 네온 강조.
+
+[썸네일 프롬프트]
+Thumbnail for a Korean YouTube debate video: vertical split screen, left side glowing green with upward arrows and AI chip illustration labeled 'AI 강세론', right side dark red with downward arrows and bursting bubble labeled 'AI 버블 붕괴'. Bold white Korean text '강세 vs 버블' in center. Factagora logo at bottom center. Cinematic neon-dark style, high contrast, eye-catching.

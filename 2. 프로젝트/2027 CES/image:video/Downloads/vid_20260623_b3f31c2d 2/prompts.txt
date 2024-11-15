@@ -1,0 +1,43 @@
+[1] 후크 (s01-hook)
+  이미지: A dramatic split screen illustration: on the left, a soaring rocket labeled 'AI Boom' launching into a bright sky with circuit-board patterns; on the right, a bubble labeled 'AI Bubble' on the verge of bursting over a dark stormy backdrop. Conceptual digital art, high contrast, cinematic lighting.
+  영상: A 10-15 seconds animated split-screen intro: left side shows upward flying data streams and glowing GPU chips symbolizing AI growth; right side shows a translucent bubble slowly expanding then quivering on the edge of bursting. Camera slowly zooms out to reveal the full split composition. Dramatic tension music implied. 10-15 seconds.
+
+[2] 본문 (s02-body-tkg-intro)
+  이미지: (없음)
+  영상: (없음)
+
+[3] 본문 (s03-body-confirmed)
+  이미지: A bold verification stamp visual: a large green checkmark over the text 'VERIFIED TRUE' in English and Korean side by side. Background shows faint circuit board patterns. Clean, official-looking graphic design with gold and green color scheme.
+  영상: A 10-15 seconds motion graphic: a document card slides in from the left with the claim text, then a green checkmark animates onto it with a satisfying stamp effect and the word 'VERIFIED' appears in bold. Brief green glow pulse. Static hold at end. 10-15 seconds.
+
+[4] 비교 (s04-comparison-bull)
+  이미지: Left panel of a split-screen comparison showing bull case: upward green arrows, glowing GPU chip illustration, NVIDIA logo silhouette replaced by a generic 'AI Chip Leader' label, HBM memory stack icon, and rising demand curve graph. Bright optimistic color scheme, neon green on dark background.
+  영상: A 10-15 seconds animated left-panel reveal: green upward arrows animate from bottom, AI chip and HBM memory icons slide in, a demand growth curve draws itself upward steeply. Text labels appear: 'NVIDIA $200B', 'HBM 수요 성장', 'AI 버블 붕괴 CONTRADICTS'. Uplifting background tone implied. 10-15 seconds.
+
+[5] 비교 (s05-comparison-bear)
+  이미지: Right panel of a split-screen comparison showing bear case: downward red arrows, a Chinese flag icon subtly stylized over a chip silhouette, Korean semiconductor company icons fading, a valuation bar chart dropping 20-30%. Dark red and amber color scheme, ominous shadows.
+  영상: A 10-15 seconds animated right-panel reveal: red downward arrows animate from top, Chinese HBM chip icon pulses, Korean semiconductor icons dim, valuation bar chart drops visually by 20-30%. Text labels appear: '중국 HBM', '밸류에이션 조정', 'CAUSES (0.7)'. Tension-building music implied. 10-15 seconds.
+
+[6] 본문 (s06-body-causality)
+  이미지: (없음)
+  영상: (없음)
+
+[7] 본문 (s07-body-rates-chain)
+  이미지: (없음)
+  영상: (없음)
+
+[8] 본문 (s08-body-ai-demand-chain)
+  이미지: (없음)
+  영상: (없음)
+
+[9] 결론 (s09-resolution)
+  이미지: A clean balanced scorecard split-screen: left (Bull Case) shows green checkmarks and question marks next to claims, right (Bear Case) shows red warning icons and question marks. Center divider has a scale/balance icon. One item on the left has a solid green verified badge. Professional infographic, dark background.
+  영상: A 10-15 seconds balanced scorecard animation: left and right panels fill in simultaneously with claims and icons, a scale in the center wobbles slightly indicating uncertainty. One verified green badge appears on the left panel with a subtle glow. Camera slowly zooms out to show both panels equally. Neutral serious tone. 10-15 seconds.
+
+[10] CTA (s10-cta)
+  이미지: A call-to-action graphic: two large buttons side by side, one labeled '강세론 🐂' in green and one labeled '약세론 🐻' in red, with a central 'factagora.ai' logo above. Clean modern UI design, glowing button edges, dark background with subtle grid pattern.
+  영상: A 10-15 seconds animated CTA screen: two choice buttons pulse alternately in green and red, a central logo fades in above them. A cursor icon hovers and clicks on one button with a satisfying ripple effect. Text 'factagora.ai에서 예측하기' slides in at bottom. Uplifting short jingle implied. 10-15 seconds.
+
+[11] 아웃트로 (s11-outro)
+  이미지: A clean outro screen with the Factagora Debate channel logo centered, subscribe button icon below, and a subtle animated background of fading node-edge graph patterns. Professional, minimal, dark background with gold accent colors.
+  영상: A 10-15 seconds smooth outro animation: channel logo fades in from center with a soft glow, subscribe bell icon animates below it with a ring motion, background graph pattern slowly fades out, final static logo hold. Calm uplifting music implied. 10-15 seconds.

@@ -1,0 +1,23 @@
+[1] 후크 (s01-hook)
+  이미지: A dramatic close-up of a stock market ticker board with numbers plummeting in red, illuminated by blue AI circuit patterns, dark cinematic atmosphere, conceptual illustration style.
+  영상: Camera slowly zooms into a glowing red stock market board, numbers cascading downward rapidly, overlaid with pulsing blue AI neural network lines. Dark, tense atmosphere. 10-15 seconds.
+
+[2] 본문 (s02-body-narrative)
+  이미지: A conceptual digital illustration of multiple AI agent nodes arranged in a network grid, all simultaneously pointing arrows in the same downward direction, symbolizing synchronized market sell-offs. In the center, a glowing stock market index line sharply plummets downward. The color palette is cold and tense — deep navy blue, electric cyan, and warning amber. The visual style is sleek infographic meets cinematic dark tech, with subtle circuit-board textures overlaid on the background. Wide-angle composition, dramatic low-key lighting, dystopian yet analytical atmosphere.
+  영상: A dark digital financial landscape slowly comes into frame, with glowing AI agent nodes arranged across a vast network grid. The camera begins with a wide establishing shot, then slowly pushes in toward the center. One by one, each node lights up in sync, and arrows animate downward in unison, converging toward a central stock index graph. The index line holds steady for a moment, then violently crashes downward in a sharp red plunge. The camera tilts slightly and shakes subtly as the crash occurs, reinforcing tension. Throughout, cold electric-cyan and deep navy tones dominate, with amber warning flickers pulsing across the grid. The overall mood is clinical yet ominous — the feeling of a precise, systemic threat unfolding in silence.
+
+[3] 본문 (s03-body-causality)
+  이미지: (없음)
+  영상: (없음)
+
+[4] 결론 (s04-resolution)
+  이미지: A conceptual split-composition illustration showing two opposing forces in balance: on the left, a stylized digital circuit-breaker switch glowing with a cool blue light, surrounded by geometric shield motifs symbolizing safeguards and controlled design; on the right, a faint chaotic cascade of red falling market graph lines fading into shadow. At the center, a large old-fashioned scales of justice rendered in sleek dark metal sits unresolved — neither side tipping. The background is deep charcoal with subtle grid lines, evoking a data dashboard. A semi-transparent question mark hovers above the scales, rendered in soft white fog. Overall mood: tense equilibrium, unresolved verdict. Cinematic editorial illustration style, muted cool palette with selective blue and amber highlights, minimal and clean.
+  영상: A conceptual split-screen animation slowly reveals itself from the center outward: on the left side, glowing blue circuit-breaker icons and shield symbols pulse steadily, representing market safeguards; on the right side, fragmented red descending chart lines flicker and dissolve into particles. The camera holds in a slow, almost imperceptible push-in toward the center focal point — a pair of sleek dark metallic scales hanging perfectly level, neither side tipping. Subtle digital data streams flow upward in the background like faint smoke. A soft mist gathers around the scales as a translucent question mark materializes above them, then lingers unresolved. The overall lighting shifts gradually from warm amber to cool blue, reinforcing the unresolved tension. Camera movement is slow and deliberate — a gentle zoom in with a barely perceptible drift, maintaining the mood of suspended judgment. Color grading stays dark and cinematic, consistent with a data-driven editorial tone.
+
+[5] CTA (s05-cta)
+  이미지: A minimalist call-to-action screen with glowing text 'Your Prediction Matters' on a dark background with subtle AI circuit patterns, clean modern design.
+  영상: Simple animated screen: bold text appears 'AI 플래시 크래시 — 사실? 과장?' fades in, then a glowing button 'factagora.ai' pulses gently. 10-15 seconds.
+
+[6] 아웃트로 (s06-outro)
+  이미지: Clean outro screen with Factagora logo centered on dark background, subtle glowing lines radiating outward, professional and minimal.
+  영상: Factagora logo fades in on dark background with a soft glow pulse, then a tagline 'Data over narrative' appears below. Camera holds static. 10-15 seconds.

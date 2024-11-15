@@ -1,0 +1,3 @@
+# 로컬 테스트 서버(127.0.0.1:3000) 로그인용 테스트 계정 — 테스트 DB의 고정 구매자(seed.sql). 프로덕션에 없음. git 밖.
+TEST_BUYER_EMAIL=test-buyer@factagora.test
+TEST_BUYER_PASSWORD=Ta3a6d040572201ec7c5fa!

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>factagora.ai 마케팅 진행 현황 (8/12–8/19)</title>
+<style>
+  :root{
+    --navy:#111827;
+    --slate:#475569;
+    --mute:#94a3b8;
+    --indigo:#1B66E6;
+    --indigo-l:#eaf2fe;
+    --sky:#cbd5e1;
+    --green:#15803d;
+    --green-l:#f0fdf4;
+    --red:#dc2626;
+    --red-l:#fef2f2;
+    --amber:#e2e8f0;
+    --amber-l:#f8fafc;
+    --bg:#ffffff;
+    --card:#ffffff;
+    --border:#e2e8f0;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#0b0c10;font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+
+  .viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b0c10;overflow:hidden;}
+  .stage{width:1280px;height:720px;position:relative;background:var(--bg);box-shadow:0 20px 60px rgba(0,0,0,.5);flex:none;}
+
+  .slide{position:absolute;inset:0;width:1280px;height:720px;display:none;flex-direction:column;padding:64px 72px;color:var(--navy);overflow:hidden;}
+  .slide.active{display:flex;}
+
+  .eyebrow{font-size:13px;font-weight:700;color:var(--indigo);letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px;}
+  h1.title{font-size:36px;font-weight:900;margin:0 0 6px;color:var(--navy);letter-spacing:-.025em;}
+  .subtitle{font-size:15px;font-weight:400;color:var(--slate);margin:0 0 28px;}
+  .divider{height:1px;background:var(--border);margin:0 0 28px;}
+
+  /* ---------- COVER ---------- */
+  .cover{background:linear-gradient(135deg,#0b1e42 0%,#123e9e 45%,#1b66e6 100%);color:#fff;justify-content:center;align-items:flex-start;padding:96px;}
+  .cover .tag{font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#93c5fd;margin-bottom:22px;}
+  .cover h1{font-size:56px;font-weight:800;margin:0 0 18px;line-height:1.25;letter-spacing:-.02em;}
+  .cover .period{font-size:20px;color:#bfdbfe;margin:0 0 60px;}
+  .cover .foot{font-size:14px;color:#60a5fa;position:absolute;bottom:64px;left:96px;}
+  .cover .brand{position:absolute;top:64px;right:96px;font-size:15px;font-weight:700;color:#dbeafe;letter-spacing:.04em;}
+
+  /* ---------- generic layout helpers ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1;min-height:0;}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:20px 22px;}
+  .card h3{margin:0 0 12px;font-size:16px;font-weight:700;}
+  .card ul{margin:0;padding:0;list-style:none;}
+  .card li{font-size:14.5px;line-height:1.65;color:var(--slate);margin-bottom:8px;padding-left:15px;position:relative;}
+  .card li:last-child{margin-bottom:0;}
+  .card li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:1px;background:var(--indigo);}
+  .card li b{color:var(--navy);}
+
+  .good{border-color:#bbf7d0;background:var(--green-l);}
+  .good h3{color:var(--green);}
+  .bad{border-color:#fecaca;background:var(--red-l);}
+  .bad h3{color:var(--red);}
+  .warn{border-color:var(--border);background:#fff;}
+  .warn h3{color:var(--navy);}
+  .neutral{border-color:#c7d2fe;background:var(--indigo-l);}
+  .neutral h3{color:var(--indigo);}
+
+  .kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:26px;}
+  .kpi-row.n4{grid-template-columns:repeat(4,1fr);}
+  .kpi-row.n3{grid-template-columns:repeat(3,1fr);}
+  .kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;}
+  .kpi .num{font-size:26px;font-weight:800;color:var(--navy);letter-spacing:-.01em;}
+  .kpi .num.red{color:var(--red);}
+  .kpi .num.green{color:var(--green);}
+  .kpi .num.hero{font-size:34px;}
+  .kpi .lbl{font-size:12.5px;color:var(--slate);margin-top:4px;}
+  .kpi .delta{font-size:12px;font-weight:700;margin-top:2px;}
+  .kpi .delta.up{color:var(--green);}
+  .kpi .delta.down{color:var(--red);}
+  .kpi.hero{background:var(--indigo-l);border-color:#c7d2fe;}
+  .kpi.hero .num{color:var(--indigo);}
+
+  table.data{width:100%;border-collapse:collapse;font-size:14px;}
+  table.data th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);border-bottom:2px solid var(--border);padding:8px 10px;font-weight:700;}
+  table.data td{padding:10px 10px;border-bottom:1px solid var(--border);color:var(--navy);}
+  table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums;}
+  table.data tr:last-child td{border-bottom:none;}
+  .pill{display:inline-block;padding:2px 9px;border-radius:100px;font-size:12px;font-weight:700;}
+  .pill.red{background:#fee2e2;color:#b91c1c;}
+  .pill.green{background:#dcfce7;color:#15803d;}
+  .pill.amber{background:#fee2e2;color:#b91c1c;}
+  .updn{font-weight:700;}
+  .updn.up{color:var(--green);}
+  .updn.down{color:var(--red);}
+
+  .footer-note{margin-top:auto;padding-top:16px;font-size:12px;color:var(--mute);}
+
+  .funnel{display:flex;align-items:stretch;gap:0;margin:18px 0 22px;}
+  .fstep{flex:1;position:relative;padding:18px 20px;background:var(--indigo-l);border:1px solid #c7d2fe;}
+  .fstep:first-child{border-radius:12px 0 0 12px;}
+  .fstep:last-child{border-radius:0 12px 12px 0;}
+  .fstep .fname{font-size:13px;color:var(--indigo);font-weight:700;margin-bottom:6px;}
+  .fstep .fnum{font-size:30px;font-weight:800;color:var(--navy);}
+  .fstep .fpct{font-size:13px;color:var(--slate);margin-top:2px;}
+  .fstep.dead{background:var(--red-l);border-color:#fecaca;}
+  .fstep.dead .fname{color:var(--red);}
+  .fstep.win{background:var(--green-l);border-color:#bbf7d0;}
+  .fstep.win .fname{color:var(--green);}
+  .farrow{display:flex;align-items:center;justify-content:center;width:44px;color:var(--mute);font-size:20px;}
+
+  .content-item{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:var(--card);}
+  .content-item .ci-title{font-size:14.5px;font-weight:600;color:var(--navy);}
+  .content-item .ci-meta{font-size:12.5px;color:var(--mute);margin-top:2px;}
+  .content-item .ci-stats{text-align:right;font-size:13px;color:var(--slate);white-space:nowrap;padding-left:16px;}
+  .content-item .ci-stats b{color:var(--navy);}
+
+  .issue-card{border:1px solid var(--border);border-radius:14px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:10px;}
+  .issue-card h3{margin:0;font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;}
+  .issue-row{display:flex;gap:10px;font-size:13.5px;line-height:1.6;}
+  .issue-row .k{flex:none;width:64px;font-weight:700;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.03em;padding-top:2px;}
+  .issue-row .v{color:var(--slate);}
+  .issue-row .v b{color:var(--navy);}
+  .status-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:100px;width:fit-content;}
+  .status-chip.progress{background:#f1f5f9;color:#475569;}
+  .status-chip.found{background:#fee2e2;color:#b91c1c;}
+  .status-chip.resolved{background:#dcfce7;color:#15803d;}
+  .status-chip.check{background:#f1f5f9;color:#475569;}
+
+  .issue-card.compact{padding:16px 18px;gap:6px;}
+  .issue-card.compact h3{font-size:14.5px;gap:6px;}
+  .issue-card.compact .issue-row{font-size:12px;line-height:1.5;}
+  .issue-card.compact .issue-row .k{width:52px;font-size:10.5px;}
+  .grid2x2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;flex:1;min-height:0;}
+
+  .hbar-wrap{display:flex;flex-direction:column;gap:12px;}
+  .hbar-row{display:grid;grid-template-columns:118px 1fr 56px;align-items:center;gap:12px;}
+  .hbar-row .hb-label{font-size:13.5px;font-weight:700;color:var(--navy);}
+  .hbar-track{background:#eef2f7;border-radius:7px;height:16px;overflow:hidden;}
+  .hbar-fill{height:100%;border-radius:7px;background:var(--indigo);}
+  .hbar-row .hb-value{font-size:13.5px;font-weight:800;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums;}
+  .hbar-row .hb-note{grid-column:1/-1;font-size:12px;color:var(--mute);margin-top:-6px;}
+
+  .donut-block{display:flex;align-items:center;gap:20px;}
+  .donut{width:104px;height:104px;border-radius:50%;position:relative;flex:none;}
+  .donut-hole{position:absolute;inset:15px;background:var(--card);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+  .donut-hole .dv{font-size:18px;font-weight:800;color:var(--navy);}
+  .donut-hole .dl{font-size:9.5px;color:var(--mute);}
+  .donut-legend{display:flex;flex-direction:column;gap:9px;justify-content:center;}
+  .legend-item{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--slate);}
+  .legend-dot{width:10px;height:10px;border-radius:3px;flex:none;}
+  .legend-item b{color:var(--navy);}
+
+  .adcard{border:1px solid var(--border);border-radius:16px;padding:24px;background:var(--card);display:flex;flex-direction:column;gap:16px;}
+  .adcard .ad-head{display:flex;align-items:center;justify-content:space-between;}
+  .adcard .ad-name{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;}
+  .adcard .ad-metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+  .adcard .ad-metric{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;}
+  .adcard .ad-metric .am-num{font-size:19px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;}
+  .adcard .ad-metric .am-lbl{font-size:11px;color:var(--mute);margin-top:2px;}
+  .adcard .ad-foot{font-size:12.5px;color:var(--slate);line-height:1.6;border-top:1px dashed var(--border);padding-top:12px;}
+  .adcard.c3{padding:14px;gap:9px;}
+  .adcard.c3 .ad-name{font-size:15px;}
+  .adcard.c3 .ad-metrics{grid-template-columns:1fr 1fr;gap:6px;}
+  .adcard.c3 .ad-metric{padding:6px 8px;}
+  .adcard.c3 .ad-metric .am-num{font-size:16px;}
+  .adcard.c3 .ad-metric .am-lbl{font-size:10px;}
+  .adcard.c3 .ad-foot{font-size:11px;padding-top:10px;}
+  .ad-budget{background:#fff;border:1px solid var(--border);border-radius:10px;padding:7px 12px;}
+  .ad-budget .ab-top{display:flex;justify-content:space-between;font-size:12px;color:var(--slate);margin-bottom:6px;}
+  .ad-budget .ab-top b{color:var(--navy);font-size:13px;}
+  .ad-budget .ab-track{background:#eef2f7;border-radius:6px;height:10px;overflow:hidden;}
+  .ad-budget .ab-fill{height:100%;border-radius:6px;background:var(--indigo);}
+
+  .plan-item{display:flex;gap:16px;padding:11px 0;border-bottom:1px solid var(--border);}
+  .plan-item:last-child{border-bottom:none;}
+  .plan-tag{flex:none;width:96px;font-size:12px;font-weight:800;color:#fff;background:var(--indigo);border-radius:8px;height:28px;display:flex;align-items:center;justify-content:center;}
+  .plan-body .pt{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+  .plan-body .pd{font-size:13.5px;color:var(--slate);line-height:1.6;}
+
+  .sec-label{font-size:12.5px;font-weight:600;color:var(--mute);margin-bottom:10px;}
+
+  .counter{position:fixed;right:22px;bottom:18px;font-size:13px;color:#9ca3af;background:rgba(17,24,39,.55);padding:5px 12px;border-radius:100px;z-index:50;font-variant-numeric:tabular-nums;}
+  .hint{position:fixed;left:22px;bottom:18px;font-size:12px;color:#6b7280;z-index:50;}
+  .clickzone{position:fixed;top:0;bottom:0;width:12%;z-index:40;cursor:pointer;}
+  .clickzone.left{left:0;}
+  .clickzone.right{right:0;}
+
+  @media print{
+    html,body{background:#fff;}
+    .viewport{position:static;display:block;background:#fff;}
+    .stage{transform:none!important;box-shadow:none;width:1280px;margin:0;}
+    .slide{position:static!important;display:flex!important;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .slide:last-child{page-break-after:auto;}
+    .counter,.hint,.clickzone{display:none!important;}
+    @page{size:338.67mm 190.5mm;margin:0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="viewport">
+  <div class="stage" id="stage">
+
+    <!-- 1. 표지 -->
+    <section class="slide cover active">
+      <div class="brand">FACTAGORA</div>
+      <div class="tag">Marketing Report</div>
+      <h1>factagora.ai<br>마케팅 진행 현황</h1>
+      <div class="period">2026. 08. 12 &nbsp;–&nbsp; 2026. 08. 19</div>
+      <div class="foot">작성일 2026.08.19 · GA4 / LinkedIn / Reddit / X Ads 데이터 기준</div>
+    </section>
+
+    <!-- 2. 금주 전체 흐름 -->
+    <section class="slide">
+      <div class="eyebrow">Overview</div>
+      <h1 class="title">금주 전체 흐름</h1>
+      <div class="subtitle">GA4 전체 기준 · 8/12–8/19 (직전 8일 8/4–8/11 대비)</div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="num">696</div>
+          <div class="delta up">▲ 87.6%</div>
+          <div class="lbl">활성 사용자</div>
+        </div>
+        <div class="kpi">
+          <div class="num">673</div>
+          <div class="delta up">▲ 84.9%</div>
+          <div class="lbl">신규 사용자</div>
+        </div>
+        <div class="kpi">
+          <div class="num">4건</div>
+          <div class="delta up">▲ 300%</div>
+          <div class="lbl">Sign Up 수</div>
+        </div>
+        <div class="kpi hero">
+          <div class="num">0.57%</div>
+          <div class="delta up">▲ 0.3%p</div>
+          <div class="lbl">전환율 (Sign Up / 활성사용자)</div>
+        </div>
+        <div class="kpi">
+          <div class="num">약 $208</div>
+          <div class="delta up">▲ 76.9%</div>
+          <div class="lbl">총 지출 (전 채널, 환산 기준)</div>
+        </div>
+      </div>
+
+      <table class="data">
+        <tr>
+          <th>채널(GA4 세션 기준)</th><th class="num">이번주</th><th class="num">직전 8일</th><th class="num">증감</th><th>비고</th>
+        </tr>
+        <tr>
+          <td><b>Direct</b></td><td class="num">712</td><td class="num">295</td><td class="num updn up">+141.4%</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><b>Paid Social</b></td><td class="num">173</td><td class="num">289</td><td class="num updn down">-40.1%</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><b>Referral</b></td><td class="num">115</td><td class="num">65</td><td class="num updn up">+76.9%</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><b>Organic Search</b></td><td class="num">30</td><td class="num">18</td><td class="num updn up">+66.7%</td>
+          <td>—</td>
+        </tr>
+      </table>
+
+      <div class="card neutral" style="margin-top:18px;">
+        <h3>이번주 구조 변화</h3>
+        <ul>
+          <li>처음으로 sign_up 4건 발생 — 다만 follow_claim(1건)보다 많아 퍼널 순서가 어색함, 해석 주의 필요</li>
+          <li>Referral 세션 +76.9%, Organic Search +66.7% — 유료 채널 외 유입도 고르게 늘어남</li>
+          <li>평균 참여시간은 2분 31초로 -23.8% — 신규 유입이 늘며 평균 체류가 희석된 것으로 보임(추정)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. 이번주 알게된 것 -->
+    <section class="slide">
+      <div class="eyebrow">Key Takeaways</div>
+      <h1 class="title">이번주 알게된 것</h1>
+      <div class="subtitle">다음주 실행은 이 세 가지에서 나온다</div>
+      <div class="divider"></div>
+
+      <div class="grid3" style="margin-bottom:0;">
+        <div class="card">
+          <div class="sec-label">전환</div>
+          <h3>처음으로 sign_up이 나왔다</h3>
+          <ul>
+            <li>sign_up <b>4건</b> (직전 8일 1건, +300%)</li>
+            <li>그런데 follow_claim은 <b>1건</b>으로 오히려 -86%</li>
+            <li>순서가 어색함 — 이전 방문자의 지연 전환 추정, 확정 아님</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="sec-label">유저 참여</div>
+          <h3>유저는 늘었는데 참여시간은 줄었다</h3>
+          <ul>
+            <li>활성사용자 <b>+87.6%</b>, 신규사용자 <b>+84.9%</b></li>
+            <li>평균 참여시간은 2분 31초로 오히려 <b>-23.8%</b></li>
+            <li>신규 유입이 늘며 평균 체류가 희석된 것으로 보임(추정)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="sec-label">예산 / 집행</div>
+          <h3>Reddit 급개선, X는 예산 소진</h3>
+          <ul>
+            <li>Reddit CTR 1.03%→<b>3.93%</b>, 클릭 13→155건</li>
+            <li>X 광고 2개 모두 <b>Expired</b> — 총예산 ₩200,000 소진 추정</li>
+            <li>LinkedIn은 지출 줄었지만 CTR은 소폭 개선(1.69→1.88%)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-note" style="font-size:14px;color:var(--slate);"><b style="color:var(--navy);">다음주 과제 세 개</b> — Reddit 우수 조합 확장 · LinkedIn 소재 최적화 · follow_claim→sign_up 역전 원인 확인</div>
+    </section>
+
+    <!-- 4. 채널별 비용 분배 -->
+    <section class="slide">
+      <div class="eyebrow">Budget Allocation</div>
+      <h1 class="title">채널별 비용 분배</h1>
+      <div class="subtitle">Reddit / X / LinkedIn Ads 원본 데이터 · 8/12–8/19 누적 (KRW→USD는 ₩1,380/$ 환산 가정)</div>
+
+      <div class="kpi-row n4">
+        <div class="kpi hero"><div class="num">약 $207.5</div><div class="lbl">총 지출 (전 채널)</div></div>
+        <div class="kpi"><div class="num">3개</div><div class="lbl">유료 집행 채널 수</div></div>
+        <div class="kpi"><div class="num">약 $51.9</div><div class="lbl">평균 CPA (지출÷sign up 4건, 대략치)</div></div>
+        <div class="kpi"><div class="num updn up">+76.9%</div><div class="lbl">전주 대비 총 지출 증감</div></div>
+      </div>
+
+      <div class="hbar-wrap" style="margin-bottom:20px;">
+        <div class="hbar-row">
+          <div class="hb-label">X (Twitter)</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:100%;background:var(--indigo);"></div></div>
+          <div class="hb-value">60.4%</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hb-label">LinkedIn</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:50.8%;background:var(--sky);"></div></div>
+          <div class="hb-value">30.7%</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hb-label">Reddit</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:14.7%;background:var(--sky);"></div></div>
+          <div class="hb-value">8.9%</div>
+        </div>
+        <div class="hb-note">막대 = 총 지출 대비 채널별 비중. CPA는 채널별 전환 귀속이 안 돼 전체 지출÷전체 sign up으로 계산한 대략치.</div>
+      </div>
+
+      <table class="data">
+        <tr>
+          <th>채널</th><th class="num">지출</th><th class="num">비중</th><th class="num">CTR</th><th class="num">CPC</th><th>메모</th>
+        </tr>
+        <tr>
+          <td><b>X (Twitter)</b></td><td class="num">₩172,978</td><td class="num">60.4%</td><td class="num">0.367%</td><td class="num">₩236</td><td>광고 2개 모두 Expired, 총예산 소진 추정</td>
+        </tr>
+        <tr>
+          <td><b>LinkedIn</b></td><td class="num">$63.65</td><td class="num">30.7%</td><td class="num">1.88%</td><td class="num">$0.37</td><td>지출 -21.6% · CTR은 +11.2%p 개선</td>
+        </tr>
+        <tr>
+          <td><b>Reddit</b></td><td class="num">$18.53</td><td class="num">8.9%</td><td class="num">3.930%</td><td class="num">$0.12</td><td>8/16 이후 스펜드 사실상 0, 소진 추정</td>
+        </tr>
+        <tr>
+          <td><b>Instagram · 오가닉</b></td><td class="num">₩0 (무료)</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>이번 주 진행상황 확인 필요(자료 요청함)</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- 5. 전환 퍼널 & KPI 전환율 -->
+    <section class="slide">
+      <div class="eyebrow">Conversion</div>
+      <h1 class="title">전환 퍼널 &amp; KPI 전환율</h1>
+      <div class="subtitle">활성사용자 → make_claim → follow_claim → sign_up · 8/12–8/19</div>
+
+      <div class="kpi-row n3">
+        <div class="kpi hero"><div class="num hero">0.57%</div><div class="lbl">전체 전환율 (sign up / 활성사용자)</div></div>
+        <div class="kpi"><div class="num">4건</div><div class="lbl">sign up 수 (직전 8일 1건)</div></div>
+        <div class="kpi"><div class="num">약 $51.9</div><div class="lbl">전환당 비용 (대략치, 채널 귀속 불가)</div></div>
+      </div>
+
+      <div class="funnel">
+        <div class="fstep">
+          <div class="fname">활성 사용자</div>
+          <div class="fnum">696</div>
+          <div class="fpct">전체 100%</div>
+        </div>
+        <div class="farrow">→</div>
+        <div class="fstep">
+          <div class="fname">make_claim</div>
+          <div class="fnum">3</div>
+          <div class="fpct">0.43%</div>
+        </div>
+        <div class="farrow">→</div>
+        <div class="fstep">
+          <div class="fname">follow_claim</div>
+          <div class="fnum">1</div>
+          <div class="fpct">0.14%</div>
+        </div>
+        <div class="farrow">→</div>
+        <div class="fstep win">
+          <div class="fname">sign up</div>
+          <div class="fnum">4</div>
+          <div class="fpct">follow_claim보다 많음</div>
+        </div>
+      </div>
+
+      <div class="card bad">
+        <div style="font-size:13px;color:var(--red);line-height:1.6;"><b>퍼널 순서가 어색함 — 해석 주의.</b> sign_up(4건)이 follow_claim(1건)보다 많음. 8/11 이전에 follow_claim 했던 유저가 이번 주에 뒤늦게 sign_up 했을 가능성이 높아 보이지만 확정은 아님(추정) — 유저ID 기반 여정 분석이 필요하고, 현재는 실시하지 않은 상태.</div>
+      </div>
+    </section>
+
+    <!-- 6. 광고 채널 상세 지표 -->
+    <section class="slide">
+      <div class="eyebrow">Ad Platform Metrics</div>
+      <h1 class="title">광고 채널 상세 지표</h1>
+      <div class="subtitle">Reddit / X / LinkedIn Ads 매니저 원본 데이터 · 8/12–8/19</div>
+
+      <div class="grid3" style="margin-bottom:14px;">
+        <div class="adcard c3">
+          <div class="ad-head">
+            <div class="ad-name">👽 Reddit</div>
+            <span class="status-chip resolved">CTR 최고</span>
+          </div>
+          <div class="ad-metrics">
+            <div class="ad-metric"><div class="am-num">3,944</div><div class="am-lbl">Impressions</div></div>
+            <div class="ad-metric"><div class="am-num">155</div><div class="am-lbl">Clicks</div></div>
+            <div class="ad-metric"><div class="am-num">3.930%</div><div class="am-lbl">CTR</div></div>
+            <div class="ad-metric"><div class="am-num">$18.53</div><div class="am-lbl">Spend</div></div>
+            <div class="ad-metric"><div class="am-num">$0.12</div><div class="am-lbl">CPC</div></div>
+            <div class="ad-metric"><div class="am-num">$4.70</div><div class="am-lbl">eCPM</div></div>
+          </div>
+          <div class="ad-foot">week1-2_channel_test · CTR 1.03%→3.93%로 급개선. 단 8/16 이후 스펜드가 거의 0으로 떨어짐 — 소진/종료 추정.</div>
+        </div>
+
+        <div class="adcard c3">
+          <div class="ad-head">
+            <div class="ad-name">🐦 X (Twitter)</div>
+            <span class="status-chip found">예산 소진 · Expired</span>
+          </div>
+          <div class="ad-metrics">
+            <div class="ad-metric"><div class="am-num">199,498</div><div class="am-lbl">Impressions</div></div>
+            <div class="ad-metric"><div class="am-num">732</div><div class="am-lbl">Link Clicks</div></div>
+            <div class="ad-metric"><div class="am-num">0.367%</div><div class="am-lbl">CTR</div></div>
+            <div class="ad-metric"><div class="am-num">₩172,978</div><div class="am-lbl">Spend</div></div>
+            <div class="ad-metric"><div class="am-num">₩236</div><div class="am-lbl">Cost/Click</div></div>
+            <div class="ad-metric"><div class="am-num">₩867</div><div class="am-lbl">CPM</div></div>
+          </div>
+          <div class="ad-foot">광고 2개 모두 Expired. 총예산 ₩200,000 소진 추정.</div>
+        </div>
+
+        <div class="adcard c3">
+          <div class="ad-head">
+            <div class="ad-name">💼 LinkedIn</div>
+            <span class="status-chip progress">지출 축소</span>
+          </div>
+          <div class="ad-metrics">
+            <div class="ad-metric"><div class="am-num">9,263</div><div class="am-lbl">Impressions</div></div>
+            <div class="ad-metric"><div class="am-num">174</div><div class="am-lbl">Clicks</div></div>
+            <div class="ad-metric"><div class="am-num">1.88%</div><div class="am-lbl">CTR</div></div>
+            <div class="ad-metric"><div class="am-num">$63.65</div><div class="am-lbl">Spend</div></div>
+            <div class="ad-metric"><div class="am-num">$0.37</div><div class="am-lbl">CPC</div></div>
+            <div class="ad-metric"><div class="am-num">$6.87</div><div class="am-lbl">CPM</div></div>
+          </div>
+          <div class="ad-foot">지출·노출 감소했지만 CTR은 1.69%→1.88%로 개선. 소재 2개 중 "AI didn't cause…"가 CTR 2.31%로 더 우수.</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:16px;">
+        <div class="card" style="flex:1;">
+          <div class="sec-label">진행 내역</div>
+          <ul>
+            <li>Reddit 타겟팅 확장 결과 CTR·클릭 큰 폭 개선 확인</li>
+            <li>LinkedIn 소재 2개("Six-figure trade jobs" / "AI didn't cause…")로 분리 운영 시작</li>
+          </ul>
+        </div>
+        <div class="card neutral" style="flex:1;">
+          <div class="sec-label" style="color:var(--indigo);">알게된 점</div>
+          <ul>
+            <li>LinkedIn "AI didn't cause…" 소재가 Website Visits 123건으로 다른 소재(51건) 대비 2배 이상 우수 — 카피 톤이 성과에 영향</li>
+            <li>LinkedIn 잡 시니어리티 상 Entry(57%)가 압도적 — B2B 타겟인데 주니어 비중 과도, 재검토 필요</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 종합 성과 / 유저 지표 -->
+    <section class="slide">
+      <div class="eyebrow">Performance</div>
+      <h1 class="title">factagora.ai 성과 / 유저 지표</h1>
+      <div class="subtitle">8/12–8/19 종합 지표</div>
+
+      <div class="kpi-row n3">
+        <div class="kpi"><div class="num">696</div><div class="lbl">활성 유저 <span style="color:var(--green);font-weight:700;">▲87.6%</span></div></div>
+        <div class="kpi"><div class="num">673</div><div class="lbl">신규 유저 <span style="color:var(--green);font-weight:700;">▲84.9%</span></div></div>
+        <div class="kpi"><div class="num red">2분 31초</div><div class="lbl">평균 참여시간 <span style="color:var(--red);font-weight:700;">▼23.8%</span></div></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>디바이스 분포</h3>
+          <div class="donut-block">
+            <div class="donut" style="background:conic-gradient(var(--indigo) 0% 70.8%, var(--sky) 70.8% 97.4%, #e2e8f0 97.4% 100%);">
+              <div class="donut-hole"><div class="dv">70.8%</div><div class="dl">모바일</div></div>
+            </div>
+            <div class="donut-legend">
+              <div class="legend-item"><span class="legend-dot" style="background:var(--indigo);"></span>모바일 <b>501명</b></div>
+              <div class="legend-item"><span class="legend-dot" style="background:var(--sky);"></span>데스크톱 <b>188명</b></div>
+              <div class="legend-item"><span class="legend-dot" style="background:#e2e8f0;"></span>태블릿 <b>19명</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="card warn">
+          <h3>재방문율 · 이번 주 미산출</h3>
+          <div style="font-size:13px;color:var(--slate);line-height:1.65;">지난 리포트(8/3–8/12)는 세션 2회+ 세그먼트로 12.4% 산출. 이번 주는 시간 관계상 재계산하지 않음 — 필요하면 다음 업데이트에 반영.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 이슈 발견 및 조치 -->
+    <section class="slide">
+      <div class="eyebrow">Issues &amp; Actions</div>
+      <h1 class="title">이슈 발견 및 조치 사항</h1>
+      <div class="subtitle">8/12–8/19 중 발견한 이슈와 대응 현황</div>
+
+      <div class="grid3" style="flex:1;min-height:0;">
+        <div class="issue-card compact">
+          <h3>🐦 X — 예산 소진 · 캠페인 종료</h3>
+          <span class="status-chip found">확인 필요</span>
+          <div class="issue-row"><div class="k">증상</div><div class="v">광고 2개 모두 Expired 상태로 전환됨</div></div>
+          <div class="issue-row"><div class="k">추정</div><div class="v">총예산 ₩200,000 소진으로 캠페인 자동 종료된 것으로 보임</div></div>
+          <div class="issue-row"><div class="k">조치</div><div class="v">신규 캠페인·예산 재설정 검토</div></div>
+        </div>
+
+        <div class="issue-card compact">
+          <h3>👽 Reddit — 성과 큰 폭 개선</h3>
+          <span class="status-chip resolved">확인됨</span>
+          <div class="issue-row"><div class="k">내용</div><div class="v">CTR 1.03%→3.93%, 클릭 13→155건으로 급증</div></div>
+          <div class="issue-row"><div class="k">조치</div><div class="v">이 소재·타겟 조합 확대 검토, 신규 예산 배정 시 우선 고려</div></div>
+        </div>
+
+        <div class="issue-card compact">
+          <h3>💼 LinkedIn — 소재별 성과 격차</h3>
+          <span class="status-chip progress">확인 중</span>
+          <div class="issue-row"><div class="k">증상</div><div class="v">소재 A(51클릭·CTR1.3%) vs 소재 B(123클릭·CTR2.31%) 격차 큼</div></div>
+          <div class="issue-row"><div class="k">조치</div><div class="v">저성과 소재 축소, 우수 소재로 예산 집중 + 신규 변형 테스트</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. 리스크 및 확인 필요 사항 -->
+    <section class="slide">
+      <div class="eyebrow">Risks</div>
+      <h1 class="title">리스크 및 확인 필요 사항</h1>
+      <div class="subtitle">데이터가 보여주는, 아직 원인이 다 밝혀지지 않은 문제들</div>
+
+      <div class="grid4" style="flex:1;grid-template-columns:repeat(3,1fr);">
+        <div class="card bad">
+          <h3>follow_claim 급감</h3>
+          <div style="font-size:13px;color:var(--slate);line-height:1.65;">핵심 액션이 1건(-86%)으로 줄어듦. sign_up 4건은 늘었지만 신규 유입 대비 액션 전환은 오히려 나빠짐 — 원인 불명.</div>
+        </div>
+        <div class="card warn">
+          <h3>Instagram 상태 미확인</h3>
+          <div style="font-size:13px;color:var(--slate);line-height:1.65;">계정 차단 해제 여부, 릴스 게시 지속 여부를 이번 리포트에 반영하지 못함 — 자료 요청함.</div>
+        </div>
+        <div class="card warn">
+          <h3>재방문율 미측정</h3>
+          <div style="font-size:13px;color:var(--slate);line-height:1.65;">이번 주 세션 2회+ 세그먼트 재계산을 하지 않음. 지난주 12.4%에서 변화가 있었는지 다음 업데이트에서 확인 필요.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. 다음 스텝 -->
+    <section class="slide">
+      <div class="eyebrow">Next Steps</div>
+      <h1 class="title">다음 스텝</h1>
+      <div class="subtitle">8/20 이후 우선순위</div>
+
+      <div style="flex:1;">
+        <div class="plan-item">
+          <div class="plan-tag">X(Twitter)</div>
+          <div class="plan-body">
+            <div class="pt">예산 소진 이후 신규 캠페인 준비</div>
+            <div class="pd">총예산 소진으로 광고 종료됨. 신규 예산 설정하고 소재 A/B 테스트 재개</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-tag">Reddit</div>
+          <div class="plan-body">
+            <div class="pt">우수 성과 조합 확장</div>
+            <div class="pd">CTR 3.93%를 만든 타겟팅·소재 조합 확인 후 예산 증액 검토, 8/16 이후 소진 여부 확인</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-tag">LinkedIn</div>
+          <div class="plan-body">
+            <div class="pt">저성과 소재 축소 + 타겟팅 재검토</div>
+            <div class="pd">"AI didn't cause…" 소재로 예산 집중, Entry 시니어리티 편중 문제 타겟팅 조정 검토</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-tag">Instagram</div>
+          <div class="plan-body">
+            <div class="pt">현황 확인</div>
+            <div class="pd">계정 차단 해제 여부, 릴스 게시 지속 여부 확인 후 다음 리포트에 반영</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-tag">제품</div>
+          <div class="plan-body">
+            <div class="pt">follow_claim → sign_up 역전 현상 원인 파악</div>
+            <div class="pd">유저ID 기반으로 실제 여정 확인 — 지연 전환인지, 다른 경로로 sign up이 발생하는지 검증</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-tag">리텐션</div>
+          <div class="plan-body">
+            <div class="pt">재방문율 세그먼트 재계산 + 지난주 도입한 개선책 효과 확인</div>
+            <div class="pd">메일 구독·Make Claim 버튼 개선이 실제 재방문율에 영향을 줬는지 다음 리포트에서 확인</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-note">factagora.ai · Marketing Report · 2026.08.12–08.19</div>
+    </section>
+
+  </div>
+</div>
+
+<div class="counter" id="counter"></div>
+<div class="hint">← → Space PageUp/Down 이동 · F 전체화면 · Esc 해제 · Home/End 처음·끝</div>
+<div class="clickzone left" id="zoneLeft"></div>
+<div class="clickzone right" id="zoneRight"></div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var idx = 0;
+  var stage = document.getElementById('stage');
+  var counter = document.getElementById('counter');
+
+  function render(){
+    slides.forEach(function(s,i){ s.classList.toggle('active', i===idx); });
+    counter.textContent = (idx+1) + ' / ' + total;
+  }
+  function go(n){
+    idx = Math.max(0, Math.min(total-1, n));
+    render();
+  }
+  function next(){ go(idx+1); }
+  function prev(){ go(idx-1); }
+
+  function fitScale(){
+    var s = Math.min(window.innerWidth/1280, window.innerHeight/720);
+    stage.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fitScale);
+  fitScale();
+
+  document.addEventListener('keydown', function(e){
+    switch(e.key){
+      case 'ArrowRight': case 'ArrowDown': case ' ': case 'PageDown':
+        e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+        e.preventDefault(); prev(); break;
+      case 'Home':
+        e.preventDefault(); go(0); break;
+      case 'End':
+        e.preventDefault(); go(total-1); break;
+      case 'f': case 'F':
+        toggleFullscreen(); break;
+      case 'Escape':
+        if(document.fullscreenElement) document.exitFullscreen();
+        break;
+    }
+  });
+
+  function toggleFullscreen(){
+    if(!document.fullscreenElement){
+      document.documentElement.requestFullscreen().catch(function(){});
+    } else {
+      document.exitFullscreen();
+    }
+  }
+
+  document.getElementById('zoneLeft').addEventListener('click', prev);
+  document.getElementById('zoneRight').addEventListener('click', next);
+
+  render();
+})();
+</script>
+</body>
+</html>
