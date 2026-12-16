@@ -395,7 +395,7 @@ footer a{color:var(--pri-ink)}
         <ul>
           <li>기사 먼저 쓰고 시작하기 (해커톤에서 효과 확인)</li>
           <li>짧은 킥오프 → 각자 작업 → 피드백 (앱 데이에서 효과 확인)</li>
-          <li>만드는 세션과 검토 세션 분리</li>
+          <li>만드는 세션과 검토 세션 분리. PR 테스트도 각자 로컬 대신 Claude에 맡김</li>
           <li>지어내지 않고 빈칸으로 두기</li>
           <li>Claude Meetings로 회의록 남기기 (이 페이지도 그 회의록으로 만듦)</li>
         </ul>
@@ -491,7 +491,7 @@ const THU = [
 
 const NEXT = [
  ['해커톤','제품에 넣을 워크플로 순서와 담당 정하기','넷 다 제품 후보. 브랜치끼리 충돌하니 하나씩 넣어야 함','금요일 결정'],
- ['해커톤','로컬 테스트 결과 보고서','회의록 Next steps','발표자 각자 · 금 전'],
+ ['해커톤','PR 테스트: 각자 로컬 대신 Claude가 PR을 받아 테스트','회의록엔 발표자 각자 로컬 테스트 보고서였는데 방식을 바꿈','완료'],
  ['해커톤','맞춤 UI 여부, 실행마다 단계 빼기·더하기','발표 피드백, 미결','정하기'],
  ['해커톤','심사 결과 발표 · 시상','심사 페이지에 심사자 점수 저장 필요','진행자 · 금 09:30'],
  ['워크샵','기사 다듬기 → 개발 테스크 추출','워크샵 할 일','각자'],
@@ -520,7 +520,7 @@ const rows = (id, data) => { $(id).innerHTML = data.map(r => `<tr>${r.map(c => `
 rows('sem', SEM);
 rows('who', WHO);
 
-$('next').innerHTML = `<div class="nx" style="padding-top:0"><span class="label">영역</span><span class="label">할 것</span><span class="label">근거</span><span class="label">담당 · 언제</span></div>` + NEXT.map(([a,w,f,o]) => `<div class="nx"><span class="a">${esc(a)}</span><span class="w">${esc(w)}</span><span class="f">${esc(f)}</span><span class="o">${o==='정하기'?'<span class="badge warn">정하기</span>':esc(o)}</span></div>`).join('');
+$('next').innerHTML = `<div class="nx" style="padding-top:0"><span class="label">영역</span><span class="label">할 것</span><span class="label">근거</span><span class="label">담당 · 언제</span></div>` + NEXT.map(([a,w,f,o]) => `<div class="nx"><span class="a">${esc(a)}</span><span class="w">${esc(w)}</span><span class="f">${esc(f)}</span><span class="o">${o==='정하기'?'<span class="badge warn">정하기</span>':o==='완료'?'<span class="badge ok">완료</span>':esc(o)}</span></div>`).join('');
 }
 </script>
 </body>
