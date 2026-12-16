@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제주 워케이션 회고</title>
+<meta name="claude:search" content="팀 워케이션 닷새 동안 한 일을 한 페이지에 모은 주간회고 자료. 날짜별 일정, 거꾸로 일하기 워크샵, 워크플로우 해커톤과 심사 결과, AI 연구자 세미나, 예측 앱 고도화, 팀워크 데이를 요약하고 마지막에 이어서 할 일을 담당자와 함께 정리했다. 얇은 선 그리드 위 카드와 표로 구성된 회고 보드, 스프린트 리뷰 문서와 비슷하다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Geist+Pixel&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#020817);--ink:light-dark(#0a1a30,#e8edf5);--mut:light-dark(#64748b,#94a3b8);
+--line:light-dark(#e2e8f0,#1e293b);--soft:light-dark(#f1f5f9,#0b1424);--pri:#3b8fe8;--pri-ink:light-dark(#1d6fc8,#7db8f5);
+--tint:light-dark(rgba(59,143,232,.12),rgba(59,143,232,.18));--tint-line:light-dark(rgba(59,143,232,.35),rgba(59,143,232,.45));
+--ok:light-dark(#15803d,#4ade80);--ok-bg:light-dark(#f0fdf4,rgba(21,128,61,.18));--warn:light-dark(#b45309,#fbbf24);--warn-bg:light-dark(#fffbeb,rgba(180,83,9,.18));
+--bad:light-dark(#b91c1c,#f87171);--bad-bg:light-dark(#fef2f2,rgba(185,28,28,.18));
+--sans:Geist,"Pretendard Variable",Pretendard,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--px:"Geist Pixel","Geist Mono",monospace;--max:1240px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font:14px var(--mono)}
+a{color:inherit}p{margin:0}
+h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.025em}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.05}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1}
+h3{font-size:17px;font-weight:500;letter-spacing:-.01em;margin:10px 0 8px}
+.label{font:500 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--mut)}
+.mut{color:var(--mut)}
+.rail{max-width:var(--max);margin:0 auto;border-inline:1px solid var(--line);position:relative}
+section,footer{border-top:1px solid var(--line)}
+.pad{padding:clamp(40px,6vw,72px) clamp(16px,4vw,48px)}
+.rail::before,.rail::after{content:"";position:absolute;top:-3px;width:5px;height:5px;background:var(--ink)}
+.rail::before{left:-3px}.rail::after{right:-3px}
+header{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+header .rail{display:flex;align-items:stretch;height:56px}
+header .rail::before,header .rail::after{display:none}
+header .cell{display:flex;align-items:center;padding:0 16px;border-right:1px solid var(--line);font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--mut);text-decoration:none;white-space:nowrap}
+header .logo{color:var(--ink);font:600 15px var(--sans);letter-spacing:-.01em;text-transform:none;gap:8px}
+header .logo i{display:block;width:10px;height:10px;background:var(--pri)}
+header nav{display:flex;flex:1;overflow-x:auto}
+header nav a:hover,header nav a:focus-visible{color:var(--ink);background:var(--soft);outline:none}
+header .cta{margin-left:auto;background:var(--pri);color:#fff;border-right:0}
+header .cta:hover{background:#2f7fd6}
+@media(max-width:900px){header nav{display:none}}
+/* 히어로 */
+.hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.hero .copy{padding:clamp(40px,6vw,72px) clamp(16px,4vw,48px);display:flex;flex-direction:column;gap:20px;justify-content:center}
+.hero .lead{font-size:17px;max-width:46ch;color:var(--mut)}
+.hero .lead b{color:var(--ink);font-weight:400}
+.hero h1 em{font-style:normal;color:var(--pri-ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:4px}
+.facts div{padding:12px 14px;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0}
+.facts b{display:block;font:400 22px/1.2 var(--px);margin-top:4px}
+.stage{border-left:1px solid var(--line);padding:clamp(20px,3.5vw,44px);background-color:var(--soft);
+ background-image:radial-gradient(circle,light-dark(#cbd5e1,#243045) 1px,transparent 1.2px);background-size:16px 16px;display:grid;align-content:center}
+.win{background:var(--bg);border:1px solid var(--line);border-radius:4px}
+.win .bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--soft)}
+.badge{display:inline-block;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:4px;background:var(--tint);border:1px solid var(--tint-line);color:var(--pri-ink);white-space:nowrap}
+.badge.ok{background:var(--ok-bg);border-color:transparent;color:var(--ok)}
+.badge.warn{background:var(--warn-bg);border-color:transparent;color:var(--warn)}
+.badge.mut{background:var(--soft);border-color:var(--line);color:var(--mut)}
+.win .path{font:13px var(--mono);color:var(--mut)}
+.wk{list-style:none;margin:0;padding:0}
+.wk li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--line);min-height:62px}
+.wk li:last-child{border-bottom:0}
+.wk .d{font:400 20px var(--px);color:var(--mut);text-align:center;align-self:stretch;display:grid;place-items:center;border-right:1px solid var(--line);line-height:1.1}
+.wk .d small{display:block;font:500 11px var(--mono);letter-spacing:.1em}
+.wk .t{padding:10px 14px}
+.wk .t b{display:block;font-weight:500;line-height:1.3}
+.wk .t span{font-size:14px;color:var(--mut)}
+.wk .s{padding:0 14px}
+.wk li.done .d{color:var(--pri-ink)}
+.wk li.next{background:light-dark(rgba(59,143,232,.05),rgba(59,143,232,.08))}
+.wk a{text-decoration:none}.wk a:hover b{color:var(--pri-ink)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.stage{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:520px){.wk li{grid-template-columns:52px minmax(0,1fr)}.wk .s{grid-column:2;padding:0 14px 10px}.facts{grid-template-columns:minmax(0,1fr)}.facts div{border-left:0;border-top:1px solid var(--line)}.facts div:first-child{border-top:0}}
+/* 섹션 머리 */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 48px;align-items:end;margin-bottom:32px}
+.head p{color:var(--mut);max-width:58ch}
+.head p b{color:var(--ink);font-weight:400}
+@media(max-width:800px){.head{grid-template-columns:minmax(0,1fr)}}
+/* 일정 */
+.tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tl>li{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.1fr);gap:8px 28px;padding:20px 0;border-bottom:1px solid var(--line)}
+.tl .dt{font:400 26px/1 var(--px);color:var(--pri-ink)}
+.tl .dw{font:500 12px var(--mono);letter-spacing:.1em;color:var(--mut);margin-top:6px;text-transform:uppercase}
+.tl .w{font-weight:500;font-size:17px}
+.tl .y{color:var(--mut);font-size:15px;margin-top:4px}
+.tl ul{margin:0;padding-left:1.1em;color:var(--mut);font-size:15px}
+.tl ul li{margin:3px 0}
+.tl li.plan .dt{color:var(--mut)}
+@media(max-width:860px){.tl>li{grid-template-columns:90px minmax(0,1fr)}.tl>li>ul{grid-column:2}}
+/* 격자 */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid>div{background:var(--bg);padding:24px}
+.grid ol,.grid ul{margin:0;padding-left:1.15em;color:var(--mut)}
+.grid li{margin:6px 0}
+.grid li b{color:var(--ink);font-weight:500}
+.wide{grid-column:1/-1}
+@media(max-width:900px){.grid,.grid.two{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-block;font:500 12px var(--sans);padding:1px 7px;border-radius:4px;margin-right:6px;vertical-align:1px}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.warn{background:var(--warn-bg);color:var(--warn)}.pill.bad{background:var(--bad-bg);color:var(--bad)}.pill.new{background:var(--tint);color:var(--pri-ink)}
+/* 점수 막대 */
+.rank{border-top:1px solid var(--line)}
+.rk{display:grid;grid-template-columns:48px minmax(0,1.1fr) minmax(0,1.6fr) 64px;gap:8px 20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.rk .n{font:400 28px var(--px);color:var(--pri-ink);text-align:center}
+.rk .who b{font-weight:500;display:block}
+.rk .who span{font-size:14px;color:var(--mut)}
+.rk .who a{color:var(--pri-ink)}
+.bars{display:flex;height:14px;border-radius:2px;overflow:hidden;background:var(--soft)}
+.bars i{display:block;height:100%}
+.bars .u{background:var(--pri)}.bars .v{background:light-dark(#93c5fd,#1e4f86)}
+.rk .why{grid-column:2/-1;font-size:14px;color:var(--mut)}
+.rk .tot{font:400 28px var(--px);text-align:right}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:0}
+@media(max-width:700px){.rk{grid-template-columns:40px minmax(0,1fr) 52px}.rk .bars{grid-column:2/-1;grid-row:2}.rk .tot{grid-row:1;grid-column:3}.rk .why{grid-column:1/-1}}
+/* 표 */
+table{border-collapse:collapse;width:100%;border-top:1px solid var(--line)}
+th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+td{color:var(--mut)}td:first-child{color:var(--ink);font-weight:500}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+/* 회고 */
+.next{border-top:1px solid var(--line)}
+.nx{display:grid;grid-template-columns:120px minmax(0,1.4fr) minmax(0,1fr) 130px;gap:6px 20px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.nx .a{font:500 12px var(--mono);letter-spacing:.08em;color:var(--mut);text-transform:uppercase;padding-top:3px}
+.nx .w{font-weight:500}
+.nx .f{font-size:14px;color:var(--mut)}
+.nx .o{font-size:14px}
+@media(max-width:800px){.nx{grid-template-columns:minmax(0,1fr) auto}.nx .a{grid-column:1/-1}.nx .f{grid-column:1/-1}.nx .o{grid-row:2;grid-column:2;text-align:right}}
+.blank{border:1px dashed var(--line);border-radius:4px;padding:14px;color:var(--mut);font-size:14px;margin-top:10px;min-height:56px}
+footer .pad{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;font-size:14px;color:var(--mut)}
+footer a{color:var(--pri-ink)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="rail">
+    <span class="cell logo"><i></i>Factagora</span>
+    <nav aria-label="바로가기">
+      <a class="cell" href="#schedule">일정</a><a class="cell" href="#workshop">워크샵</a><a class="cell" href="#hackathon">해커톤</a><a class="cell" href="#seminar">세미나</a><a class="cell" href="#app">예측 앱</a><a class="cell" href="#thu">목요일</a>
+    </nav>
+    <a class="cell cta" href="#retro">회고</a>
+  </div>
+</header>
+
+<div class="rail">
+  <div class="hero">
+    <div class="copy">
+      <span class="label">Jeju workcation · Weekly retro 12.18</span>
+      <h1>닷새 동안 만든 것과 <em>이어서 할 것</em></h1>
+      <p class="lead"><b>기사를 먼저 쓰고, 혼자 만들고, 같이 고쳤어요.</b> 워크샵에서 정한 방식을 해커톤에 바로 썼고, 수요일엔 예측 앱을 하루 만에 데모까지 갔어요. 맨 아래에 금요일에 정할 것을 모았어요.</p>
+      <div class="facts">
+        <div><span class="label">Period</span><b>12.14–18</b></div>
+        <div><span class="label">Hackathon</span><b>4 PRs</b></div>
+        <div><span class="label">App day</span><b>1 DEMO</b></div>
+      </div>
+      <p class="note" style="margin-top:0">자료: 노션 회의록(12/14–16), <a href="https://claude.ai/artifact/GcEj5hTMb3pYtE9noTZskC">해커톤 페이지</a>, <a href="https://claude.ai/artifact/QjEbbftpP7r5im5Rrvg8CV">해커톤 심사</a>, <a href="https://claude.ai/artifact/Qf4kcpVKevxtBvsfkUomTy">일정표</a></p>
+    </div>
+    <div class="stage">
+      <div class="win">
+        <div class="bar"><span class="badge">Week</span><span class="path">소노캄 제주 · 7명</span></div>
+        <ol class="wk" id="wk"></ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="schedule">
+  <div class="rail pad">
+    <div class="head">
+      <div><span class="label">Schedule</span><h2 style="margin-top:10px">전체 진행 일정</h2></div>
+      <p><b>월~수는 일, 목은 팀, 금은 정리.</b> 날짜마다 실제로 한 것과 결과물을 적었어요. 목·금은 아직 예정이에요.</p>
+    </div>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<section id="workshop">
+  <div class="rail pad">
+    <div class="head">
+      <div><span class="label">12.15 TUE · 10:00</span><h2 style="margin-top:10px">거꾸로 일하기 워크샵</h2></div>
+      <p><b>기능보다 고객을 먼저 정하니 질문이 분명해졌어요.</b> 대표님 진행으로 아마존식 출시 기사(PR)와 FAQ를 각자 쓰고, 조용히 읽은 뒤 고객 입장에서 질문하는 리뷰를 했어요.</p>
+    </div>
+    <div class="grid">
+      <div>
+        <span class="label">How</span>
+        <h3>진행 순서</h3>
+        <ol>
+          <li><b>소개</b>. 고객, 문제와 기회, 핵심 이익부터. 제목·부제·요약·문제·해결·인용문 템플릿</li>
+          <li><b>작성 약 50분</b>. 보안, TCKG 워크플로우, 파서 성능, 데이터 파이프라인 등 각자 주제</li>
+          <li><b>상호 피드백</b>. "좋아요" 대신 숫자의 근거, 해결 방식, 필요 시점을 묻기</li>
+          <li><b>다듬기 → 테스크 추출</b>. 12시까지</li>
+        </ol>
+      </div>
+      <div>
+        <span class="label">Decided</span>
+        <h3>정한 것</h3>
+        <ul>
+          <li><span class="pill ok">결정</span>기사는 한 번 쓰고 계속 고쳐 가는 초안으로 둔다. 전체를 다시 쓰지 않고 중간중간 짧게 수정</li>
+          <li><span class="pill ok">결정</span>오후 해커톤도 "코드보다 기사 먼저" 규칙으로 진행</li>
+          <li><span class="pill bad">미결</span>정기 점검 주기, 제품별 종료 조건</li>
+        </ul>
+      </div>
+      <div>
+        <span class="label">Learned</span>
+        <h3>나온 이야기</h3>
+        <ul>
+          <li>기사 문구를 PR·고객 응대에 그대로 쓸 수 있겠다</li>
+          <li>AI에 맡기기보다 직접 쓰는 연습이 중요하다</li>
+          <li>같은 제품을 "세법 라이브러리", "팩타고라 택스"로 달리 불러 헷갈린다</li>
+          <li>우리 쪽 원인과 고객 쪽 원인을 섞어 쓰는 게 흔한 실수</li>
+          <li>작성·피드백 시간이 짧았다</li>
+        </ul>
+      </div>
+      <div class="wide">
+        <span class="label">Carry over</span>
+        <h3>남은 할 일</h3>
+        <ul>
+          <li><b>각자</b>: 피드백 반영한 기사를 제품별 PR/FAQ DB에 정리하고, 요구사항에서 개발 테스크 뽑기</li>
+          <li><b>담당 미정</b>: 기사에 숫자 목표와 종료 조건 넣기. 예: 계약 의향 CPA 펌 수, 실제 구매 수</li>
+          <li><b>담당 미정</b>: 기사·홈페이지의 제품 이름과 용어 통일</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hackathon">
+  <div class="rail pad">
+    <div class="head">
+      <div><span class="label">12.15 TUE · 14:00–18:50</span><h2 style="margin-top:10px">워크플로우 해커톤 · 심사</h2></div>
+      <p><b>4명이 세법 카드를 하나씩 뽑아 4시간 반 만에 draft PR 4개를 냈어요.</b> 네 개 모두 18:00 전에 제출했고 테스트·타입 체크를 통과했어요. 넷 다 제품 후보이고 데모·피칭에도 쓸 수 있어요.</p>
+    </div>
+    <span class="label">Claude judging · 12/15 18:00 기준 · 쓸모 50 + 새로움 50</span>
+    <div class="rank" id="rank" style="margin-top:12px"></div>
+    <div class="legend"><span><i style="background:var(--pri)"></i>쓸모</span><span><i style="background:light-dark(#93c5fd,#1e4f86)"></i>새로움</span></div>
+    <p class="note">이 점수는 Claude 심사예요. 심사자 점수는 <a href="https://claude.ai/artifact/QjEbbftpP7r5im5Rrvg8CV">심사 페이지</a>에 아직 저장된 게 없어요. 최종 순위와 시상(배민 상품권)은 금요일 회고에서 발표해요. 교육비 PR은 심사 진행자(자원)가 낸 PR이에요.</p>
+    <div class="grid" style="margin-top:28px">
+      <div>
+        <span class="label">Worked</span>
+        <h3>잘된 것</h3>
+        <ul>
+          <li>오전 워크샵 규칙(PR/FAQ 먼저)을 오후에 그대로 씀</li>
+          <li>숫자·조항을 지어내지 않고 빈칸으로 두는 규칙을 네 PR 모두 지킴</li>
+          <li>만드는 세션과 검토하는 세션을 나눔</li>
+          <li>민지 PR의 줄별 확인·깃발 기능이 호평. 깃발에 빨강 같은 색을 쓰자는 제안</li>
+        </ul>
+      </div>
+      <div>
+        <span class="label">Watch out</span>
+        <h3>부족했던 것</h3>
+        <ul>
+          <li>네 브랜치를 합치면 충돌. 같은 파일 끝에 덧붙이는 구조라 피할 수 없었음</li>
+          <li>교육비는 화면이 엔진이 아닌 고정 데모</li>
+          <li>임대 샘플 B는 5분 상한에 걸려 실패</li>
+          <li>은퇴계좌 A 메일의 가산세율 안내 오류 미수정</li>
+          <li>주식보상 표 검토 내용이 저장 안 됨</li>
+        </ul>
+      </div>
+      <div>
+        <span class="label">Open</span>
+        <h3>결정과 미결</h3>
+        <ul>
+          <li><span class="pill ok">결정</span>UI 언어는 당분간 한국인 고객이 많은 미국 회계법인 기준(잠정)</li>
+          <li><span class="pill ok">결정</span>미팅 초대에 문서 링크와 분명한 제목·설명 넣기</li>
+          <li><span class="pill bad">미결</span>워크플로마다 맞춤 UI를 둘지</li>
+          <li><span class="pill new">제안</span>모두 고객 메일로 끝나니, 실행마다 단계를 빼거나 더할 수 있게</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="seminar">
+  <div class="rail pad">
+    <div class="head">
+      <div><span class="label">12.15 TUE · 19:00</span><h2 style="margin-top:10px">AI 연구자 세미나</h2></div>
+      <p><b>"유연하지만 불투명한 신경망과, 해석은 되지만 경직된 이론을 어떻게 서로 보완하게 할까."</b> 런던의 AI 연구자 Nick Oh님이 의사결정 연구 4편과 본인 논문 <i>Small Foundation Models of Human Cognition and Behaviour</i>를 팩타고라의 LLM과 시간 지식 그래프(TCKG) 관계에 비춰 설명했어요.</p>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>연구에서 한 것</th><th>핵심</th><th>팩타고라에 옮기면</th></tr></thead>
+        <tbody id="sem"></tbody>
+      </table>
+    </div>
+    <div class="grid two" style="margin-top:28px">
+      <div>
+        <span class="label">Q&amp;A</span>
+        <h3>대표님 질문</h3>
+        <ul>
+          <li>스타트업이라 합성 데이터를 안고 갈 수밖에 없는데, TCKG로 그 약점을 어떻게 보완할지</li>
+          <li>예측은 정확도 숫자보다 이해관계자가 "만족하는" 근거 제시가 중요한데, 참고할 연구가 있는지</li>
+          <li>답: 예측값만이 아니라 신뢰도까지 함께 주는 판정 모델을 TCKG 중간 단계에 두면 빠르게 참·거짓을 가를 수 있다는 의견 <span class="mut">(모델명은 녹취가 불분명해 뺐어요)</span></li>
+        </ul>
+      </div>
+      <div>
+        <span class="label">Takeaway</span>
+        <h3>정리</h3>
+        <ul>
+          <li>"어렵다"는 반응이 많았어요. 내용은 깊었지만 바로 쓸 한두 개를 골라야 의미가 있어요</li>
+          <li>당장 해 볼 만한 건 <b>그래프 답과 LLM 답이 엇갈리는 사례를 모아 온톨로지 빈틈 찾기</b>예요. 추가 학습 없이 지금 데이터로 할 수 있어요 <span class="mut">(Claude 의견)</span></li>
+          <li>발표 자료: Slack #00_general 12/15 20:17</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="app">
+  <div class="rail pad">
+    <div class="head">
+      <div><span class="label">12.16 WED · App day</span><h2 style="margin-top:10px">예측 앱 고도화</h2></div>
+      <p><b>오전 기획, 점심 뒤 리뷰, 오후 개발, 저녁 데모.</b> 홈이 생각보다 커서 영역을 나눠 맡았어요. 짧은 킥오프 → 각자 작업 → 피드백 방식이 중복을 줄여 좋았다는 데 다들 공감했어요.</p>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>담당</th><th>맡은 영역</th><th>데모에서 보인 것</th></tr></thead>
+        <tbody id="who"></tbody>
+      </table>
+    </div>
+    <div class="grid" style="margin-top:28px">
+      <div>
+        <span class="label">Decided</span>
+        <h3>정한 것</h3>
+        <ul>
+          <li><span class="pill ok">결정</span>유료는 근거를 추가할 때가 아니라, 결과 전에 "최선의 예측"을 미리 볼 때 결제</li>
+          <li><span class="pill ok">결정</span>전문 에이전트는 이번 베타의 셀링 포인트가 아님. "남보다 빠르게", "정확한 예측"이 유료 포인트</li>
+          <li><span class="pill ok">결정</span>로그인은 모든 진입점에서 같은 팝업으로 통일</li>
+          <li><span class="pill ok">결정</span>검색은 가장 낮은 우선순위. 백엔드 요청은 직접 하지 말고 GitHub 이슈로</li>
+        </ul>
+      </div>
+      <div>
+        <span class="label">Feedback</span>
+        <h3>데모 피드백</h3>
+        <ul>
+          <li>상세 화면이 비어 보임. 카드 이미지를 상세에도</li>
+          <li>결과보다 몇 명이, 누가 투표했는지가 먼저 보이게. 누가 어디에 투표했는지는 내가 투표한 뒤에만</li>
+          <li>"보드와 근거" 영역의 숫자는 빼거나 블러</li>
+          <li>안 투표한 친구에게만 독촉 알림</li>
+          <li>전체 디자인이 "AI가 만든 앱" 같다는 의견. 캐릭터 동화풍, 베이지·그린 제안</li>
+        </ul>
+      </div>
+      <div>
+        <span class="label">Open</span>
+        <h3>아직 못 정한 것</h3>
+        <ul>
+          <li><span class="pill bad">미결</span>서비스 이름과 캐릭터 이름(한 번에 정하기로)</li>
+          <li><span class="pill bad">미결</span>사행성 우려로 19세 이상 제한이 필요한지</li>
+          <li><span class="pill bad">미결</span>비로그인 투표·점수 처리</li>
+          <li><span class="pill bad">미결</span>배포 시점과 무료로 볼 수 있는 범위</li>
+          <li><span class="pill bad">미결</span>990원 "내가 찾은 근거" 기능 삭제 또는 대체</li>
+        </ul>
+      </div>
+      <div class="wide">
+        <span class="label">Note</span>
+        <p class="mut" style="margin-top:8px">이날은 기사(PR/FAQ) 없이 방향이 정해진 상태에서 시작했어요. 상종님이 "백워드 논의가 있었냐"고 물었고 답은 "없었다"였어요. 화요일에 배운 방식을 수요일에 안 쓴 셈이라 회고 때 짚을 만해요. Figma 파일 통합은 권한 문제로 막혀 각자 위치를 DM으로 모으기로 했어요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="thu">
+  <div class="rail pad">
+    <div class="head">
+      <div><span class="label">12.17 THU · Team day</span><h2 style="margin-top:10px">목요일: 팀워크 다지기</h2></div>
+      <p><b>일은 쉬고 다 같이 움직이는 날이에요.</b> 이 페이지를 만든 시점(수요일 밤)엔 아직 안 갔어요. 다녀와서 아래 칸을 채우거나 회고 때 말로 해요.</p>
+    </div>
+    <ol class="tl" id="thuTl"></ol>
+    <span class="label" style="display:block;margin-top:24px">After · 회고 때 채우기</span>
+    <div class="grid two" style="margin-top:10px">
+      <div><h3 style="margin-top:0">기억에 남는 순간</h3><div class="blank">사격장 최고 점수, 아이스링크 vs 카페 팀 후기 등</div></div>
+      <div><h3 style="margin-top:0">다음 팀 데이에 바꿀 것</h3><div class="blank">이동 시간, 일정 밀도, 예산 등</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="retro">
+  <div class="rail pad">
+    <div class="head">
+      <div><span class="label">12.18 FRI · 09:30</span><h2 style="margin-top:10px">회고 · 이어서 할 것</h2></div>
+      <p><b>회의록의 할 일과 미결을 모아 Claude가 초안을 잡았어요.</b> 담당이 회의록에 없으면 "정하기"로 뒀어요. 금요일에 순서와 담당을 확정해요.</p>
+    </div>
+    <div class="grid" style="margin-bottom:32px">
+      <div>
+        <span class="label">Keep</span>
+        <h3>이어갈 것</h3>
+        <ul>
+          <li>기사 먼저 쓰고 시작하기 (해커톤에서 효과 확인)</li>
+          <li>짧은 킥오프 → 각자 작업 → 피드백 (앱 데이에서 효과 확인)</li>
+          <li>만드는 세션과 검토 세션 분리</li>
+          <li>지어내지 않고 빈칸으로 두기</li>
+        </ul>
+      </div>
+      <div>
+        <span class="label">Problem</span>
+        <h3>아쉬운 것</h3>
+        <ul>
+          <li>앱 데이에는 기사 없이 바로 시작</li>
+          <li>해커톤 브랜치끼리 충돌, 합칠 계획이 없음</li>
+          <li>워크샵 작성·피드백 시간 부족</li>
+          <li>Figma 권한, 세미나 공간 울림 같은 준비 문제</li>
+        </ul>
+      </div>
+      <div>
+        <span class="label">Try</span>
+        <h3>바꿔 볼 것</h3>
+        <ul>
+          <li>새 기능은 반쪽짜리라도 PR/FAQ 한 장부터</li>
+          <li>기사에 종료 조건 숫자 하나 필수</li>
+          <li>미팅 초대에 문서 링크</li>
+          <li>Figma 팀 프로젝트 하나로 통일</li>
+        </ul>
+      </div>
+    </div>
+    <div class="next" id="next"></div>
+    <p class="note">Claude 의견: 해커톤 4개를 한꺼번에 제품에 넣으려 하면 또 충돌로 멈춰요. 검산이 끝난 주식보상(1위)부터 하나만 main에 넣고, 나머지는 그 구조에 맞춰 순서대로 올리는 걸 추천해요. 교육비(자원)는 엔진 연결 전이라 마지막이 맞아요.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="rail pad">
+    <span class="label">Factagora · Jeju 2026</span>
+    <a href="https://claude.ai/artifact/Qf4kcpVKevxtBvsfkUomTy">워케이션 일정표</a>
+    <a href="https://claude.ai/artifact/GcEj5hTMb3pYtE9noTZskC">해커톤 페이지</a>
+    <a href="https://claude.ai/artifact/QjEbbftpP7r5im5Rrvg8CV">해커톤 심사</a>
+    <span>노션: 2026 제주 워케이션 마일스톤</span>
+  </div>
+</footer>
+
+<script>
+{
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const PR = 'https://github.com/factagora/factagora-website/pull/';
+
+const WEEK = [
+ ['14','MON','킥오프 · 에이전트 세팅','마시멜로 챌린지, 업무 에이전트 만들기','ok','완료','#schedule'],
+ ['15','TUE','워크샵 · 해커톤 · 세미나','PR/FAQ 작성 → draft PR 4개 → 연구자 세미나','ok','완료','#hackathon'],
+ ['16','WED','예측 앱 데이','역할 나눠 개발, 저녁 데모','ok','완료','#app'],
+ ['17','THU','팀워크 다지기','서귀포 · 사격장 · 아이스링크 · 마켓','mut','예정','#thu'],
+ ['18','FRI','회고 · 시상','해커톤 시상, 제품에 넣을 것 정하기','warn','이 페이지','#retro']
+];
+
+const TL = [
+ ['12.14','Mon','도착 · 킥오프 · 에이전트 세팅','마시멜로 챌린지로 시작해 대표님 진행으로 app.factagora.com 새 조직에 에이전트를 세팅하고, 각자 자동화하고 싶은 업무 하나를 에이전트로 만들었어요.',['저녁 흑돼지, 장보기','Randy님 Claude 환경 설정 스크립트 공유 (Slack)'],''],
+ ['12.15','Tue','거꾸로 일하기 · 해커톤 · 세미나','오전에 출시 기사 쓰는 법을 배우고, 오후에 그 방식으로 세법 워크플로우를 만들었어요. 저녁엔 런던 연구자 세미나.',['워크샵 10:00–12:00, 각자 PR/FAQ','해커톤 14:00–18:50, draft PR 4개, 발표 4명','세미나 19:00, Small Foundation Models'],''],
+ ['12.16','Wed','미래 예측 AI 앱 데이','홈 화면 개선 범위를 나눠 맡고, 점심 뒤 화면 리뷰, 오후 개발, 저녁 데모까지 하루에 끝냈어요.',['오전 기획 · 역할 분담','점심 뒤 화면 리뷰 · 유료 기능 논의','19:00 베타 앱 데모'],''],
+ ['12.17','Thu','자유시간 · 팀 데이','서귀포에서 다 같이 움직여요.',['사격장 → 아이스링크 또는 카페 → 크리스마스 마켓'],'plan'],
+ ['12.18','Fri','회고 · 온라인 합류 · 귀가','이 페이지로 회고하고 해커톤 시상. 지유님·민하님이 온라인으로 합류해 결과물을 공유받아요.',['09:30 회고 · 시상','10:30 온라인 합류(미정)','17:00 BX8408 김포행'],'plan']
+];
+
+const RANK = [
+ ['민지','주식보상','558',38,42,'샘플 정답값과 일치, 리뷰어 2회 통과. 세무사가 표에서 줄마다 확인·깃발을 달고 그걸로 메일을 다시 쓰는 방식이 가장 새로움. 검토 저장 안 되는 건 감점.'],
+ ['하늘','은퇴계좌 인출','557',37,35,'계산 검산 완료, 고객만 골라 시작, 다음 마감 30일 전 알림. 10% 대상 고객에게 25% 금액을 안내하는 메일 문제 미수정.'],
+ ['지원','임대 부동산','553',34,30,'실측 기록이 가장 성실. 샘플 B가 5분 상한에 걸려 두 번 실패했고 메일 수정 뒤 재실행 안 함.'],
+ ['자원','교육비 혜택','554',18,38,'서류 중심 진행 화면은 새로움. 하지만 화면이 엔진이 아닌 고정 데모이고 템플릿은 한 번도 안 돌려 봄.']
+];
+
+const SEM = [
+ ['이론으로 합성 데이터를 만들어 먼저 학습, 적은 실제 데이터로 미세 조정 (Bourgin)','데이터가 부족하면 이론이 대신 데이터를 만든다','TCKG로 정답이 확정된 질문을 대량 생성 → 1차 학습, 전문가 라벨로 2차 조정'],
+ ['이론의 고정 함수를 작은 신경망으로 하나씩 바꿔 가며 성능 측정 (Peterson)','제약을 하나 풀 때마다 어디가 틀렸는지 보인다','규칙 기반 → 그래프 틀 + LLM 내용 → 관계 제거 → 그래프 없이, 단계별로 비교'],
+ ['큰 신경망과 해석 가능한 모델이 가장 크게 엇갈리는 사례로 새 특징을 찾음 (도덕 딜레마, 4목)','"과학적 후회 최소화". 해석 모델이 신경망 정확도까지 따라감','그래프 판정과 LLM 판정이 반복해서 엇갈리는 유형 = 온톨로지가 아직 표현 못 하는 사실'],
+ ['70B 모델 대신 0.6B~14B 모델 14개로 같은 실험 재현 (본인 논문)','본 적 있는 실험은 작은 모델도 70B만큼. 처음 보는 실험에서만 크기가 효과','기존 고객 문서 유형은 작은 모델로 충분, 새 도메인·새 고객에만 큰 모델'],
+ ['입력을 지시·자극·선택·피드백 4채널로 나눠 하나씩 지워 봄','지웠는데 성능이 그대로면 모델이 그 정보를 안 쓰는 것','기준 날짜, 근거 문장을 하나씩 지워 모델이 기대대로 쓰는지 확인']
+];
+
+const WHO = [
+ ['하늘','홈 피드 · 카드 개편','이미지 생성 카드(카테고리, 이미지, 버튼, 투표 현황), 인물 카드는 간결하게'],
+ ['민지','로그인 · 마이페이지','SNS 로그인, 약관 뒤 추천 닉네임("운 좋은 카피바라"), 관심사 선택, 내 예측·내 질문·친구판'],
+ ['지원','예측 상세 화면','현재 결과를 먼저 크게, 보도·근거는 일단 숨김, 친구에게 묻기(카카오톡·링크·메시지)'],
+ ['자원','캐릭터 대화 · 판 만들기','추천 질문으로 판을 구체화, 결과 없는 질문만 "지켜보기"로. 개선 화면은 앱 미적용이라 Figma로 시연'],
+ ['대표님','예측 함수 · 백엔드','코어 예측 함수 고도화(제보 반영), 프론트 요청은 GitHub 이슈로 받음']
+];
+
+const THU = [
+ ['10:30','Depart','숙소 출발 → 서귀포','차 1대로 다 같이, 약 50분',[],'plan'],
+ ['12:45','Shoot','실탄 사격장','신분증 필수',[],'plan'],
+ ['14:40','Split','아이스링크 팀 / 카페 팀','브랭섬홀아시아 15:00–17:00, 카페는 원앤온리',[],'plan'],
+ ['17:30','Market','바이나흐튼 크리스마스 마켓','다 같이 합류, 저녁은 안덕·중문',[],'plan']
+];
+
+const NEXT = [
+ ['해커톤','제품에 넣을 워크플로 순서와 담당 정하기','넷 다 제품 후보. 브랜치끼리 충돌하니 하나씩 넣어야 함','금요일 결정'],
+ ['해커톤','로컬 테스트 결과 보고서','회의록 Next steps','발표자 각자 · 금 전'],
+ ['해커톤','맞춤 UI 여부, 실행마다 단계 빼기·더하기','발표 피드백, 미결','정하기'],
+ ['해커톤','심사 결과 발표 · 시상','심사 페이지에 심사자 점수 저장 필요','진행자 · 금 09:30'],
+ ['워크샵','기사 다듬기 → 개발 테스크 추출','워크샵 할 일','각자'],
+ ['워크샵','기사에 숫자 목표·종료 조건, 제품명 통일','"세법 라이브러리" vs "팩타고라 택스"','정하기'],
+ ['세미나','그래프 vs LLM 판정 불일치 사례 모으기 실험','Claude 제안. 추가 학습 없이 가능','정하기'],
+ ['세미나','연구자 후속 연락','세미나 마무리 때 대표님 언급','대표님'],
+ ['예측 앱','서비스 이름 + 캐릭터 이름 확정','이름은 서비스 전체와 연결','정하기'],
+ ['예측 앱','상세 화면 보강, 판 만들기 개선 화면 베타 적용','데모 할 일','정하기'],
+ ['예측 앱','관심사 첫 화면 기본 미선택, 19세 확인 필요 여부','데모·리뷰 할 일','민지'],
+ ['예측 앱','유료 모델 정리(990원 기능 대체), 배포 시점·무료 범위','미결 3건','대표님 · 자원'],
+ ['예측 앱','Figma 파일 한 프로젝트로 모으기','권한 문제로 막힘','정하기'],
+ ['공유','지유님·민하님에게 결과물 공유, 에이전트 세팅','일정표 금 10:30(미정)','금요일']
+];
+
+$('wk').innerHTML = WEEK.map(([d,w,t,s,c,st,h]) => `<li class="${c==='ok'?'done':c==='warn'?'next':''}"><span class="d">${d}<small>${w}</small></span><a class="t" href="${h}"><b>${esc(t)}</b><span>${esc(s)}</span></a><span class="s"><span class="badge ${c}">${st}</span></span></li>`).join('');
+
+const tl = rows => rows.map(([d,w,t,y,list,c]) => `<li class="${c}"><div><div class="dt">${d}</div><div class="dw">${w}</div></div><div><div class="w">${esc(t)}${c==='plan'?' <span class="badge mut">예정</span>':''}</div><p class="y">${esc(y)}</p></div>${list.length?`<ul>${list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<span></span>'}</li>`).join('');
+$('tl').innerHTML = tl(TL);
+$('thuTl').innerHTML = tl(THU);
+
+$('rank').innerHTML = RANK.map(([who,card,pr,u,v,why],i) => `<div class="rk"><span class="n">${i+1}</span><div class="who"><b>${esc(who)} · ${esc(card)}</b><span><a href="${PR+pr}" target="_blank" rel="noopener">PR #${pr}</a> · 쓸모 ${u} · 새로움 ${v}</span></div><div class="bars" role="img" aria-label="쓸모 ${u}, 새로움 ${v}, 100점 만점"><i class="u" style="width:${u}%"></i><i class="v" style="width:${v}%"></i></div><span class="tot">${u+v}</span><p class="why">${esc(why)}</p></div>`).join('');
+
+const rows = (id, data) => { $(id).innerHTML = data.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join(''); };
+rows('sem', SEM);
+rows('who', WHO);
+
+$('next').innerHTML = `<div class="nx" style="padding-top:0"><span class="label">영역</span><span class="label">할 것</span><span class="label">근거</span><span class="label">담당 · 언제</span></div>` + NEXT.map(([a,w,f,o]) => `<div class="nx"><span class="a">${esc(a)}</span><span class="w">${esc(w)}</span><span class="f">${esc(f)}</span><span class="o">${o==='정하기'?'<span class="badge warn">정하기</span>':esc(o)}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
