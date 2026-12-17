@@ -116,7 +116,28 @@ header .cta:hover{background:#2f7fd6}
 .bars i{display:block;height:100%}
 .bars .u{background:var(--pri)}.bars .v{background:light-dark(#93c5fd,#1e4f86)}
 .rk .why{grid-column:2/-1;font-size:14px;color:var(--mut)}
-.rk .tot{font:400 28px var(--px);text-align:right}
+.rk .tot{font:400 28px var(--px);text-align:right;font-variant-numeric:tabular-nums}
+.stage{border:1px solid var(--line);background:var(--soft);padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:12px}
+.stage .who4{font-size:14px;color:var(--mut)}.stage .who4 b{color:var(--ink);font-weight:500}
+.go{font:400 20px/1 var(--px);letter-spacing:.02em;background:var(--pri);color:#fff;border:0;border-radius:4px;padding:14px 22px;min-height:48px;cursor:pointer;box-shadow:0 4px 0 #1d6fc8;transition:transform .08s,box-shadow .08s}
+.go:hover{background:#2f7fd6}.go:active{transform:translateY(3px);box-shadow:0 1px 0 #1d6fc8}
+.go:focus-visible{outline:3px solid var(--tint-line);outline-offset:3px}
+.go[disabled]{opacity:.6;cursor:wait}
+.go.ghost{background:transparent;color:var(--pri-ink);box-shadow:none;border:1px solid var(--tint-line);font-size:14px;padding:10px 14px;min-height:44px}
+.rk.sealed .who b,.rk.sealed .tot{color:var(--mut)}
+.rk.sealed .why{font-style:italic}
+.rk.sealed .bars{background:repeating-linear-gradient(-45deg,var(--soft) 0 6px,var(--line) 6px 12px)}
+.rk .bars i{width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.rk.rolling .who b{color:var(--pri-ink)}
+.rk.rolling{animation:shake .12s linear infinite}
+@keyframes shake{50%{transform:translateX(2px)}}
+.rk.lit{animation:lit 1.2s ease-out}
+@keyframes lit{from{background:var(--tint)}to{background:transparent}}
+.rk.champ{background:light-dark(#fffbeb,rgba(180,83,9,.14));box-shadow:inset 4px 0 0 #f5b301}
+.rk.champ .n,.rk.champ .tot{color:light-dark(#b45309,#fbbf24)}
+.crown{font:500 11px var(--mono);letter-spacing:.1em;color:light-dark(#b45309,#fbbf24);margin-left:6px}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media(prefers-reduced-motion:reduce){.rk.rolling,.rk.lit{animation:none}.rk .bars i{transition:none}}
 .legend{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-top:10px;flex-wrap:wrap}
 .legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:0}
 @media(max-width:700px){.rk{grid-template-columns:40px minmax(0,1fr) 52px}.rk .bars{grid-column:2/-1;grid-row:2}.rk .tot{grid-row:1;grid-column:3}.rk .why{grid-column:1/-1}}
@@ -240,7 +261,11 @@ footer a{color:var(--pri-ink)}
       <p><b>4명이 세법 카드를 하나씩 뽑아 4시간 반 만에 draft PR 4개를 냈어요.</b> 네 개 모두 18:00 전에 제출했고 테스트·타입 체크를 통과했어요. 넷 다 제품 후보이고 데모·피칭에도 쓸 수 있어요.</p>
     </div>
     <span class="label">Claude judging · 12/15 18:00 기준 · 쓸모 50 + 새로움 50</span>
-    <div class="rank" id="rank" style="margin-top:12px"></div>
+    <div class="stage">
+      <p class="who4">참가 4명 <b>지원 · 자원 · 하늘 · 민지</b> (PR 순서). 순위와 점수는 버튼을 눌러 4위부터 하나씩 열어요.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="go" id="go" type="button">4위 발표</button><button class="go ghost" id="reset" type="button" hidden>다시 가리기</button></div>
+    </div>
+    <div class="rank" id="rank" aria-live="polite"></div>
     <div class="legend"><span><i style="background:var(--pri)"></i>쓸모</span><span><i style="background:light-dark(#93c5fd,#1e4f86)"></i>새로움</span></div>
     <p class="note">이 점수는 Claude 심사예요. 사용성 점수는 로컬에서 직접 써 보는 대신 12/15 발표에서 본 걸로 매기기로 했고, <a href="https://claude.ai/artifact/QjEbbftpP7r5im5Rrvg8CV">심사 페이지</a> 안내도 그렇게 바꿨어요. 발표에 안 나온 장면은 심사 페이지의 12/16 실제 화면 캡처와 회의록으로 판단해요. 심사자 점수는 심사 페이지에 아직 저장된 게 없어요. 최종 순위와 시상(배민 상품권)은 금요일 회고에서 발표해요. 교육비 PR은 심사 진행자(자원)가 낸 PR이에요.</p>
     <div class="grid" style="margin-top:28px">
@@ -423,7 +448,7 @@ footer a{color:var(--pri-ink)}
       </div>
     </div>
     <div class="next" id="next"></div>
-    <p class="note">Claude 의견: 해커톤 4개를 한꺼번에 제품에 넣으려 하면 또 충돌로 멈춰요. 검산이 끝난 주식보상(1위)부터 하나만 main에 넣고, 나머지는 그 구조에 맞춰 순서대로 올리는 걸 추천해요. 교육비(자원)는 엔진 연결 전이라 마지막이 맞아요.</p>
+    <p class="note">Claude 의견: 해커톤 4개를 한꺼번에 제품에 넣으려 하면 또 충돌로 멈춰요. 검산이 끝난 주식보상부터 하나만 main에 넣고, 나머지는 그 구조에 맞춰 순서대로 올리는 걸 추천해요. 교육비(자원)는 엔진 연결 전이라 마지막이 맞아요.</p>
   </div>
 </section>
 
@@ -514,7 +539,52 @@ const tl = rows => rows.map(([d,w,t,y,list,c]) => `<li class="${c}"><div><div cl
 $('tl').innerHTML = tl(TL);
 $('thuTl').innerHTML = tl(THU);
 
-$('rank').innerHTML = RANK.map(([who,card,pr,u,v,why],i) => `<div class="rk"><span class="n">${i+1}</span><div class="who"><b>${esc(who)} · ${esc(card)}</b><span><a href="${PR+pr}" target="_blank" rel="noopener">PR #${pr}</a> · 쓸모 ${u} · 새로움 ${v}</span></div><div class="bars" role="img" aria-label="쓸모 ${u}, 새로움 ${v}, 100점 만점"><i class="u" style="width:${u}%"></i><i class="v" style="width:${v}%"></i></div><span class="tot">${u+v}</span><p class="why">${esc(why)}</p></div>`).join('');
+const NAMES = RANK.map(r => r[0]);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sealRow = i => `<div class="rk sealed" id="rk${i}"><span class="n">${i+1}</span><div class="who"><b>? ? ?</b><span class="meta">쓸모 ?? · 새로움 ??</span></div><div class="bars" role="img" aria-label="아직 공개 전"><i class="u"></i><i class="v"></i></div><span class="tot">??</span><p class="why">발표 전이에요</p></div>`;
+let next = RANK.length - 1, busy = false;
+const go = $('go'), reset = $('reset');
+const label = () => { go.textContent = next < 0 ? '발표 끝' : next === 0 ? '1위 발표!' : `${next+1}위 발표`; go.disabled = next < 0; reset.hidden = next === RANK.length - 1; };
+const seal = () => { $('rank').innerHTML = RANK.map((_, i) => sealRow(i)).join(''); next = RANK.length - 1; label(); };
+function count(el, to, ms){ if(reduce){ el.textContent = to; return; } const t0 = performance.now(); const step = t => { const k = Math.min(1,(t-t0)/ms); el.textContent = Math.round(to*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+function reveal(){
+  if (busy || next < 0) return;
+  busy = true; go.disabled = true;
+  const i = next, [who,card,pr,u,v,why] = RANK[i], row = $('rk'+i), nm = row.querySelector('.who b');
+  const left = NAMES.filter((_, k) => k <= i);
+  const dur = reduce ? 0 : (i === 0 ? 2600 : 1500);
+  row.classList.add('rolling'); let k = 0;
+  const spin = setInterval(() => { nm.textContent = left[k++ % left.length] + ' ?'; }, 80);
+  setTimeout(() => {
+    clearInterval(spin);
+    row.classList.remove('rolling','sealed'); row.classList.add('lit');
+    if (i === 0) row.classList.add('champ');
+    nm.innerHTML = `${esc(who)} · ${esc(card)}${i===0?'<span class="crown">WINNER</span>':''}`;
+    row.querySelector('.who .meta').innerHTML = `<a href="${PR+pr}" target="_blank" rel="noopener">PR #${pr}</a> · 쓸모 ${u} · 새로움 ${v}`;
+    const bars = row.querySelector('.bars'); bars.setAttribute('aria-label', `쓸모 ${u}, 새로움 ${v}, 100점 만점`);
+    requestAnimationFrame(() => { bars.querySelector('.u').style.width = u+'%'; bars.querySelector('.v').style.width = v+'%'; });
+    count(row.querySelector('.tot'), u+v, 900);
+    row.querySelector('.why').textContent = why;
+    if (i === 0) confetti();
+    next--; busy = false; label();
+  }, dur);
+}
+function confetti(){
+  if (reduce) return;
+  const c = document.createElement('canvas'); c.id = 'confetti'; document.body.appendChild(c);
+  const x = c.getContext('2d'), dpr = devicePixelRatio || 1;
+  c.width = innerWidth*dpr; c.height = innerHeight*dpr; x.scale(dpr,dpr);
+  const col = ['#3b8fe8','#93c5fd','#f5b301','#4ade80','#f87171'];
+  const P = Array.from({length:160}, () => ({x:innerWidth/2+(Math.random()-.5)*innerWidth*.4, y:innerHeight*.35, vx:(Math.random()-.5)*14, vy:-Math.random()*14-4, r:Math.random()*6+4, a:Math.random()*6, va:(Math.random()-.5)*.4, c:col[Math.random()*col.length|0]}));
+  const t0 = performance.now();
+  const step = t => { x.clearRect(0,0,innerWidth,innerHeight);
+    P.forEach(p => { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); x.restore(); });
+    if (t - t0 < 3200) requestAnimationFrame(step); else c.remove(); };
+  requestAnimationFrame(step);
+}
+go.addEventListener('click', reveal);
+reset.addEventListener('click', seal);
+seal();
 
 const rows = (id, data) => { $(id).innerHTML = data.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join(''); };
 rows('sem', SEM);
