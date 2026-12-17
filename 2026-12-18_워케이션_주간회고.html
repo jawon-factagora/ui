@@ -143,11 +143,13 @@ header .cta:hover{background:#2f7fd6}
 .shots figcaption{font-size:13px;color:var(--mut);padding:8px 10px;border-top:1px solid var(--line);background:var(--bg);flex:1}
 .shots figcaption b{color:var(--ink);font-weight:500;display:block}
 @media(max-width:700px){.shots{grid-template-columns:minmax(0,1fr)}}
-.feat{display:grid;gap:28px}
-.feat h3{margin:0 0 4px}
+.feat{display:flex;flex-wrap:wrap;gap:36px 32px}
+.feat>div{flex:0 0 auto;width:min-content;max-width:100%}
+.feat>div.grow{flex:1 1 100%;width:auto}
+.feat h3{margin:0 0 4px;white-space:nowrap}
 .feat .fd{font-size:14px;color:var(--mut);margin-bottom:12px;max-width:70ch}
 .phones{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-.phones figure{margin:0;flex:0 0 clamp(150px,22vw,200px);scroll-snap-align:start;border:1px solid var(--line);background:var(--bg);border-radius:4px;overflow:hidden}
+.phones figure{margin:0;flex:0 0 clamp(140px,13.6vw,170px);scroll-snap-align:start;border:1px solid var(--line);background:var(--bg);border-radius:4px;overflow:hidden}
 .phones a{display:block;aspect-ratio:390/844;overflow:hidden;background:var(--soft)}
 .phones img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .phones figcaption{font-size:13px;color:var(--mut);padding:8px 10px;border-top:1px solid var(--line)}
@@ -214,7 +216,6 @@ footer a{color:var(--pri-ink)}
   <div class="rail pad">
     <div class="head">
       <div><span class="label">Schedule</span><h2 style="margin-top:10px">전체 진행 일정</h2></div>
-      <p><b>월~수는 일, 목은 팀, 금은 정리.</b> 날짜마다 실제로 한 것과 결과물을 적었어요. 목·금은 아직 예정이에요.</p>
     </div>
     <ol class="tl" id="tl"></ol>
   </div>
@@ -423,7 +424,7 @@ footer a{color:var(--pri-ink)}
       <p><b>워케이션 이후 반영분까지 들어간 지금 앱이에요.</b> 캐릭터 이름은 "보드", 말투는 반말, 화면은 동화풍(Dream)으로 바뀌었어요. 웹 목업 빌드에서 찍어서 숫자와 질문은 샘플이에요.</p>
     </div>
     <div class="feat" id="feat"></div>
-    <p class="note">누르면 원본 크기로 열려요. 옆으로 밀면 다음 화면이 보여요. 결제(990원 열람)와 유료 전문가 채팅은 아직 앱에 없고 Figma 시안 단계예요.</p>
+    <p class="note">누르면 원본 크기로 열려요. 화면이 좁으면 옆으로 밀어서 봐요. 결제(990원 열람)와 유료 전문가 채팅은 아직 앱에 없고 Figma 시안 단계예요.</p>
   </div>
 </section>
 
@@ -622,11 +623,11 @@ rows('who', WHO);
 
 const FEAT = [
  ['시작','관심 분야를 고르면 그 분야 드림판이 홈 맨 위에 와요.',[['onboarding','온보딩','분야 고르기, 분야마다 예시 질문']]],
- ['드림판 만들기 · 보드와 대화','궁금한 걸 물으면 보드가 판정 가능한 질문으로 바꾸고, 자료를 찾아 예측을 내요. 근거가 모자라면 숫자를 내지 않아요.',[['chat-start','첫 화면','보드가 먼저 말을 걸어요'],['explore','지식 탐험 중','실제 진행 신호로만 단계 표시'],['candidates','질문 후보','판정이 딱 갈리게 고친 버전 고르기'],['result','예측 결과','가능성, 기한, 내 픽 고르기'],['board-made','드림판 완성','친구 부르기, 링크 복사'],['abstain','예측 안 냄','자료가 모자라면 기록만 남김']]],
  ['홈 · 드림판','친구랑 누가 더 잘 맞히는지, 이번 주 드림판을 한눈에 봐요.',[['home','홈 피드','친구 대결, 내 드림판, 이번 주 판'],['board','드림판 상세','보드 예측, 내 픽, 친구한테 묻기']]],
- ['캘린더 · 알림 · 내 계정','마감과 내 일정을 같이 보고, 결과가 나오면 알려 주고, 내 성적을 모아 봐요.',[['calendar','캘린더','마감 예측과 내 일정'],['notify','알림','결과·일정 알림 상세'],['account','내 계정','예측 스타일, 적중률, 자랑하기']]]
+ ['캘린더 · 알림 · 내 계정','마감과 내 일정을 같이 보고, 결과가 나오면 알려 주고, 내 성적을 모아 봐요.',[['calendar','캘린더','마감 예측과 내 일정'],['notify','알림','결과·일정 알림 상세'],['account','내 계정','예측 스타일, 적중률, 자랑하기']]],
+ ['핵심 흐름 · 드림판 만들기','궁금한 걸 물으면 보드가 판정 가능한 질문으로 바꾸고, 자료를 찾아 예측을 내요. 근거가 모자라면 숫자를 내지 않아요.',[['chat-start','첫 화면','보드가 먼저 말을 걸어요'],['explore','지식 탐험 중','실제 진행 신호로만 단계 표시'],['candidates','질문 후보','판정이 딱 갈리게 고친 버전 고르기'],['result','예측 결과','가능성, 기한, 내 픽 고르기'],['board-made','드림판 완성','친구 부르기, 링크 복사'],['abstain','예측 안 냄','자료가 모자라면 기록만 남김']]]
 ];
-$('feat').innerHTML = FEAT.map(([t,d,list]) => `<div><h3>${esc(t)}</h3><p class="fd">${esc(d)}</p><div class="phones">${list.map(([f,n,c]) => `<figure><a href="shots/app/${f}.jpg" target="_blank" rel="noopener"><img src="shots/app/${f}.jpg" alt="${esc(n)} 화면" loading="lazy"></a><figcaption><b>${esc(n)}</b>${esc(c)}</figcaption></figure>`).join('')}</div></div>`).join('');
+$('feat').innerHTML = FEAT.map(([t,d,list]) => `<div${list.length>3?' class="grow"':''}><h3>${esc(t)}</h3><p class="fd">${esc(d)}</p><div class="phones">${list.map(([f,n,c]) => `<figure><a href="shots/app/${f}.jpg" target="_blank" rel="noopener"><img src="shots/app/${f}.jpg" alt="${esc(n)} 화면" loading="lazy"></a><figcaption><b>${esc(n)}</b>${esc(c)}</figcaption></figure>`).join('')}</div></div>`).join('');
 
 $('next').innerHTML = `<div class="nx" style="padding-top:0"><span class="label">영역</span><span class="label">할 것</span><span class="label">근거</span><span class="label">담당 · 언제</span></div>` + NEXT.map(([a,w,f,o]) => `<div class="nx"><span class="a">${esc(a)}</span><span class="w">${esc(w)}</span><span class="f">${esc(f)}</span><span class="o">${o==='정하기'?'<span class="badge warn">정하기</span>':o==='완료'?'<span class="badge ok">완료</span>':esc(o)}</span></div>`).join('');
 }
