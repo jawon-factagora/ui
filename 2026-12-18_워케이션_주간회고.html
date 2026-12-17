@@ -154,6 +154,12 @@ header .cta:hover{background:#2f7fd6}
 .phones img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .phones figcaption{font-size:13px;color:var(--mut);padding:8px 10px;border-top:1px solid var(--line)}
 .phones figcaption b{color:var(--ink);font-weight:500;display:block}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(2,8,23,.86);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,.4);background:#fff}
+#lb button{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
+#lb p{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#e8edf5;font-size:14px;margin:0;padding:0 16px}
+a.zoom{cursor:zoom-in}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 @media(prefers-reduced-motion:reduce){.rk.rolling,.rk.lit{animation:none}.rk .bars i{transition:none}}
 .legend{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-top:10px;flex-wrap:wrap}
@@ -287,10 +293,10 @@ footer a{color:var(--pri-ink)}
     <p class="note">이 점수는 Claude 심사예요. 사용성 점수는 로컬에서 직접 써 보는 대신 12/15 발표에서 본 걸로 매기기로 했고, <a href="https://claude.ai/artifact/QjEbbftpP7r5im5Rrvg8CV">심사 페이지</a> 안내도 그렇게 바꿨어요. 발표에 안 나온 장면은 심사 페이지의 12/16 실제 화면 캡처와 회의록으로 판단해요. 심사자 점수는 심사 페이지에 아직 저장된 게 없어요. 최종 순위와 시상(배민 상품권)은 금요일 회고에서 발표해요. 교육비 PR은 심사 진행자(자원)가 낸 PR이에요.</p>
     <span class="label" style="display:block;margin-top:28px">Screens · 12/16 PR 브랜치 로컬 실행</span>
     <div class="shots">
-      <figure><a href="shots/553-start.png" target="_blank" rel="noopener"><img src="shots/553-start.png" alt="임대 부동산 워크플로 시작 창. 서류 붙여넣기 칸 하나만 필수" loading="lazy"></a><figcaption><b>지원 · 임대 부동산</b>시작 창. 서류를 정리 없이 붙여 넣는 칸 하나만 필수</figcaption></figure>
-      <figure><a href="shots/554-result.png" target="_blank" rel="noopener"><img src="shots/554-result.png" alt="교육비 혜택 진행 화면. 서류 4/5, AI 검토 결과와 승인 버튼" loading="lazy"></a><figcaption><b>자원 · 교육비 혜택</b>서류 중심 진행 화면. 업로드 → AI 검토 → 승인 (고정 샘플값)</figcaption></figure>
-      <figure><a href="shots/557-run-graph.png" target="_blank" rel="noopener"><img src="shots/557-run-graph.png" alt="은퇴계좌 인출 워크플로 실행 결과와 단계 그래프. 끝에 30일 전 알림 노드" loading="lazy"></a><figcaption><b>하늘 · 은퇴계좌 인출</b>실제 엔진으로 6단계 완료. 그래프 끝에 30일 전 알림</figcaption></figure>
-      <figure><a href="shots/558-run-table.png" target="_blank" rel="noopener"><img src="shots/558-run-table.png" alt="주식보상 표 검토. 줄마다 검토 표시, 깃발, 메모" loading="lazy"></a><figcaption><b>민지 · 주식보상</b>표 검토. 줄마다 확인·깃발·메모를 달고 메일을 다시 씀</figcaption></figure>
+      <figure><a href="shots/553-start.png" class="zoom"><img src="shots/553-start.png" alt="임대 부동산 워크플로 시작 창. 서류 붙여넣기 칸 하나만 필수" loading="lazy"></a><figcaption><b>지원 · 임대 부동산</b>시작 창. 서류를 정리 없이 붙여 넣는 칸 하나만 필수</figcaption></figure>
+      <figure><a href="shots/554-result.png" class="zoom"><img src="shots/554-result.png" alt="교육비 혜택 진행 화면. 서류 4/5, AI 검토 결과와 승인 버튼" loading="lazy"></a><figcaption><b>자원 · 교육비 혜택</b>서류 중심 진행 화면. 업로드 → AI 검토 → 승인 (고정 샘플값)</figcaption></figure>
+      <figure><a href="shots/557-run-graph.png" class="zoom"><img src="shots/557-run-graph.png" alt="은퇴계좌 인출 워크플로 실행 결과와 단계 그래프. 끝에 30일 전 알림 노드" loading="lazy"></a><figcaption><b>하늘 · 은퇴계좌 인출</b>실제 엔진으로 6단계 완료. 그래프 끝에 30일 전 알림</figcaption></figure>
+      <figure><a href="shots/558-run-table.png" class="zoom"><img src="shots/558-run-table.png" alt="주식보상 표 검토. 줄마다 검토 표시, 깃발, 메모" loading="lazy"></a><figcaption><b>민지 · 주식보상</b>표 검토. 줄마다 확인·깃발·메모를 달고 메일을 다시 씀</figcaption></figure>
     </div>
     <p class="note">PR 순서예요. 누르면 원본 크기로 열려요. 더 많은 화면은 <a href="https://claude.ai/artifact/QjEbbftpP7r5im5Rrvg8CV">심사 페이지</a>에 있어요.</p>
     <div class="grid" style="margin-top:28px">
@@ -627,9 +633,22 @@ const FEAT = [
  ['캘린더 · 알림 · 내 계정','마감과 내 일정을 같이 보고, 결과가 나오면 알려 주고, 내 성적을 모아 봐요.',[['calendar','캘린더','마감 예측과 내 일정'],['notify','알림','결과·일정 알림 상세'],['account','내 계정','예측 스타일, 적중률, 자랑하기']]],
  ['핵심 흐름 · 드림판 만들기','궁금한 걸 물으면 보드가 판정 가능한 질문으로 바꾸고, 자료를 찾아 예측을 내요. 근거가 모자라면 숫자를 내지 않아요.',[['chat-start','첫 화면','보드가 먼저 말을 걸어요'],['explore','지식 탐험 중','실제 진행 신호로만 단계 표시'],['candidates','질문 후보','판정이 딱 갈리게 고친 버전 고르기'],['result','예측 결과','가능성, 기한, 내 픽 고르기'],['board-made','드림판 완성','친구 부르기, 링크 복사'],['abstain','예측 안 냄','자료가 모자라면 기록만 남김']]]
 ];
-$('feat').innerHTML = FEAT.map(([t,d,list]) => `<div${list.length>3?' class="grow"':''}><h3>${esc(t)}</h3><p class="fd">${esc(d)}</p><div class="phones">${list.map(([f,n,c]) => `<figure><a href="shots/app/${f}.jpg" target="_blank" rel="noopener"><img src="shots/app/${f}.jpg" alt="${esc(n)} 화면" loading="lazy"></a><figcaption><b>${esc(n)}</b>${esc(c)}</figcaption></figure>`).join('')}</div></div>`).join('');
+$('feat').innerHTML = FEAT.map(([t,d,list]) => `<div${list.length>3?' class="grow"':''}><h3>${esc(t)}</h3><p class="fd">${esc(d)}</p><div class="phones">${list.map(([f,n,c]) => `<figure><a href="shots/app/${f}.jpg" class="zoom"><img src="shots/app/${f}.jpg" alt="${esc(n)} 화면" loading="lazy"></a><figcaption><b>${esc(n)}</b>${esc(c)}</figcaption></figure>`).join('')}</div></div>`).join('');
 
 $('next').innerHTML = `<div class="nx" style="padding-top:0"><span class="label">영역</span><span class="label">할 것</span><span class="label">근거</span><span class="label">담당 · 언제</span></div>` + NEXT.map(([a,w,f,o]) => `<div class="nx"><span class="a">${esc(a)}</span><span class="w">${esc(w)}</span><span class="f">${esc(f)}</span><span class="o">${o==='정하기'?'<span class="badge warn">정하기</span>':o==='완료'?'<span class="badge ok">완료</span>':esc(o)}</span></div>`).join('');
+const lb = document.createElement('div'); lb.id = 'lb'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true');
+lb.innerHTML = '<button type="button" aria-label="닫기">×</button><img alt=""><p></p>'; document.body.appendChild(lb);
+const lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p'); let lbFrom = null;
+const lbClose = () => { lb.classList.remove('on'); lbImg.removeAttribute('src'); lbFrom && lbFrom.focus(); };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.zoom'); if (!a) return;
+  e.preventDefault(); lbFrom = a;
+  const im = a.querySelector('img'); lbImg.src = a.getAttribute('href'); lbImg.alt = im ? im.alt : '';
+  const cap = a.closest('figure')?.querySelector('figcaption'); lbCap.textContent = cap ? cap.innerText.trim().replace(/\s*\n\s*/g, ' · ') : '';
+  lb.classList.add('on'); lb.querySelector('button').focus();
+});
+lb.addEventListener('click', e => { if (e.target !== lbImg) lbClose(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('on')) lbClose(); });
 }
 </script>
 </body>
